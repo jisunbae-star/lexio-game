@@ -839,10 +839,21 @@ async function leaveRoom() {
   try { await api('leave', session); resetRoom(); } catch (e) { flash(e.message); }
 }
 async function copyLink(isLink) {
-  const value = isLink ? location.origin + '/?room=' + session.code : session.code;
+  let value = session.code;
+  if (isLink) {
+    try {
+      const { path } = await api('invite', session);
+      value = new URL(path, location.origin).href;
+    } catch (e) {
+      flash(e.message);
+      return;
+    }
+  }
   try { if (!navigator.clipboard) throw Error(); await navigator.clipboard.writeText(value); flash('복사했어요: ' + value); }
   catch { const t = document.createElement('textarea'); t.value = value; document.body.append(t); t.select(); let ok = false; try { ok = document.execCommand('copy'); } catch {} t.remove(); ok ? flash('복사했어요: ' + value) : prompt('직접 복사해 주세요', value); }
 }
+
+if (new URLSearchParams(location.hash.slice(1)).has('invite')) history.replaceState(null, '', location.pathname + location.search);
 
 try { const old = JSON.parse(localStorage.getItem('lexio')); if (old && (!$('code').value || $('code').value === old.code)) { session = old; refresh(); } } catch {}
 setInterval(refresh, 900);

@@ -14,10 +14,41 @@ const CHAT_MAX = 50;         // 채팅 글자 수
 const CHAT_KEEP_MS = 15000;  // 전달용으로만 잠깐 보관 (기록 저장 안 함)
 const CHAT_GAP_MS = 700;     // 연속 전송 제한
 const ONLINE_MS = 15000;
+const SITE_INVITE_KEY = process.env.SITE_INVITE_KEY?.trim();
+const ACCESS_COOKIE = 'bodong_access';
 
 const rooms = new Map();
 const id = () => crypto.randomBytes(8).toString('hex');
 const send = (res, code, body) => { res.writeHead(code, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' }); res.end(JSON.stringify(body)); };
+
+function matches(actual, expected) {
+  if (typeof actual !== 'string') return false;
+  const a = crypto.createHash('sha256').update(actual).digest();
+  const b = crypto.createHash('sha256').update(expected).digest();
+  return crypto.timingSafeEqual(a, b);
+}
+
+function signAccess(value) {
+  return crypto.createHmac('sha256', SITE_INVITE_KEY).update(value).digest('base64url');
+}
+
+function hasSiteAccess(req) {
+  if (!SITE_INVITE_KEY) return true;
+  const cookie = (req.headers.cookie || '').split(';').map(item => item.trim())
+    .find(item => item.startsWith(ACCESS_COOKIE + '='));
+  return matches(cookie?.slice(ACCESS_COOKIE.length + 1), signAccess('session'));
+}
+
+async function grantSiteAccess(req, res) {
+  const { invite, room } = await body(req);
+  const roomInvite = typeof room === 'string' && /^[0-9a-f]{6}$/.test(room)
+    && rooms.has(room) && matches(invite, signAccess('room:' + room));
+  if (!matches(invite, SITE_INVITE_KEY) && !roomInvite) return send(res, 403, { error: '초대 링크를 확인해 주세요.' });
+
+  const secure = process.env.RENDER === 'true' || req.headers['x-forwarded-proto'] === 'https';
+  res.setHeader('Set-Cookie', ACCESS_COOKIE + '=' + signAccess('session') + '; Path=/; HttpOnly; SameSite=Lax' + (secure ? '; Secure' : ''));
+  return send(res, 200, { ok: true });
+}
 
 function note(r, text) {
   r.chatSeq = (r.chatSeq || 0) + 1;
@@ -67,13 +98,21 @@ async function body(req) {
 
 const server = http.createServer(async (req, res) => {
   try {
-    if (req.url === '/' || req.url.startsWith('/?')) {
-      res.setHeader('Content-Type', 'text/html; charset=utf-8');
-      return res.end(fs.readFileSync(__dirname + '/index.html'));
-    }
-    if (!req.url.startsWith('/api/')) { res.writeHead(404); return res.end(); }
-    const b = await body(req);
     const u = new URL(req.url, 'http://localhost');
+    const allowed = hasSiteAccess(req);
+    if (SITE_INVITE_KEY) {
+      res.setHeader('Referrer-Policy', 'no-referrer');
+      res.setHeader('Cache-Control', 'no-store');
+    }
+    if (u.pathname === '/') {
+      res.statusCode = allowed ? 200 : 403;
+      res.setHeader('Content-Type', 'text/html; charset=utf-8');
+      return res.end(fs.readFileSync(__dirname + (allowed ? '/index.html' : '/access.html')));
+    }
+    if (!u.pathname.startsWith('/api/')) { res.writeHead(404); return res.end(); }
+    if (SITE_INVITE_KEY && u.pathname === '/api/site-access' && req.method === 'POST') return await grantSiteAccess(req, res);
+    if (!allowed) return send(res, 403, { error: '친구에게 받은 초대 링크로 열어 주세요.' });
+    const b = await body(req);
     const op = u.pathname.split('/').pop();
 
     if (op === 'games') return send(res, 200, Object.values(GAMES).map(g => ({ id: g.id, name: g.name, minPlayers: g.minPlayers, maxPlayers: g.maxPlayers })));
@@ -102,6 +141,10 @@ const server = http.createServer(async (req, res) => {
     p.seen = Date.now();
     const g = GAMES[r.game];
 
+    if (op === 'invite') {
+      const path = '/?room=' + r.code + (SITE_INVITE_KEY ? '#invite=' + signAccess('room:' + r.code) : '');
+      return send(res, 200, { path });
+    }
     if (op === 'leave') {
       if (r.phase !== 'lobby') { r.phase = 'lobby'; g.reset(r); note(r, '플레이어가 나가서 대기실로 돌아왔어요'); }
       r.p.splice(r.p.indexOf(p), 1);
