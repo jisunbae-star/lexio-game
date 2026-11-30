@@ -1,9 +1,134 @@
-const http=require('http'),fs=require('fs'),crypto=require('crypto');const rooms=new Map();const id=()=>crypto.randomBytes(8).toString('hex');
-function rank(a){return a.n===1?16:a.n===2?17:a.n}function val(a){return rank(a)*4+a.s}function hand(a,max=15){let n=a.length,v=a.map(val).sort((a,b)=>a-b),r=a.map(rank).sort((a,b)=>a-b),c=[...new Set(r)].map(x=>r.filter(y=>x===y).length).sort((a,b)=>b-a),flush=a.every(x=>x.s===a[0].s),sr=a.map(x=>x.n===1?max+1:x.n).sort((a,b)=>a-b),straight=!a.some(x=>x.n===2)&&sr.every((x,i)=>!i||x===sr[i-1]+1);if(n<=3&&n&&c[0]===n)return [0,v.at(-1)];if(n!==5)return null;if(straight&&flush)return [5,v.at(-1)];if(c[0]===4)return [4,r.find(x=>r.filter(y=>y===x).length===4)];if(c[0]===3&&c[1]===2)return [3,r.find(x=>r.filter(y=>y===x).length===3)];if(flush)return [2,...v.reverse()];if(straight)return [1,v.at(-1)];return null}function beats(a,b,max){if(!b)return true;if(a.length!==b.length)return false;let x=hand(a,max),y=hand(b,max);for(let i=0;i<x.length;i++){if(x[i]!==y[i])return x[i]>y[i]}return false}
-function start(r){let max={3:9,4:13,5:15}[r.p.length],d=[];for(let s=0;s<4;s++)for(let n=1;n<=max;n++)d.push({s,n,k:s+'-'+n});for(let i=d.length-1;i>0;i--){let j=crypto.randomInt(i+1);[d[i],d[j]]=[d[j],d[i]]}r.max=max;r.p.forEach((p,i)=>p.h=d.filter((_,j)=>j%r.p.length===i).sort((a,b)=>val(a)-val(b)));r.turn=r.p.findIndex(p=>p.h.some(a=>a.k==='0-3'));r.p.forEach(q=>q.delta=0);r.leader=r.p[r.turn].name;r.introUntil=Date.now()+3000;r.deadline=r.introUntil+30000;r.p.forEach(q=>q.recent=null);r.first=true;r.last=null;r.passes=0;r.phase='play';r.winner=null;r.round++;r.turnId=(r.turnId||0)+1}
-function act(r,p,b){let i=r.p.indexOf(p);if(b.action==='restart'){if(i!==0||r.phase!=='finished')throw Error('방장만 다시 시작할 수 있습니다.');r.round=0;r.p.forEach(q=>q.score=0);start(r);return}if(b.action==='start'){if(i!==0||r.p.length<3||['play','finished'].includes(r.phase))throw Error('방장만 3~5명으로 시작할 수 있습니다.');start(r);return}if(r.phase!=='play'||r.turn!==i)throw Error('내 차례가 아닙니다.');if(b.action==='pass'){if(!r.last)throw Error('새 판에서는 패를 내야 합니다.');p.recent={pass:true};r.passes++;r.turn=(i+1)%r.p.length;if(r.passes===r.p.length-1){r.last=null;r.passes=0}r.deadline=Date.now()+30000;r.turnId=(r.turnId||0)+1;return}if(b.action!=='play')throw Error('잘못된 요청');let keys=[...new Set(b.keys||[])],a=p.h.filter(x=>keys.includes(x.k));if(a.length!==keys.length||!hand(a,r.max)||!beats(a,r.last?.cards,r.max))throw Error('낼 수 없는 조합입니다.');r.first=false;p.recent={cards:a,combo:combo(a,r.max)};p.h=p.h.filter(x=>!keys.includes(x.k));r.last={cards:a,name:p.name};r.passes=0;if(!p.h.length){r.phase=r.round>=5?'finished':'end';r.winner=p.name;let weights=r.p.map(q=>q.h.length*2**q.h.filter(x=>x.n===2).length),total=weights.reduce((a,b)=>a+b,0);r.p.forEach((q,j)=>{q.delta=total-r.p.length*weights[j];q.score+=q.delta;});return}r.turn=(i+1)%r.p.length;r.deadline=Date.now()+30000;r.turnId=(r.turnId||0)+1}
-function combo(a,max){return a.length<5?['','싱글','더블','트리플'][a.length]:['','스트레이트','플러시','풀하우스','포카드','스트레이트 플러시'][hand(a,max)[0]]}
-function canPlay(r,p){if(!r.last)return p.h.length>0;let n=r.last.cards.length,a=p.h;function walk(i,b){if(b.length===n)return !!hand(b,r.max)&&beats(b,r.last.cards,r.max);for(let j=i;j<=a.length-(n-b.length);j++)if(walk(j+1,[...b,a[j]]))return true;return false}return walk(0,[])}
-function tick(r){if(r.phase==='play'&&Date.now()>=r.deadline){let p=r.p[r.turn];act(r,p,r.last?{action:'pass'}:{action:'play',keys:[p.h[0].k]})}}
-setInterval(()=>{for(const r of rooms.values())tick(r)},250);
-const server=http.createServer(async(req,res)=>{try{if(req.url==='/'||req.url.startsWith('/?')){res.setHeader('Content-Type','text/html; charset=utf-8');return res.end(fs.readFileSync(__dirname+'/index.html'))}if(!req.url.startsWith('/api/')){res.writeHead(404);return res.end()}let b={};if(req.method==='POST'){let raw='';for await(const c of req){raw+=c;if(raw.length>16000)throw Error('요청이 너무 큽니다.')}b=JSON.parse(raw)}let u=new URL(req.url,'http://localhost'),op=u.pathname.split('/').pop();res.setHeader('Content-Type','application/json; charset=utf-8');res.setHeader('Cache-Control','no-store');if(op==='create'||op==='join'){let code=op==='create'?id().slice(0,6):String(b.code||'').toLowerCase(),r=rooms.get(code);if(op==='create'){r={code,p:[],phase:'lobby',round:0};rooms.set(code,r)}if(!r||r.phase!=='lobby'||r.p.length>=5)throw Error('입장할 수 없는 방입니다.');let p={token:id(),name:String(b.name||'').trim().slice(0,16),h:[],score:0,seen:Date.now()};if(!p.name)throw Error('닉네임을 입력하세요.');if(r.p.some(q=>q.name===p.name))throw Error('이미 사용 중인 닉네임입니다.');r.p.push(p);return res.end(JSON.stringify({code,token:p.token}))}let r=rooms.get(b.code||u.searchParams.get('code')),p=r?.p.find(x=>x.token===(b.token||u.searchParams.get('token')));if(!p)throw Error('방을 찾을 수 없습니다.');p.seen=Date.now();if(op==='leave'){if(r.phase!=='lobby'){r.phase='lobby';r.round=0;r.last=null;r.turn=null;r.winner=null;r.leader=null;r.first=false;r.passes=0;r.deadline=null;r.introUntil=null;r.p.forEach(q=>{q.h=[];q.score=0;q.delta=0;q.recent=null})}r.p.splice(r.p.indexOf(p),1);if(!r.p.length)rooms.delete(r.code);return res.end(JSON.stringify({ok:true}));}if(op==='act'){if(req.method!=='POST')throw Error('잘못된 요청');tick(r);if(r.phase==='play'&&Date.now()<r.introUntil)throw Error('선공 안내 중입니다.');if(['play','pass'].includes(b.action)&&b.turnId!==r.turnId)throw Error('차례가 변경되었습니다.');act(r,p,b);}res.end(JSON.stringify({code:r.code,phase:r.phase,round:r.round,turn:r.turn,turnId:r.turnId,last:r.last,winner:r.winner,first:r.first,leader:r.leader,introUntil:r.introUntil,deadline:r.deadline,now:Date.now(),canPlay:r.phase==='play'&&r.p[r.turn]===p?canPlay(r,p):null,me:r.p.indexOf(p),cards:p.h,players:r.p.map(x=>({name:x.name,recent:x.recent,count:x.h.length,score:x.score,delta:x.delta||0,online:Date.now()-(x.seen||0)<15000}))}))}catch(e){res.writeHead(400,{'Content-Type':'application/json; charset=utf-8'});res.end(JSON.stringify({error:e.message}))}});server.listen(process.env.PORT||3000,'0.0.0.0');
+// 공통 서버: 방 만들기·입장·레디·채팅·나가기. 게임 규칙은 games/ 폴더의 모듈이 담당합니다.
+const http = require('http');
+const fs = require('fs');
+const crypto = require('crypto');
+
+const GAMES = { lexio: require('./games/lexio') };
+const COUNTDOWN_MS = 3000;   // 모두 레디 후 시작까지
+const CHAT_MAX = 50;         // 채팅 글자 수
+const CHAT_KEEP_MS = 15000;  // 전달용으로만 잠깐 보관 (기록 저장 안 함)
+const CHAT_GAP_MS = 700;     // 연속 전송 제한
+const ONLINE_MS = 15000;
+
+const rooms = new Map();
+const id = () => crypto.randomBytes(8).toString('hex');
+const send = (res, code, body) => { res.writeHead(code, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' }); res.end(JSON.stringify(body)); };
+
+function note(r, text) {
+  r.chatSeq = (r.chatSeq || 0) + 1;
+  r.chat.push({ id: r.chatSeq, t: Date.now(), sys: true, text });
+}
+function notes(r, list) { (list || []).forEach(t => note(r, t)); }
+function pruneChat(r) { const cut = Date.now() - CHAT_KEEP_MS; r.chat = r.chat.filter(m => m.t >= cut); }
+
+function canReady(r) { return ['lobby', 'end', 'finished'].includes(r.phase); }
+function clearReady(r) { r.countdownUntil = null; r.p.forEach(q => { q.ready = false; }); }
+function checkReady(r) {
+  const g = GAMES[r.game];
+  const all = canReady(r) && r.p.length >= g.minPlayers && r.p.every(q => q.ready);
+  if (all && !r.countdownUntil) r.countdownUntil = Date.now() + COUNTDOWN_MS;
+  if (!all) r.countdownUntil = null;
+}
+
+function tick(r) {
+  const g = GAMES[r.game];
+  if (r.countdownUntil && Date.now() >= r.countdownUntil) {
+    r.countdownUntil = null;
+    if (r.p.length >= g.minPlayers && r.p.every(q => q.ready)) { clearReady(r); notes(r, [g.start(r)]); }
+  }
+  notes(r, g.tick(r));
+  pruneChat(r);
+}
+setInterval(() => { for (const r of rooms.values()) tick(r); }, 250);
+
+function stateFor(r, p, since) {
+  const g = GAMES[r.game];
+  const gv = g.view(r, p);
+  return {
+    code: r.code, game: r.game, gameName: g.name, minPlayers: g.minPlayers, maxPlayers: g.maxPlayers,
+    phase: r.phase, countdownUntil: r.countdownUntil, now: Date.now(), me: r.p.indexOf(p), ...gv,
+    players: r.p.map((x, i) => ({ name: x.name, ready: !!x.ready, online: Date.now() - (x.seen || 0) < ONLINE_MS, ...gv.players[i] })),
+    chat: r.chat.filter(m => m.id > since && m.t >= p.joined).map(({ id, sys, name, text }) => ({ id, sys, name, text })),
+    chatSeq: r.chatSeq || 0,
+  };
+}
+
+async function body(req) {
+  if (req.method !== 'POST') return {};
+  let raw = '';
+  for await (const c of req) { raw += c; if (raw.length > 16000) throw Error('요청이 너무 큽니다.'); }
+  return JSON.parse(raw || '{}');
+}
+
+const server = http.createServer(async (req, res) => {
+  try {
+    if (req.url === '/' || req.url.startsWith('/?')) {
+      res.setHeader('Content-Type', 'text/html; charset=utf-8');
+      return res.end(fs.readFileSync(__dirname + '/index.html'));
+    }
+    if (!req.url.startsWith('/api/')) { res.writeHead(404); return res.end(); }
+    const b = await body(req);
+    const u = new URL(req.url, 'http://localhost');
+    const op = u.pathname.split('/').pop();
+
+    if (op === 'games') return send(res, 200, Object.values(GAMES).map(g => ({ id: g.id, name: g.name, minPlayers: g.minPlayers, maxPlayers: g.maxPlayers })));
+
+    if (op === 'create' || op === 'join') {
+      const code = op === 'create' ? id().slice(0, 6) : String(b.code || '').trim().toLowerCase();
+      let r = rooms.get(code);
+      if (op === 'create') {
+        const game = GAMES[b.game] ? b.game : 'lexio';
+        r = { code, game, p: [], phase: 'lobby', round: 0, chat: [], chatSeq: 0 };
+      }
+      if (!r || r.phase !== 'lobby' || r.p.length >= GAMES[r.game].maxPlayers) throw Error('입장할 수 없는 방입니다.');
+      const p = { token: id(), name: String(b.name || '').trim().slice(0, 16), h: [], score: 0, seen: Date.now(), joined: Date.now(), ready: false };
+      if (!p.name) throw Error('닉네임을 입력하세요.');
+      if (r.p.some(q => q.name === p.name)) throw Error('이미 사용 중인 닉네임입니다.');
+      if (op === 'create') rooms.set(code, r);
+      r.p.push(p);
+      note(r, `${p.name}님이 들어왔어요`);
+      checkReady(r);
+      return send(res, 200, { code, token: p.token });
+    }
+
+    const r = rooms.get(b.code || u.searchParams.get('code'));
+    const p = r?.p.find(x => x.token === (b.token || u.searchParams.get('token')));
+    if (!p) throw Error('방을 찾을 수 없습니다.');
+    p.seen = Date.now();
+    const g = GAMES[r.game];
+
+    if (op === 'leave') {
+      if (r.phase !== 'lobby') { r.phase = 'lobby'; g.reset(r); note(r, '플레이어가 나가서 대기실로 돌아왔어요'); }
+      r.p.splice(r.p.indexOf(p), 1);
+      note(r, `${p.name}님이 나갔어요`);
+      clearReady(r);
+      if (!r.p.length) rooms.delete(r.code);
+      return send(res, 200, { ok: true });
+    }
+    if (op === 'ready') {
+      if (!canReady(r)) throw Error('지금은 레디할 수 없습니다.');
+      p.ready = !p.ready;
+      checkReady(r);
+    }
+    if (op === 'chat') {
+      const text = String(b.text || '').replace(/\s+/g, ' ').trim().slice(0, CHAT_MAX);
+      if (!text) throw Error('메시지를 입력하세요.');
+      if (Date.now() - (p.lastChat || 0) < CHAT_GAP_MS) throw Error('조금 천천히 보내 주세요.');
+      p.lastChat = Date.now();
+      r.chatSeq++;
+      r.chat.push({ id: r.chatSeq, t: Date.now(), name: p.name, text });
+    }
+    if (op === 'act') {
+      if (req.method !== 'POST') throw Error('잘못된 요청');
+      tick(r);
+      if (r.phase === 'play' && Date.now() < r.introUntil) throw Error('선공 안내 중입니다.');
+      if (['play', 'pass'].includes(b.action) && b.turnId !== r.turnId) throw Error('차례가 변경되었습니다.');
+      notes(r, g.act(r, p, b));
+    }
+    const since = Number(b.since ?? u.searchParams.get('since') ?? 0) || 0;
+    send(res, 200, stateFor(r, p, since));
+  } catch (e) {
+    send(res, 400, { error: e.message });
+  }
+});
+server.listen(process.env.PORT || 3000, '0.0.0.0');
