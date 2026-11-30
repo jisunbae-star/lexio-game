@@ -3,7 +3,10 @@ const http = require('http');
 const fs = require('fs');
 const crypto = require('crypto');
 
-const GAMES = { lexio: require('./games/lexio') };
+const GAMES = {
+  lexio: require('./games/lexio'),
+  'no-thanks': require('./games/no-thanks'),
+};
 const COUNTDOWN_MS = 3000;   // 모두 레디 후 시작까지
 const CHAT_MAX = 50;         // 채팅 글자 수
 const CHAT_KEEP_MS = 15000;  // 전달용으로만 잠깐 보관 (기록 저장 안 함)
@@ -122,7 +125,7 @@ const server = http.createServer(async (req, res) => {
       if (req.method !== 'POST') throw Error('잘못된 요청');
       tick(r);
       if (r.phase === 'play' && Date.now() < r.introUntil) throw Error('선공 안내 중입니다.');
-      if (['play', 'pass'].includes(b.action) && b.turnId !== r.turnId) throw Error('차례가 변경되었습니다.');
+      if (['play', 'pass', 'take'].includes(b.action) && b.turnId !== r.turnId) throw Error('차례가 변경되었습니다.');
       notes(r, g.act(r, p, b));
     }
     const since = Number(b.since ?? u.searchParams.get('since') ?? 0) || 0;

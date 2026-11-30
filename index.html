@@ -192,6 +192,19 @@ input.field:focus{box-shadow:0 0 0 2px var(--blue)}
   .players{gap:6px}
   .roombar .btn-small{font-size:11px;padding:6px 8px}
 }
+
+.nt-only{display:none}
+[data-game="no-thanks"] .nt-only{display:revert}
+[data-game="no-thanks"] .lex-only{display:none!important}
+.nt-table{display:grid;justify-items:center;gap:12px;text-align:center}
+.nt-card{display:grid;place-items:center;width:104px;aspect-ratio:3/4;background:#f3ba79;color:#24170d;border-radius:14px;font-size:60px;font-weight:800;box-shadow:0 4px 0 #a36940}
+.nt-cards{display:flex;flex-wrap:wrap;gap:5px;margin-top:9px}
+.nt-number{display:inline-grid;place-items:center;min-width:28px;padding:3px 5px;border-radius:6px;background:var(--card2);font-variant-numeric:tabular-nums}
+.nt-number.chain-start{background:#f3ba79;color:#24170d;font-weight:700}
+#ntActions{gap:8px;margin-top:10px;grid-template-columns:1fr 1fr}
+[data-game="no-thanks"] #ntActions{display:grid}
+.nt-rules{padding-left:20px;margin:0;color:var(--sub)}
+.nt-rules li+li{margin-top:8px}
 </style>
 </head>
 <body>
@@ -219,7 +232,7 @@ input.field:focus{box-shadow:0 0 0 2px var(--blue)}
           <button class="btn-small" id="copyCode" onclick="copyLink(false)">코드 복사</button>
           <button class="btn-small" onclick="copyLink(true)">초대 링크 복사</button>
           <span class="spacer" style="flex:1"></span>
-          <span class="round-wrap"><span class="sub" id="roundLabel"></span><div class="steps" id="steps"></div></span>
+          <span class="round-wrap lex-only"><span class="sub" id="roundLabel"></span><div class="steps" id="steps"></div></span>
           <button class="btn-small" id="leaveBtn" onclick="leaveRoom()">나가기</button>
         </div>
         <div class="players" id="players"></div>
@@ -231,33 +244,38 @@ input.field:focus{box-shadow:0 0 0 2px var(--blue)}
           </div>
           <div id="result" class="result hidden"></div>
         </div>
-        <div class="card" id="table"><span class="sub" id="last">새 조합</span><div class="tiles" id="played"></div></div>
+        <div class="card lex-only" id="table"><span class="sub" id="last">새 조합</span><div class="tiles" id="played"></div></div>
+        <div class="card nt-table hidden" id="ntTable"><span class="sub" id="ntDeck"></span><div class="nt-card" id="ntCard"></div><strong id="ntPot"></strong></div>
         <div class="card" id="hand">
-          <div class="head"><h3>내 패 <span class="sub" id="count"></span></h3><span id="myTurn"></span><span class="hand-tools"><button onclick="openSheet('guide')">족보</button><button onclick="openSheet('chat')">채팅 <span class="badge" id="unread2"></span></button></span></div>
-          <div class="tiles" id="cards"></div>
-          <p id="noMove"></p>
-          <div id="actions">
+          <div class="head"><h3 class="lex-only">내 패 <span class="sub" id="count"></span></h3><h3 class="nt-only" id="ntChips"></h3><span id="myTurn"></span><span class="hand-tools"><button onclick="openSheet('guide')"><span class="lex-only">족보</span><span class="nt-only">규칙</span></button><button onclick="openSheet('chat')">채팅 <span class="badge" id="unread2"></span></button></span></div>
+          <div class="tiles lex-only" id="cards"></div>
+          <p class="lex-only" id="noMove"></p>
+          <div class="lex-only" id="actions">
             <button id="submit" class="btn-primary" onclick="action('play')">패 내기</button>
             <button id="pass" class="btn-gray" onclick="action('pass')">패스</button>
             <button class="btn-text" onclick="selected.clear();render()">선택 해제</button>
           </div>
+          <div class="nt-only" id="ntActions">
+            <button class="btn-primary" id="ntTake" onclick="action('take')">가져가기</button>
+            <button class="btn-gray" id="ntPass" onclick="action('pass')">노 땡스 · 칩 1개</button>
+          </div>
         </div>
       </div>
       <aside class="col side">
-        <div class="card"><h3>족보 가이드</h3><div id="guideDesk"></div></div>
+        <div class="card"><h3><span class="lex-only">족보 가이드</span><span class="nt-only">노 땡스 규칙</span></h3><div class="lex-only" id="guideDesk"></div><div class="nt-only" id="ntGuideDesk"></div></div>
         <div class="card"><h3>채팅</h3><div id="chatHomeDesk"></div></div>
       </aside>
     </div>
   </div>
 
   <div class="mobile-bar hidden" id="mobileBar">
-    <button onclick="openSheet('guide')">족보</button>
+    <button onclick="openSheet('guide')"><span class="lex-only">족보</span><span class="nt-only">규칙</span></button>
     <button onclick="openSheet('chat')">채팅 <span class="badge" id="unread"></span></button>
   </div>
 </main>
 
 <div class="backdrop" id="backdrop" onclick="closeSheet()"></div>
-<div class="sheet" id="guideSheet"><div class="sheet-head"><h3>족보 가이드</h3><button class="btn-small" onclick="closeSheet()">닫기</button></div><div id="guideMobile"></div></div>
+<div class="sheet" id="guideSheet"><div class="sheet-head"><h3><span class="lex-only">족보 가이드</span><span class="nt-only">노 땡스 규칙</span></h3><button class="btn-small" onclick="closeSheet()">닫기</button></div><div class="lex-only" id="guideMobile"></div><div class="nt-only" id="ntGuideMobile"></div></div>
 <div class="sheet" id="chatSheet"><div class="sheet-head"><h3>채팅</h3><button class="btn-small" onclick="closeSheet()">닫기</button></div><div id="chatHomeMobile" style="display:flex;flex-direction:column;flex:1;min-height:0"></div></div>
 <div id="toast"></div>
 <p id="msg"></p>
@@ -347,8 +365,11 @@ function render() {
   const s = state, playing = s.phase === 'play', intro = playing && s.now < s.introUntil, myTurn = playing && s.turn === s.me;
   $('game').dataset.phase = s.phase;
   $('entry').classList.add('hidden'); $('game').classList.remove('hidden'); $('mobileBar').classList.remove('hidden');
+  document.body.dataset.game = s.game;
   $('headSub').textContent = s.gameName;
   $('room').textContent = s.code;
+  if (s.game === 'no-thanks') { renderNoThanks(s, playing, myTurn); return; }
+  $('ntTable').classList.add('hidden');
   $('roundLabel').textContent = s.round ? `ROUND ${s.round} / ${s.rounds}` : '대기실';
   $('steps').replaceChildren(...Array.from({ length: s.rounds }, (_, i) => {
     const x = el('span');
@@ -424,6 +445,68 @@ function render() {
   syncHandHeight();
 }
 
+function renderNoThanks(s, playing, myTurn) {
+  const finished = s.phase === 'finished';
+  const me = s.players[s.me];
+  $('players').replaceChildren(...s.players.map((p, i) => {
+    const player = el('div', 'player' + (playing && s.turn === i ? ' active' : ''));
+    const name = el('div', 'name');
+    name.append(el('b', '', p.name + (i === s.me ? ' (나)' : '')));
+    if (playing && s.turn === i) name.append(el('span', 'tag blue', '차례'));
+    if (p.ready) name.append(el('span', 'tag green', '레디'));
+    if (!p.online) name.append(el('span', 'tag red', '연결 끊김'));
+    player.append(name);
+    if (playing || finished) {
+      player.append(el('div', 'score', '카드 점수 ' + p.points + '점'));
+      const cards = el('div', 'nt-cards');
+      p.cards.forEach((card, j) => {
+        const startsChain = card !== p.cards[j - 1] + 1;
+        const number = el('span', 'nt-number' + (startsChain ? ' chain-start' : ''), card);
+        number.title = startsChain ? card + '점' : '연속 카드 · 0점';
+        cards.append(number);
+      });
+      if (p.cards.length) player.append(cards);
+      else player.append(el('div', 'score', '가져온 카드 없음'));
+    }
+    return player;
+  }));
+
+  const playerCount = s.players.length + '/' + s.maxPlayers + '명';
+  $('status').textContent = playing ? s.players[s.turn].name + '님 차례'
+    : finished ? '게임 종료 · 모두 레디하면 새 게임'
+    : (s.players.length < s.minPlayers ? '친구를 기다리는 중 (최소 ' + s.minPlayers + '명) · ' : '모두 레디하면 시작해요 · ') + playerCount;
+  const ready = $('ready');
+  ready.className = (me.ready ? 'btn-gray' : 'btn-primary') + (playing ? ' hidden' : '');
+  ready.textContent = me.ready ? '레디 취소' : finished ? '새 게임 레디' : '레디';
+
+  const result = $('result');
+  result.classList.toggle('hidden', !finished);
+  result.replaceChildren();
+  if (finished) {
+    result.append(el('h3', '', (s.winners.length > 1 ? '공동 우승 · ' : '우승 · ') + s.winners.join(', ')));
+    const table = el('table');
+    const header = table.createTHead().insertRow();
+    ['플레이어', '카드 점수', '남은 칩', '최종 점수'].forEach(label => header.append(el('th', '', label)));
+    const rows = table.createTBody();
+    [...s.players].sort((a, b) => a.score - b.score).forEach(p => {
+      rows.insertRow().append(el('td', '', p.name), el('td', '', p.points), el('td', '', p.chips), el('td', '', p.score));
+    });
+    result.append(table);
+  }
+
+  $('ntTable').classList.toggle('hidden', !playing);
+  $('hand').classList.toggle('hidden', !playing);
+  $('ntDeck').textContent = '남은 덱 ' + s.remaining + '장';
+  $('ntCard').textContent = s.card ?? '';
+  $('ntPot').textContent = '카드 위 칩 ' + s.pot + '개';
+  $('ntChips').textContent = '내 칩 ' + me.chips + '개';
+  $('ntTake').disabled = !myTurn;
+  $('ntPass').disabled = !myTurn || me.chips === 0;
+  clockOffset = s.now - Date.now();
+  updateClock();
+  syncHandHeight();
+}
+
 // 원형 시계 (차례인 사람 카드) + 내 차례 표시
 function updateClock() {
   if (!state) return;
@@ -434,8 +517,8 @@ function updateClock() {
   const c = $('clock');
   if (c) { const f = c.querySelector('.fgc'); f.style.strokeDashoffset = 119.4 * (1 - sec / total); f.style.stroke = color; c.querySelector('span').textContent = sec; }
   const mine = s.phase === 'play' && s.turn === s.me;
-  $('myTurn').textContent = mine ? `내 차례 · ${sec}초` : '';
-  $('myTurn').style.color = mine ? color : '';
+  $('myTurn').textContent = mine ? (s.game === 'no-thanks' ? '내 차례' : `내 차례 · ${sec}초`) : '';
+  $('myTurn').style.color = mine && s.deadline ? color : '';
   if (s.countdownUntil) { const left = Math.max(0, Math.ceil((s.countdownUntil - Date.now() - clockOffset) / 1000)); $('countdown').textContent = left ? `${left}초 뒤 시작` : '시작!'; }
   else $('countdown').textContent = '';
 }
@@ -499,6 +582,19 @@ function buildGuide(target, size) {
 }
 buildGuide($('guideDesk'), '');
 buildGuide($('guideMobile'), 'mid');
+function buildNoThanksGuide(target) {
+  const list = el('ol', 'nt-rules');
+  [
+    '3~7명이 플레이해요. 3~35 카드 중 무작위로 9장을 빼고 24장을 사용해요.',
+    '3~5명은 칩 11개씩, 6명은 9개씩, 7명은 7개씩 받아요. 보유한 칩 수는 비공개예요.',
+    '가져가면 카드와 그 위의 칩을 받고, 다음 카드도 내가 먼저 결정해요.',
+    '거절하면 칩 1개를 카드 위에 올리고 같은 카드를 다음 사람에게 넘겨요. 칩이 없으면 가져가야 해요.',
+    '마지막 카드를 가져가면 게임이 끝나요. 연속된 카드 묶음마다 가장 작은 숫자만 더하고 남은 칩 수를 빼요. 가장 낮은 점수가 우승이에요.',
+  ].forEach(rule => list.append(el('li', '', rule)));
+  target.append(list);
+}
+buildNoThanksGuide($('ntGuideDesk'));
+buildNoThanksGuide($('ntGuideMobile'));
 
 // 채팅 상자를 화면 크기에 맞는 자리로 옮김
 $('chatHomeDesk').append($('chatTpl').content.cloneNode(true));
@@ -526,6 +622,8 @@ if (typeof ResizeObserver !== 'undefined') new ResizeObserver(syncHandHeight).ob
 
 function resetRoom() {
   version++; session = null; state = null; selected.clear(); localStorage.removeItem('lexio'); lastChat = 0; clearChat(); closeSheet();
+  delete document.body.dataset.game;
+  $('headSub').textContent = 'PRIVATE GAME ROOM';
   $('entry').classList.remove('hidden'); $('game').classList.add('hidden'); $('mobileBar').classList.add('hidden');
 }
 async function leaveRoom() {
