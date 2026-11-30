@@ -45,7 +45,7 @@ async function integration() {
       try { games = await (await fetch(base + '/api/games')).json(); }
       catch { await delay(50); }
     }
-    assert.deepEqual(games.map(g => g.id), ['lexio', 'no-thanks']);
+    assert.deepEqual(games.map(g => g.id), ['lexio', 'no-thanks', 'mud-pigs', 'number-stack']);
     const first = await post('create', { game: 'no-thanks', name: '하나' });
     const seats = [first];
     for (let i = 1; i < 7; i++) seats.push(await post('join', { code: first.code, name: '친구' + i }));
