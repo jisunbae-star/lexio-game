@@ -45,7 +45,7 @@ async function integration() {
       try { games = await (await fetch(base + '/api/games')).json(); }
       catch { await delay(50); }
     }
-    assert.deepEqual(games.map(g => g.id), ['lexio', 'no-thanks', 'mud-pigs', 'number-stack']);
+    assert.ok(games.some(g => g.id === 'no-thanks')); // 게임이 늘어나도 깨지지 않게 포함 여부만 확인
     const first = await post('create', { game: 'no-thanks', name: '하나' });
     const seats = [first];
     for (let i = 1; i < 7; i++) seats.push(await post('join', { code: first.code, name: '친구' + i }));
@@ -89,10 +89,12 @@ async function integration() {
     assert.ok(state.players.every(p => p.cards.length === 0));
     await post('leave', seats[6]);
     state = await post('state', first);
-    assert.equal(state.phase, 'lobby');
-    assert.equal(state.players.length, 6);
-    assert.equal(state.card, null);
-    assert.equal(state.players[0].chips, 0);
+    // 게임 중에 나가면 판은 계속되고, 나간 사람은 '나감'으로 남아 차례가 자동으로 넘어감
+    assert.equal(state.phase, 'play');
+    assert.equal(state.players.length, 7);
+    assert.equal(state.players[6].left, true);
+    assert.notEqual(state.turn, 6);
+    assert.ok(state.deadline > state.now);
     console.log('노 땡스 규칙 및 서버 통합 테스트 통과');
   } finally {
     server.kill();

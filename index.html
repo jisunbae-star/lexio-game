@@ -61,6 +61,10 @@ input.field:focus{box-shadow:0 0 0 2px var(--blue)}
 .recent{display:flex;align-items:center;gap:6px;margin-top:10px;min-height:34px;font-size:12px;color:var(--sub)}
 /* 원형 시계 */
 .clock{position:relative;width:44px;height:44px;flex:none}
+.player{position:relative}
+.clock.corner{position:absolute;top:8px;right:10px;width:34px;height:34px}
+.clock.corner span{font-size:11px}
+.player.active .name{padding-right:42px;min-height:30px}
 .clock svg{transform:rotate(-90deg)}
 .clock .bgc{stroke:var(--card2)}
 .clock .fgc{stroke:var(--blue);transition:stroke-dashoffset .2s linear,stroke .2s}
@@ -226,6 +230,39 @@ input.field:focus{box-shadow:0 0 0 2px var(--blue)}
 .stack-cards{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
 .stack-number{display:grid;place-items:center;min-width:29px;aspect-ratio:3/4;border:1px solid #9cdbc7;border-radius:6px;background:#d1f5e9;color:#183c38;font-size:17px;font-weight:800;font-variant-numeric:tabular-nums}
 .stack-bust .stack-number{opacity:.5}
+
+.nn-only{display:none}
+[data-game="ninety-nine"] .nn-only,[data-game="ninety-nine"] .rules-only{display:revert}
+[data-game="ninety-nine"] .lex-only{display:none!important}
+.nn-table{justify-items:center;gap:10px;text-align:center;padding:22px 18px}
+[data-game="ninety-nine"] .nn-table{display:grid}
+.nn-total{font-size:64px;font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
+.nn-total.hot{color:#f77c87}.nn-total.warm{color:#ffb36b}
+.nn-meter{width:min(100%,360px);height:8px;border-radius:8px;background:var(--card2);overflow:hidden}
+.nn-meter i{display:block;height:100%;background:var(--blue);transition:width .3s}
+.nn-info{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.pc{display:inline-grid;grid-template-rows:1fr auto;align-items:center;justify-items:center;width:64px;height:90px;padding:6px 4px;background:#fffdf8;color:#1e1e24;border-radius:10px;box-shadow:0 3px 0 #c9c2b4;font-weight:800;line-height:1}
+.pc .rk{font-size:28px}.pc .st{font-size:24px;align-self:center}.pc .ef{font-size:11px;font-weight:600;color:#6b7280}
+.pc.red{color:#d63447}
+.pc.small{width:44px;height:62px;padding:4px 2px}.pc.small .rk{font-size:15px}.pc.small .st{font-size:16px}.pc.small .ef{display:none}
+.nn-hand{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.nn-select{background:var(--card2);color:var(--text);border:0;border-radius:10px;padding:7px 4px;font-size:13px}
+.pc.dim{opacity:.35}
+.pc.nn-pm{background:#e6f0ff;color:#1b4fae}
+.pc.nn-zero{background:#e8f8ef;color:#1d7a46}
+.pc.nn-joker{background:#fde8ec;color:#c22a46}
+.pc.nn-joker .rk{font-size:15px}
+.nn-slot{display:grid;justify-items:center;gap:6px}
+.nn-slot .pc{width:100%;max-width:92px;height:auto;aspect-ratio:5/7;grid-template-rows:1fr auto}
+.nn-slot button.pc:disabled{opacity:.35}
+.nn-slot button.pc.playable:hover{transform:translateY(-4px)}
+.nn-ace{display:flex;gap:4px;flex-wrap:wrap;justify-content:center}
+.nn-ace button{padding:8px 10px;font-size:13px;border-radius:10px;background:var(--blue);color:#fff}
+.nn-ace button:disabled{background:var(--card2);color:var(--sub)}
+.tokens{display:flex;gap:4px;margin-top:6px}
+.tokens i{width:12px;height:12px;border-radius:50%;background:#f3c35b}
+.tokens i.off{background:var(--card2)}
+.player.out{opacity:.45}
 .stack-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:8px}
 .stack-actions button{padding:10px 4px;min-height:44px}
 .stack-meta{margin-top:8px}
@@ -270,8 +307,9 @@ input.field:focus{box-shadow:0 0 0 2px var(--blue)}
         </div>
         <div class="card lex-only" id="table"><span class="sub" id="last">새 조합</span><div class="tiles" id="played"></div></div>
         <div class="card nt-table hidden" id="ntTable"><span class="sub" id="ntDeck"></span><div class="nt-card" id="ntCard"></div><strong id="ntPot"></strong></div>
+        <div class="card nn-only nn-table" id="nnTable"><span class="sub" id="nnRound"></span><div class="nn-total" id="nnTotal">0</div><div class="nn-meter"><i id="nnMeter"></i></div><div class="nn-info"><span class="tag" id="nnDir"></span><span class="tag" id="nnDeck"></span></div><div id="nnLast" class="sub"></div></div>
         <div class="card" id="hand">
-          <div class="head"><h3 class="lex-only">내 패 <span class="sub" id="count"></span></h3><h3 class="nt-only" id="ntChips"></h3><h3 class="pig-only">내 카드</h3><h3 class="stack-only">플립</h3><span id="myTurn"></span><span class="hand-tools"><button onclick="openSheet('guide')"><span class="lex-only">족보</span><span class="rules-only">규칙</span></button><button onclick="openSheet('chat')">채팅 <span class="badge" id="unread2"></span></button></span></div>
+          <div class="head"><h3 class="lex-only">내 패 <span class="sub" id="count"></span></h3><h3 class="nt-only" id="ntChips"></h3><h3 class="pig-only">내 카드</h3><h3 class="stack-only">플립</h3><h3 class="nn-only">내 카드</h3><span id="myTurn"></span><span class="hand-tools"><button onclick="openSheet('guide')"><span class="lex-only">족보</span><span class="rules-only">규칙</span></button><button onclick="openSheet('chat')">채팅 <span class="badge" id="unread2"></span></button></span></div>
           <div class="tiles lex-only" id="cards"></div>
           <p class="lex-only" id="noMove"></p>
           <div class="lex-only" id="actions">
@@ -291,6 +329,7 @@ input.field:focus{box-shadow:0 0 0 2px var(--blue)}
             <div class="pig-hand" id="pigHand"></div>
             <div class="pig-controls"><span class="sub" id="pigHint"></span><button class="btn-small" id="pigDiscard" onclick="action('pig-discard', { slot: [...selected][0] })">버리고 뽑기</button></div>
           </div>
+          <div class="nn-only"><div class="nn-hand" id="nnHand"></div><div class="sub" id="nnHint" style="margin-top:10px"></div></div>
           <div class="nt-only" id="ntActions">
             <button class="btn-primary" id="ntTake" onclick="action('take')">가져가기</button>
             <button class="btn-gray" id="ntPass" onclick="action('pass')">노 땡스 · 칩 1개</button>
@@ -298,7 +337,7 @@ input.field:focus{box-shadow:0 0 0 2px var(--blue)}
         </div>
       </div>
       <aside class="col side">
-        <div class="card"><h3><span class="lex-only">족보 가이드</span><span class="nt-only">노 땡스 규칙</span><span class="pig-only">진흙 소동 규칙</span><span class="stack-only">플립 규칙</span></h3><div class="lex-only" id="guideDesk"></div><div class="nt-only" id="ntGuideDesk"></div><div class="pig-only" id="pigGuideDesk"></div><div class="stack-only" id="stackGuideDesk"></div></div>
+        <div class="card"><h3><span class="lex-only">족보 가이드</span><span class="nt-only">노 땡스 규칙</span><span class="pig-only">깨돼더돼 규칙</span><span class="stack-only">플립 규칙</span><span class="nn-only">구십구 규칙</span></h3><div class="lex-only" id="guideDesk"></div><div class="nt-only" id="ntGuideDesk"></div><div class="pig-only" id="pigGuideDesk"></div><div class="stack-only" id="stackGuideDesk"></div><div class="nn-only" id="nnGuideDesk"></div></div>
         <div class="card"><h3>채팅</h3><div id="chatHomeDesk"></div></div>
       </aside>
     </div>
@@ -311,7 +350,7 @@ input.field:focus{box-shadow:0 0 0 2px var(--blue)}
 </main>
 
 <div class="backdrop" id="backdrop" onclick="closeSheet()"></div>
-<div class="sheet" id="guideSheet"><div class="sheet-head"><h3><span class="lex-only">족보 가이드</span><span class="nt-only">노 땡스 규칙</span><span class="pig-only">진흙 소동 규칙</span><span class="stack-only">플립 규칙</span></h3><button class="btn-small" onclick="closeSheet()">닫기</button></div><div class="lex-only" id="guideMobile"></div><div class="nt-only" id="ntGuideMobile"></div><div class="pig-only" id="pigGuideMobile"></div><div class="stack-only" id="stackGuideMobile"></div></div>
+<div class="sheet" id="guideSheet"><div class="sheet-head"><h3><span class="lex-only">족보 가이드</span><span class="nt-only">노 땡스 규칙</span><span class="pig-only">깨돼더돼 규칙</span><span class="stack-only">플립 규칙</span><span class="nn-only">구십구 규칙</span></h3><button class="btn-small" onclick="closeSheet()">닫기</button></div><div class="lex-only" id="guideMobile"></div><div class="nt-only" id="ntGuideMobile"></div><div class="pig-only" id="pigGuideMobile"></div><div class="stack-only" id="stackGuideMobile"></div><div class="nn-only" id="nnGuideMobile"></div></div>
 <div class="sheet" id="chatSheet"><div class="sheet-head"><h3>채팅</h3><button class="btn-small" onclick="closeSheet()">닫기</button></div><div id="chatHomeMobile" style="display:flex;flex-direction:column;flex:1;min-height:0"></div></div>
 <div id="toast"></div>
 <p id="msg"></p>
@@ -408,6 +447,7 @@ function render() {
   $('ntTable').classList.add('hidden');
   if (s.game === 'mud-pigs') { renderMudPigs(s, playing, myTurn); return; }
   if (s.game === 'number-stack') { renderNumberStack(s, playing, myTurn); return; }
+  if (s.game === 'ninety-nine') { renderNinetyNine(s, playing, myTurn); return; }
   $('roundLabel').textContent = s.round ? `ROUND ${s.round} / ${s.rounds}` : '대기실';
   $('steps').replaceChildren(...Array.from({ length: s.rounds }, (_, i) => {
     const x = el('span');
@@ -422,7 +462,7 @@ function render() {
     const n = el('div', 'name'); n.append(el('b', '', p.name + (i === s.me ? ' (나)' : '')));
     if (playing && s.leader === p.name && s.first) n.append(el('span', 'tag blue', '선공'));
     if (s.phase !== 'play' && p.ready) n.append(el('span', 'tag green', '레디'));
-    if (!p.online) n.append(el('span', 'tag red', '연결 끊김'));
+    if (p.left) n.append(el('span', 'tag red', '나감')); else if (!p.online) n.append(el('span', 'tag red', '연결 끊김'));
     d.append(n);
     const m = el('div', 'pmain');
     const left = el('div');
@@ -492,8 +532,9 @@ function renderNoThanks(s, playing, myTurn) {
     name.append(el('b', '', p.name + (i === s.me ? ' (나)' : '')));
     if (playing && s.turn === i) name.append(el('span', 'tag blue', '차례'));
     if (p.ready) name.append(el('span', 'tag green', '레디'));
-    if (!p.online) name.append(el('span', 'tag red', '연결 끊김'));
+    if (p.left) name.append(el('span', 'tag red', '나감')); else if (!p.online) name.append(el('span', 'tag red', '연결 끊김'));
     player.append(name);
+    if (playing && s.turn === i && s.deadline) { const c = clockEl(); c.classList.add('corner'); player.append(c); }
     if (playing || finished) {
       player.append(el('div', 'score', '카드 점수 ' + p.points + '점'));
       const cards = el('div', 'nt-cards');
@@ -578,8 +619,9 @@ function renderMudPigs(s, playing, myTurn) {
     name.append(el('b', '', p.name + (mine ? ' (나)' : '')));
     if (playing && s.turn === i) name.append(el('span', 'tag blue', '차례'));
     if (p.ready) name.append(el('span', 'tag green', '레디'));
-    if (!p.online) name.append(el('span', 'tag red', '연결 끊김'));
+    if (p.left) name.append(el('span', 'tag red', '나감')); else if (!p.online) name.append(el('span', 'tag red', '연결 끊김'));
     player.append(name);
+    if (playing && s.turn === i && s.deadline) { const c = clockEl(); c.classList.add('corner'); player.append(c); }
     if (playing || finished) {
       const row = el('div', 'pig-row');
       p.pigs.forEach((pig, j) => {
@@ -647,8 +689,9 @@ function renderNumberStack(s, playing, myTurn) {
     name.append(el('b', '', p.name + (i === s.me ? ' (나)' : '')));
     if (p.ready) name.append(el('span', 'tag green', '레디'));
     if (playing && i === s.turn) name.append(el('span', 'tag blue', '차례'));
-    if (!p.online) name.append(el('span', 'tag red', '연결 끊김'));
+    if (p.left) name.append(el('span', 'tag red', '나감')); else if (!p.online) name.append(el('span', 'tag red', '연결 끊김'));
     player.append(name);
+    if (playing && s.turn === i && s.deadline) { const c = clockEl(); c.classList.add('corner'); player.append(c); }
     if (s.round) {
       player.append(el('div', 'score', '누적 ' + p.total + '점 · 금고 ' + p.bank + '점'));
       player.append(el('div', 'score', roundEnd ? '이번 라운드 ' + p.points + '점' : labels[p.status]));
@@ -686,6 +729,103 @@ function renderNumberStack(s, playing, myTurn) {
   updateClock();
   syncHandHeight();
 }
+
+// ===== 구십구 =====
+function nnFace(c) { return c.t === 'n' ? String(c.v) : c.t === 'pm' ? '±' + c.v : c.t === 'zero' ? '0' : 'JOKER'; }
+function nnEffect(c) { return c.t === 'n' ? '+' + c.v : c.t === 'pm' ? '+ 또는 −' : c.t === 'zero' ? '방향 전환' : '60~99'; }
+function nnCard(c, tag = 'div', small = false) {
+  const d = el(tag, 'pc nn-' + c.t + (small ? ' small' : ''));
+  d.append(el('span', 'rk', nnFace(c)), el('span', 'ef', nnEffect(c)));
+  d.setAttribute('aria-label', nnFace(c) + ' 카드 · ' + nnEffect(c));
+  return d;
+}
+function renderNinetyNine(s, playing, myTurn) {
+  const finished = s.phase === 'finished';
+  const me = s.players[s.me];
+  $('players').replaceChildren(...s.players.map((p, i) => {
+    const player = el('div', 'player' + (playing && s.turn === i ? ' active' : '') + (p.out ? ' out' : ''));
+    const name = el('div', 'name');
+    name.append(el('b', '', p.name + (i === s.me ? ' (나)' : '')));
+    if (playing && s.turn === i) name.append(el('span', 'tag blue', '차례'));
+    if (p.out) name.append(el('span', 'tag', '탈락'));
+    if (finished && p.name === s.winner) name.append(el('span', 'tag green', '우승'));
+    if (p.ready) name.append(el('span', 'tag green', '레디'));
+    if (p.left) name.append(el('span', 'tag red', '나감')); else if (!p.online) name.append(el('span', 'tag red', '연결 끊김'));
+    player.append(name);
+    if (playing && s.turn === i && s.deadline) { const c = clockEl(); c.classList.add('corner'); player.append(c); }
+    if (s.round) player.append(el('div', 'score', p.out ? '탈락' : '손패 ' + p.handCount + '장'));
+    return player;
+  }));
+
+  const count = s.players.length + '/' + s.maxPlayers + '명';
+  const aliveCount = s.players.filter(p => !p.out).length;
+  $('status').textContent = playing ? `${s.players[s.turn].name}님 차례 · 남은 사람 ${aliveCount}명`
+    : finished ? '게임 종료 · 모두 레디하면 새 게임'
+    : (s.players.length < s.minPlayers ? '친구를 기다리는 중 (최소 ' + s.minPlayers + '명) · ' : '모두 레디하면 시작해요 · ') + count;
+  const ready = $('ready');
+  ready.className = (me.ready ? 'btn-gray' : 'btn-primary') + (playing ? ' hidden' : '');
+  ready.textContent = me.ready ? '레디 취소' : finished ? '새 게임 레디' : '레디';
+  const result = $('result');
+  result.replaceChildren();
+  result.classList.toggle('hidden', !finished);
+  if (finished) {
+    result.append(el('h3', '', '우승 · ' + (s.winner || '')));
+    if (s.outOrder.length) result.append(el('div', 'sub', '탈락 순서 · ' + s.outOrder.join(' → ')));
+  }
+
+  $('nnTable').classList.toggle('hidden', !s.round);
+  $('nnRound').textContent = '현재 합계';
+  const t = $('nnTotal'); t.textContent = s.total; t.className = 'nn-total' + (s.total >= 90 ? ' hot' : s.total >= 75 ? ' warm' : '');
+  $('nnMeter').style.width = Math.min(100, s.total / 99 * 100) + '%';
+  $('nnDir').textContent = s.dir === 1 ? '순서 ↻ 정방향' : '순서 ↺ 역방향';
+  $('nnDeck').textContent = '남은 덱 ' + s.remaining + '장';
+  const last = $('nnLast'); last.replaceChildren();
+  if (s.lastCard) { const w = el('div'); w.style.cssText = 'display:flex;align-items:center;gap:8px;justify-content:center'; w.append(nnCard(s.lastCard, 'div', true), el('span', '', `${s.lastCard.by} · ${s.lastCard.label}`)); last.append(w); }
+
+  $('hand').classList.toggle('hidden', !playing || me.out);
+  $('nnHand').replaceChildren(...s.hand.map(c => {
+    const slot = el('div', 'nn-slot');
+    const card = nnCard(c, 'div');
+    const opts = el('div', 'nn-ace');
+    const play = extra => action('nn-play', { key: c.k, ...extra });
+    if (c.t === 'pm') {
+      for (const [mode, txt] of [['+', '+' + c.v], ['-', '−' + c.v]]) {
+        const next = mode === '+' ? s.total + c.v : s.total - c.v;
+        const b = el('button', '', txt); b.disabled = !myTurn || next > 99 || next < 0; b.onclick = () => play({ mode }); opts.append(b);
+      }
+    } else if (c.t === 'joker') {
+      const sel = el('select', 'nn-select'); sel.setAttribute('aria-label', '조커로 부를 수');
+      for (let v = 99; v >= s.jokerMin; v--) { const o = el('option', '', v); o.value = v; sel.append(o); }
+      const b = el('button', '', '내기'); b.disabled = !myTurn; b.onclick = () => play({ value: Number(sel.value) });
+      sel.disabled = !myTurn; opts.append(sel, b);
+    } else {
+      const next = c.t === 'n' ? s.total + c.v : s.total;
+      const b = el('button', '', '내기'); b.disabled = !myTurn || next > 99; b.onclick = () => play({}); opts.append(b);
+      if (myTurn && next > 99) card.classList.add('dim');
+    }
+    slot.append(card, opts);
+    return slot;
+  }));
+  $('nnHint').textContent = myTurn ? '99를 넘지 않는 카드를 골라 내세요. 낼 카드가 없으면 탈락해요.' : playing ? '다른 사람 차례예요.' : '';
+  clockOffset = s.now - Date.now();
+  updateClock();
+  syncHandHeight();
+}
+function buildNinetyNineGuide(target) {
+  const list = el('ol', 'nt-rules');
+  [
+    '2~10명. 카드를 섞어 한 사람에 5장씩 나눠요.',
+    '차례마다 카드 1장을 내고 합계를 불러요. 낸 뒤에는 1장을 뽑아요.',
+    '숫자 카드(1~8, 10)는 그만큼 더해요.',
+    '±9 · ±10 카드는 더하거나 뺄 수 있어요.',
+    '0 카드는 합계 그대로, 순서 방향을 바꿔요.',
+    '조커(2장)는 지금 합계와 상관없이 60~99 중 원하는 수로 만들어요.',
+    '99를 넘기지 않는 카드를 한 장도 낼 수 없으면 바로 탈락해요. 마지막까지 남은 사람이 이겨요.',
+  ].forEach(rule => list.append(el('li', '', rule)));
+  target.append(list);
+}
+buildNinetyNineGuide($('nnGuideDesk'));
+buildNinetyNineGuide($('nnGuideMobile'));
 
 // 원형 시계 (차례인 사람 카드) + 내 차례 표시
 function updateClock() {

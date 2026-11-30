@@ -136,11 +136,16 @@ function act(r, p, b) {
 }
 
 // 시간 초과 처리 (공통 서버가 주기적으로 호출)
+// 시간 초과·나간 사람 차례: 패스, 새 판이면 가장 낮은 패 1장
+function auto(r) {
+  const p = r.p[r.turn];
+  return act(r, p, r.last ? { action: 'pass' } : { action: 'play', keys: [p.h[0].k] });
+}
+
 function tick(r) {
   if (r.phase === 'play' && r.deadline && Date.now() >= r.deadline) {
     const p = r.p[r.turn];
-    const notes = act(r, p, r.last ? { action: 'pass' } : { action: 'play', keys: [p.h[0].k] });
-    return [`${p.name}님 시간 초과`, ...notes];
+    return [`${p.name}님 시간 초과`, ...auto(r)];
   }
   return [];
 }
@@ -164,6 +169,8 @@ function reset(r) {
 
 module.exports = {
   id: 'lexio', name: '렉시오', minPlayers: 3, maxPlayers: 5,
-  start, act, tick, view, reset,
+  turnActions: ['play', 'pass'],
+  ownTimer: true, // 선공 안내(3초) 때문에 시간 제한을 직접 관리
+  start, act, auto, tick, view, reset,
   _test: { hand, beats, canPlay, combo, rank, val, unbeatable },
 };

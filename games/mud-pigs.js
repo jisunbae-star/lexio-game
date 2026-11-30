@@ -28,7 +28,7 @@ function start(room) {
   room.round = 1;
   room.turn = randomInt(room.p.length);
   room.turnId = (room.turnId || 0) + 1;
-  return '진흙 소동 시작 · ' + room.p[room.turn].name + '님 차례';
+  return '깨돼더돼 시작 · ' + room.p[room.turn].name + '님 차례';
 }
 
 function act(room, player, body) {
@@ -69,7 +69,7 @@ function act(room, player, body) {
     room.winner = player.name;
     room.phase = 'finished';
     room.turn = null;
-    return [player.name + '님이 진흙 소동에서 이겼어요!'];
+    return [player.name + '님이 깨돼더돼에서 이겼어요!'];
   }
   if (!room.deck.length) {
     room.deck = shuffle(room.discard);
@@ -89,7 +89,13 @@ function view(room, viewer) {
   };
 }
 
+// 시간 초과·나간 사람 차례: 첫 번째 카드 버리고 뽑기
+function auto(room) {
+  return act(room, room.p[room.turn], { action: 'pig-discard', slot: 0 });
+}
+
 module.exports = {
-  id: 'mud-pigs', name: '진흙 소동', minPlayers: 2, maxPlayers: 4,
-  start, act, reset, view, tick: () => [],
+  id: 'mud-pigs', name: '깨돼더돼', minPlayers: 2, maxPlayers: 4,
+  turnActions: ['pig-card', 'pig-discard'],
+  start, act, auto, reset, view,
 };

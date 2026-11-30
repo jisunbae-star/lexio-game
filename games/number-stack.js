@@ -37,7 +37,7 @@ function finish(room) {
   return ['게임 종료 · ' + room.winners.join(', ')];
 }
 
-function act(room, p, { action }) {
+function act(room, p, { action }, force = false) {
   if (room.phase !== 'play' || room.p[room.turn] !== p) throw Error('내 차례가 아닙니다.');
   if (action === 'stack-draw') {
     const card = room.deck.pop();
@@ -55,7 +55,7 @@ function act(room, p, { action }) {
     p.locked = true;
     room.lastMove = p.name + '님이 ' + p.bank + '점을 금고에 넣었어요.';
   } else if (action === 'stack-stop') {
-    if (!p.cards.length && !p.locked) throw Error('먼저 카드를 한 장 뽑아 주세요.');
+    if (!force && !p.cards.length && !p.locked) throw Error('먼저 카드를 한 장 뽑아 주세요.');
     p.status = 'stopped';
     room.lastMove = p.name + '님이 ' + (p.bank + sum(p.cards)) + '점으로 멈췄어요.';
   } else {
@@ -79,7 +79,13 @@ function view(room) {
   };
 }
 
+// 시간 초과·나간 사람 차례: 지금 점수로 멈추기
+function auto(room) {
+  return act(room, room.p[room.turn], { action: 'stack-stop' }, true);
+}
+
 module.exports = {
   id: 'number-stack', name: '플립', minPlayers: 2, maxPlayers: 5,
-  start, act, view, reset, tick: () => [],
+  turnActions: ['stack-draw', 'stack-lock', 'stack-stop'],
+  start, act, auto, view, reset,
 };

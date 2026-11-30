@@ -45,4 +45,4 @@ assert.equal(room.winner, a.name);
 assert.equal(room.turn, null);
 game.start(room);
 assert.ok(room.p.every(p => p.pigs.every(pig => !pig.muddy && !pig.coat)));
-console.log('진흙 소동 카드 효과·덱 재사용·우승 테스트 통과');
+console.log('깨돼더돼 카드 효과·덱 재사용·우승 테스트 통과');

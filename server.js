@@ -8,12 +8,14 @@ const GAMES = {
   'no-thanks': require('./games/no-thanks'),
   'mud-pigs': require('./games/mud-pigs'),
   'number-stack': require('./games/number-stack'),
+  'ninety-nine': require('./games/ninety-nine'),
 };
 const COUNTDOWN_MS = 3000;   // 모두 레디 후 시작까지
 const CHAT_MAX = 50;         // 채팅 글자 수
 const CHAT_KEEP_MS = 15000;  // 전달용으로만 잠깐 보관 (기록 저장 안 함)
 const CHAT_GAP_MS = 700;     // 연속 전송 제한
 const ONLINE_MS = 15000;
+const TURN_MS = 30000;       // 게임 파일에 turnMs가 없을 때 차례 제한 시간
 const SITE_INVITE_KEY = process.env.SITE_INVITE_KEY?.trim();
 const ACCESS_COOKIE = 'bodong_access';
 
@@ -66,13 +68,44 @@ function checkReady(r) {
   if (!all) r.countdownUntil = null;
 }
 
+// 차례가 바뀔 때마다 제한 시간을 새로 잼 (ownTimer인 게임은 게임 파일이 직접 관리)
+function syncTimer(r, g) {
+  if (g.ownTimer) return;
+  if (r.phase !== 'play') { r.deadline = null; r.timerTurn = null; return; }
+  if (r.timerTurn !== r.turnId) { r.timerTurn = r.turnId; r.deadline = Date.now() + (g.turnMs || TURN_MS); }
+}
+
+// 나간 사람 차례는 바로, 시간 초과는 제한 시간이 지나면 게임 파일의 auto()로 자동 진행
+function autoTurns(r, g) {
+  for (let guard = 0; guard < 50 && r.phase === 'play'; guard++) {
+    const cur = r.p[r.turn];
+    if (!cur) return;
+    if (cur.left) { notes(r, g.auto(r)); syncTimer(r, g); continue; }
+    if (!g.ownTimer && r.deadline && Date.now() >= r.deadline) { notes(r, [`${cur.name}님 시간 초과`, ...g.auto(r)]); syncTimer(r, g); continue; }
+    return;
+  }
+}
+
+// 판이 끝나면 나간 사람을 명단에서 정리
+function dropLeft(r, g) {
+  if (r.phase === 'play' || !r.p.some(q => q.left)) return;
+  r.p = r.p.filter(q => !q.left);
+  if (!r.p.length) { rooms.delete(r.code); return; }
+  if (r.phase === 'end' && r.p.length < g.minPlayers) { r.phase = 'lobby'; g.reset(r); note(r, '인원이 부족해서 대기실로 돌아왔어요'); }
+  clearReady(r);
+}
+
 function tick(r) {
   const g = GAMES[r.game];
   if (r.countdownUntil && Date.now() >= r.countdownUntil) {
     r.countdownUntil = null;
     if (r.p.length >= g.minPlayers && r.p.every(q => q.ready)) { clearReady(r); notes(r, [g.start(r)]); }
   }
-  notes(r, g.tick(r));
+  syncTimer(r, g);
+  autoTurns(r, g);
+  if (g.tick) notes(r, g.tick(r));
+  syncTimer(r, g);
+  dropLeft(r, g);
   pruneChat(r);
 }
 setInterval(() => { for (const r of rooms.values()) tick(r); }, 250);
@@ -82,8 +115,9 @@ function stateFor(r, p, since) {
   const gv = g.view(r, p);
   return {
     code: r.code, game: r.game, gameName: g.name, minPlayers: g.minPlayers, maxPlayers: g.maxPlayers,
-    phase: r.phase, countdownUntil: r.countdownUntil, now: Date.now(), me: r.p.indexOf(p), ...gv,
-    players: r.p.map((x, i) => ({ name: x.name, ready: !!x.ready, online: Date.now() - (x.seen || 0) < ONLINE_MS, ...gv.players[i] })),
+    phase: r.phase, countdownUntil: r.countdownUntil, now: Date.now(), me: r.p.indexOf(p),
+    deadline: r.deadline, turnMs: g.turnMs || TURN_MS, ...gv,
+    players: r.p.map((x, i) => ({ name: x.name, ready: !!x.ready, left: !!x.left, online: !!x.left || Date.now() - (x.seen || 0) < ONLINE_MS, ...gv.players[i] })),
     chat: r.chat.filter(m => m.id > since && m.t >= p.joined).map(({ id, sys, name, text }) => ({ id, sys, name, text })),
     chatSeq: r.chatSeq || 0,
   };
@@ -146,9 +180,19 @@ const server = http.createServer(async (req, res) => {
       return send(res, 200, { path });
     }
     if (op === 'leave') {
-      if (r.phase !== 'lobby') { r.phase = 'lobby'; g.reset(r); note(r, '플레이어가 나가서 대기실로 돌아왔어요'); }
-      r.p.splice(r.p.indexOf(p), 1);
+      p.token = null; // 다시 이 자리로 들어올 수 없음
       note(r, `${p.name}님이 나갔어요`);
+      if (r.phase === 'play') {
+        // 게임 중: 자리는 남겨 두고 차례만 자동으로 넘김
+        p.left = true; p.ready = false;
+        const stay = r.p.filter(q => !q.left);
+        if (!stay.length) { rooms.delete(r.code); return send(res, 200, { ok: true }); }
+        if (stay.length < 2) { r.phase = 'lobby'; g.reset(r); r.p = stay; clearReady(r); note(r, '혼자 남아서 대기실로 돌아왔어요'); }
+        else { note(r, `${p.name}님 차례는 자동으로 넘어가요`); autoTurns(r, g); syncTimer(r, g); }
+        return send(res, 200, { ok: true });
+      }
+      r.p.splice(r.p.indexOf(p), 1);
+      if (r.phase === 'end' && r.p.length < g.minPlayers) { r.phase = 'lobby'; g.reset(r); note(r, '인원이 부족해서 대기실로 돌아왔어요'); }
       clearReady(r);
       if (!r.p.length) rooms.delete(r.code);
       return send(res, 200, { ok: true });
@@ -170,8 +214,10 @@ const server = http.createServer(async (req, res) => {
       if (req.method !== 'POST') throw Error('잘못된 요청');
       tick(r);
       if (r.phase === 'play' && Date.now() < r.introUntil) throw Error('선공 안내 중입니다.');
-      if (['play', 'pass', 'take', 'pig-card', 'pig-discard', 'stack-draw', 'stack-lock', 'stack-stop'].includes(b.action) && b.turnId !== r.turnId) throw Error('차례가 변경되었습니다.');
+      if ((g.turnActions || []).includes(b.action) && b.turnId !== r.turnId) throw Error('차례가 변경되었습니다.');
       notes(r, g.act(r, p, b));
+      syncTimer(r, g);
+      autoTurns(r, g);
     }
     const since = Number(b.since ?? u.searchParams.get('since') ?? 0) || 0;
     send(res, 200, stateFor(r, p, since));

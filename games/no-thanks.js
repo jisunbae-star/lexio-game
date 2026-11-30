@@ -76,7 +76,14 @@ function view(room, viewer) {
   };
 }
 
+// 시간 초과·나간 사람 차례: 칩이 있으면 노 땡스, 없으면 가져가기
+function auto(room) {
+  const player = room.p[room.turn];
+  return act(room, player, { action: player.chips ? 'pass' : 'take' });
+}
+
 module.exports = {
   id: 'no-thanks', name: '노 땡스', minPlayers: 3, maxPlayers: 7,
-  start, act, tick: () => [], view, reset,
+  turnActions: ['take', 'pass'],
+  start, act, auto, view, reset,
 };
