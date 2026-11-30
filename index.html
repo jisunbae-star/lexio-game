@@ -236,6 +236,39 @@ input.field:focus{box-shadow:0 0 0 2px var(--blue)}
 [data-game="ninety-nine"] .lex-only{display:none!important}
 .nn-table{justify-items:center;gap:10px;text-align:center;padding:22px 18px}
 [data-game="ninety-nine"] .nn-table{display:grid}
+
+.pp-only{display:none}
+[data-game="pili-pili"] .pp-only,[data-game="pili-pili"] .rules-only{display:revert}
+[data-game="pili-pili"] .lex-only{display:none!important}
+[data-game="pili-pili"] .pp-table{display:grid}
+.pp-table{gap:14px;padding:20px 18px}
+.pp-mission{background:#2a1f1c;border-radius:14px;padding:14px 16px;display:grid;gap:6px}
+.pp-mission .mt{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-weight:700;font-size:16px}
+.pp-mission .md{color:#f2d5c9;font-size:14px}
+.tag.hot{background:#f0445233;color:#ff8a94}
+.pp-trick{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;min-height:96px;align-items:flex-end}
+.pp-slot{display:grid;justify-items:center;gap:4px;font-size:12px;color:var(--sub)}
+.ppc{display:grid;place-items:center;width:52px;height:74px;border-radius:9px;background:#fff7ef;color:#3a1d14;font-size:22px;font-weight:800;box-shadow:0 3px 0 #c9b2a2;border:0;padding:0;position:relative}
+.ppc.joker{background:#ffe1e4;color:#c22a46;font-size:13px}
+.ppc .jv{position:absolute;bottom:4px;font-size:11px}
+.ppc.back{background:repeating-linear-gradient(45deg,#c23b2a,#c23b2a 6px,#d9523f 6px,#d9523f 12px);color:transparent;box-shadow:0 3px 0 #7e2418}
+.ppc.win{outline:3px solid #f3c35b}
+.ppc.sel{transform:translateY(-8px);box-shadow:0 0 0 3px var(--blue),0 3px 0 #c9b2a2}
+.ppc:disabled{opacity:.35}
+.ppc.small{width:30px;height:42px;font-size:13px;border-radius:6px}
+.ppc.small.joker{font-size:9px}
+.pp-hand{display:flex;flex-wrap:wrap;gap:8px}
+.pp-bids{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.pp-bids button{min-width:48px;padding:12px 0;border-radius:12px;background:var(--blue);color:#fff;font-size:17px}
+.pp-bids button:disabled{background:var(--card2);color:var(--sub);text-decoration:line-through}
+.pp-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:12px}
+.pp-row select{background:var(--card2);color:var(--text);border:0;border-radius:10px;padding:10px 8px;font-size:15px}
+.pp-stat{margin-top:6px;font-size:13px;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pp-stat b{color:var(--text)}
+.chili{display:flex;gap:3px;margin-top:6px}
+.chili i{width:10px;height:10px;border-radius:50%;background:var(--card2)}
+.chili i.on{background:#f04452}
+.pp-mini{display:flex;flex-wrap:wrap;gap:3px;margin-top:8px}
 .nn-total{font-size:64px;font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
 .nn-total.hot{color:#f77c87}.nn-total.warm{color:#ffb36b}
 .nn-meter{width:min(100%,360px);height:8px;border-radius:8px;background:var(--card2);overflow:hidden}
@@ -308,8 +341,9 @@ input.field:focus{box-shadow:0 0 0 2px var(--blue)}
         <div class="card lex-only" id="table"><span class="sub" id="last">새 조합</span><div class="tiles" id="played"></div></div>
         <div class="card nt-table hidden" id="ntTable"><span class="sub" id="ntDeck"></span><div class="nt-card" id="ntCard"></div><strong id="ntPot"></strong></div>
         <div class="card nn-only nn-table" id="nnTable"><span class="sub" id="nnRound"></span><div class="nn-total" id="nnTotal">0</div><div class="nn-meter"><i id="nnMeter"></i></div><div class="nn-info"><span class="tag" id="nnDir"></span><span class="tag" id="nnDeck"></span></div><div id="nnLast" class="sub"></div></div>
+        <div class="card pp-only pp-table" id="ppTable"><div class="pp-mission" id="ppMission"></div><div class="sub" id="ppTrickLabel" style="text-align:center"></div><div class="pp-trick" id="ppTrick"></div></div>
         <div class="card" id="hand">
-          <div class="head"><h3 class="lex-only">내 패 <span class="sub" id="count"></span></h3><h3 class="nt-only" id="ntChips"></h3><h3 class="pig-only">내 카드</h3><h3 class="stack-only">플립</h3><h3 class="nn-only">내 카드</h3><span id="myTurn"></span><span class="hand-tools"><button onclick="openSheet('guide')"><span class="lex-only">족보</span><span class="rules-only">규칙</span></button><button onclick="openSheet('chat')">채팅 <span class="badge" id="unread2"></span></button></span></div>
+          <div class="head"><h3 class="lex-only">내 패 <span class="sub" id="count"></span></h3><h3 class="nt-only" id="ntChips"></h3><h3 class="pig-only">내 카드</h3><h3 class="stack-only">플립</h3><h3 class="nn-only">내 카드</h3><h3 class="pp-only" id="ppHandTitle">내 카드</h3><span id="myTurn"></span><span class="hand-tools"><button onclick="openSheet('guide')"><span class="lex-only">족보</span><span class="rules-only">규칙</span></button><button onclick="openSheet('chat')">채팅 <span class="badge" id="unread2"></span></button></span></div>
           <div class="tiles lex-only" id="cards"></div>
           <p class="lex-only" id="noMove"></p>
           <div class="lex-only" id="actions">
@@ -329,6 +363,7 @@ input.field:focus{box-shadow:0 0 0 2px var(--blue)}
             <div class="pig-hand" id="pigHand"></div>
             <div class="pig-controls"><span class="sub" id="pigHint"></span><button class="btn-small" id="pigDiscard" onclick="action('pig-discard', { slot: [...selected][0] })">버리고 뽑기</button></div>
           </div>
+          <div class="pp-only"><div class="pp-hand" id="ppHand"></div><div id="ppControls"></div><div class="sub" id="ppHint" style="margin-top:10px"></div></div>
           <div class="nn-only"><div class="nn-hand" id="nnHand"></div><div class="sub" id="nnHint" style="margin-top:10px"></div></div>
           <div class="nt-only" id="ntActions">
             <button class="btn-primary" id="ntTake" onclick="action('take')">가져가기</button>
@@ -337,7 +372,7 @@ input.field:focus{box-shadow:0 0 0 2px var(--blue)}
         </div>
       </div>
       <aside class="col side">
-        <div class="card"><h3><span class="lex-only">족보 가이드</span><span class="nt-only">노 땡스 규칙</span><span class="pig-only">깨돼더돼 규칙</span><span class="stack-only">플립 규칙</span><span class="nn-only">구십구 규칙</span></h3><div class="lex-only" id="guideDesk"></div><div class="nt-only" id="ntGuideDesk"></div><div class="pig-only" id="pigGuideDesk"></div><div class="stack-only" id="stackGuideDesk"></div><div class="nn-only" id="nnGuideDesk"></div></div>
+        <div class="card"><h3><span class="lex-only">족보 가이드</span><span class="nt-only">노 땡스 규칙</span><span class="pig-only">깨돼더돼 규칙</span><span class="stack-only">플립 규칙</span><span class="nn-only">구십구 규칙</span><span class="pp-only">필리필리 규칙</span></h3><div class="lex-only" id="guideDesk"></div><div class="nt-only" id="ntGuideDesk"></div><div class="pig-only" id="pigGuideDesk"></div><div class="stack-only" id="stackGuideDesk"></div><div class="nn-only" id="nnGuideDesk"></div><div class="pp-only" id="ppGuideDesk"></div></div>
         <div class="card"><h3>채팅</h3><div id="chatHomeDesk"></div></div>
       </aside>
     </div>
@@ -350,7 +385,7 @@ input.field:focus{box-shadow:0 0 0 2px var(--blue)}
 </main>
 
 <div class="backdrop" id="backdrop" onclick="closeSheet()"></div>
-<div class="sheet" id="guideSheet"><div class="sheet-head"><h3><span class="lex-only">족보 가이드</span><span class="nt-only">노 땡스 규칙</span><span class="pig-only">깨돼더돼 규칙</span><span class="stack-only">플립 규칙</span><span class="nn-only">구십구 규칙</span></h3><button class="btn-small" onclick="closeSheet()">닫기</button></div><div class="lex-only" id="guideMobile"></div><div class="nt-only" id="ntGuideMobile"></div><div class="pig-only" id="pigGuideMobile"></div><div class="stack-only" id="stackGuideMobile"></div><div class="nn-only" id="nnGuideMobile"></div></div>
+<div class="sheet" id="guideSheet"><div class="sheet-head"><h3><span class="lex-only">족보 가이드</span><span class="nt-only">노 땡스 규칙</span><span class="pig-only">깨돼더돼 규칙</span><span class="stack-only">플립 규칙</span><span class="nn-only">구십구 규칙</span><span class="pp-only">필리필리 규칙</span></h3><button class="btn-small" onclick="closeSheet()">닫기</button></div><div class="lex-only" id="guideMobile"></div><div class="nt-only" id="ntGuideMobile"></div><div class="pig-only" id="pigGuideMobile"></div><div class="stack-only" id="stackGuideMobile"></div><div class="nn-only" id="nnGuideMobile"></div><div class="pp-only" id="ppGuideMobile"></div></div>
 <div class="sheet" id="chatSheet"><div class="sheet-head"><h3>채팅</h3><button class="btn-small" onclick="closeSheet()">닫기</button></div><div id="chatHomeMobile" style="display:flex;flex-direction:column;flex:1;min-height:0"></div></div>
 <div id="toast"></div>
 <p id="msg"></p>
@@ -448,6 +483,7 @@ function render() {
   if (s.game === 'mud-pigs') { renderMudPigs(s, playing, myTurn); return; }
   if (s.game === 'number-stack') { renderNumberStack(s, playing, myTurn); return; }
   if (s.game === 'ninety-nine') { renderNinetyNine(s, playing, myTurn); return; }
+  if (s.game === 'pili-pili') { renderPiliPili(s, playing); return; }
   $('roundLabel').textContent = s.round ? `ROUND ${s.round} / ${s.rounds}` : '대기실';
   $('steps').replaceChildren(...Array.from({ length: s.rounds }, (_, i) => {
     const x = el('span');
@@ -827,6 +863,164 @@ function buildNinetyNineGuide(target) {
 buildNinetyNineGuide($('nnGuideDesk'));
 buildNinetyNineGuide($('nnGuideMobile'));
 
+// ===== 필리필리 =====
+function ppCard(c, opts = {}) {
+  const b = el(opts.tag || 'div', 'ppc' + (c.hidden ? ' back' : c.j ? ' joker' : '') + (opts.small ? ' small' : '') + (opts.win ? ' win' : '') + (opts.sel ? ' sel' : ''));
+  if (c.hidden) { b.setAttribute('aria-label', '보이지 않는 카드'); return b; }
+  if (c.j) { b.append(el('span', '', 'JOKER')); if (c.value != null) b.append(el('span', 'jv', '= ' + c.value)); }
+  else b.textContent = c.n;
+  b.setAttribute('aria-label', c.j ? '조커' + (c.value != null ? ' ' + c.value : '') : String(c.n));
+  return b;
+}
+let ppJoker = 50;
+function renderPiliPili(s, playing) {
+  const finished = s.phase === 'finished', done = s.stage === 'done';
+  const me = s.players[s.me], meI = s.me, m = s.mission;
+  const simul = ['pass', 'victim', 'simul'].includes(s.stage);
+
+  // 플레이어 카드
+  $('players').replaceChildren(...s.players.map((p, i) => {
+    const active = playing && (s.turn === i || (simul && !p.done));
+    const box = el('div', 'player' + (playing && s.turn === i ? ' active' : ''));
+    const name = el('div', 'name');
+    name.append(el('b', '', p.name + (i === meI ? ' (나)' : '')));
+    if (playing && s.dealer === i) name.append(el('span', 'tag', '선'));
+    if (playing && s.turn === i) name.append(el('span', 'tag blue', s.stage === 'bid' ? '예측 중' : '차례'));
+    if (simul && p.done === false) name.append(el('span', 'tag', '고르는 중'));
+    if (simul && p.done) name.append(el('span', 'tag green', '완료'));
+    if (finished && s.winners.includes(p.name)) name.append(el('span', 'tag green', '우승'));
+    if (p.ready) name.append(el('span', 'tag green', '레디'));
+    if (p.left) name.append(el('span', 'tag red', '나감')); else if (!p.online) name.append(el('span', 'tag red', '연결 끊김'));
+    box.append(name);
+    if (playing && s.turn === i && s.deadline) { const c = clockEl(); c.classList.add('corner'); box.append(c); }
+    if (s.round) {
+      const ch = el('div', 'chili'); ch.setAttribute('aria-label', '필리 ' + p.pilis + '개');
+      for (let k = 0; k < s.endPilis; k++) ch.append(el('i', k < p.pilis ? 'on' : ''));
+      box.append(ch);
+      const st = el('div', 'pp-stat');
+      const b = s.bids[i];
+      st.append('필리 ', el('b', '', p.pilis + (done && p.delta ? `(${p.delta > 0 ? '+' : ''}${p.delta})` : '')), ' · 예측 ', el('b', '', b == null ? '-' : b), ' · 획득 ', el('b', '', s.won[i] ?? 0));
+      box.append(st);
+      if (p.hand) { const mini = el('div', 'pp-mini'); mini.append(...p.hand.map(c => ppCard(c, { small: true }))); box.append(mini); }
+      if (p.victim != null) box.append(el('div', 'score', '지목 → ' + s.players[p.victim].name));
+    }
+    return box;
+  }));
+
+  // 상태 / 레디 / 결과
+  const count = s.players.length + '/' + s.maxPlayers + '명';
+  const stageText = { bid: '예측', trick: '트릭', pass: '카드 넘기기', victim: '지목하기', simul: '동시에 내기', done: '라운드 결과' };
+  $('status').textContent = !playing ? (finished ? '게임 종료 · 모두 레디하면 새 게임' : (s.players.length < s.minPlayers ? '친구를 기다리는 중 (최소 ' + s.minPlayers + '명) · ' : '모두 레디하면 시작해요 · ') + count)
+    : done ? `${s.round}라운드 결과 · 곧 다음 라운드` : `${s.round}라운드 · ${stageText[s.stage]}` + (s.turn != null ? ` · ${s.players[s.turn].name}님 차례` : ' · 모두 동시에');
+  const ready = $('ready');
+  ready.className = (me.ready ? 'btn-gray' : 'btn-primary') + (playing ? ' hidden' : '');
+  ready.textContent = me.ready ? '레디 취소' : finished ? '새 게임 레디' : '레디';
+  const result = $('result'); result.replaceChildren();
+  result.classList.toggle('hidden', !(finished || done));
+  if (finished || done) {
+    if (finished) result.append(el('h3', '', (s.winners.length > 1 ? '공동 우승 · ' : '우승 · ') + s.winners.join(', ')));
+    const tb = el('table'); const hr = el('tr'); ['플레이어', '예측', '획득', '이번 필리', '누적'].forEach(h => hr.append(el('th', '', h))); tb.append(hr);
+    s.players.forEach((p, i) => { const tr = el('tr'); tr.append(el('td', '', p.name), el('td', '', s.bids[i] ?? '-'), el('td', '', s.won[i] ?? 0), el('td', p.delta > 0 ? 'minus' : p.delta < 0 ? 'plus' : '', (p.delta > 0 ? '+' : '') + p.delta), el('td', '', p.pilis + ' / ' + s.endPilis)); tb.append(tr); });
+    result.append(tb);
+  }
+
+  // 미션 + 트릭
+  $('ppTable').classList.toggle('hidden', !s.round);
+  const mb = $('ppMission'); mb.replaceChildren();
+  if (m) {
+    const t = el('div', 'mt'); t.append(el('span', '', '미션 · ' + m.name), el('span', 'tag', '카드 ' + m.cards + '장'));
+    if (m.expert) t.append(el('span', 'tag hot', '전문가'));
+    mb.append(t, el('div', 'md', m.desc));
+  }
+  const tr = $('ppTrick'); tr.replaceChildren();
+  let label = '';
+  if (s.trick.length) {
+    label = '이번 트릭';
+    tr.append(...s.trick.map(t => { const w = el('div', 'pp-slot'); w.append(ppCard(t.card), el('span', '', s.players[t.i].name)); return w; }));
+  } else if (s.lastTrick) {
+    label = `${done ? '마지막' : '지난'} 트릭 · ${s.players[s.lastTrick.winner].name}님 승리`;
+    tr.append(...s.lastTrick.cards.map(t => { const w = el('div', 'pp-slot'); w.append(ppCard(t.card, { win: t.i === s.lastTrick.winner })); w.append(el('span', '', s.players[t.i].name)); return w; }));
+  } else if (s.stage === 'bid') label = '예측: 이번 라운드에 가져갈 트릭 수를 맞혀요';
+  $('ppTrickLabel').textContent = label;
+
+  // 내 손패와 조작
+  const myTurn = playing && s.turn === meI;
+  $('hand').classList.toggle('hidden', !playing || done);
+  const passing = s.stage === 'pass' && !s.myDone, picking = (s.stage === 'trick' && myTurn) || (s.stage === 'simul' && !s.myDone);
+  if (!passing && !picking) selected.clear();
+  $('ppHandTitle').textContent = '내 카드 ' + s.hand.length + '장' + (s.hand[0]?.hidden ? ' · 안 보임' : '');
+  $('ppHand').replaceChildren(...s.hand.map(c => {
+    if (c.hidden) return ppCard(c);
+    if (!passing && !picking) return ppCard(c);
+    const can = passing || s.legalKeys.includes(c.k);
+    const b = ppCard(c, { tag: 'button', sel: selected.has(c.k) });
+    b.disabled = !(passing || picking) || !can;
+    b.onclick = () => {
+      if (passing) { if (selected.has(c.k)) selected.delete(c.k); else if (selected.size < m.x) selected.add(c.k); }
+      else { selected.clear(); selected.add(c.k); }
+      render();
+    };
+    return b;
+  }));
+  const ctl = $('ppControls'); ctl.replaceChildren();
+  let hint = '';
+  if (s.stage === 'bid') {
+    if (myTurn) {
+      const row = el('div', 'pp-bids');
+      for (let b = 0; b <= m.cards; b++) { const x = el('button', '', b); x.disabled = !s.legalBids.includes(b); x.onclick = () => action('pp-bid', { bid: b }); row.append(x); }
+      ctl.append(row);
+      hint = '가져갈 트릭 수를 예측하세요. 줄이 그어진 수는 낼 수 없어요.';
+    } else hint = `${s.players[s.turn].name}님이 예측하는 중이에요.`;
+  } else if (s.stage === 'pass') {
+    if (!s.myDone) {
+      const row = el('div', 'pp-row'); const b = el('button', 'btn-primary', `${selected.size}/${m.x}장 넘기기`);
+      b.disabled = selected.size !== m.x; b.onclick = () => action('pp-pass', { keys: [...selected] }); row.append(b); ctl.append(row);
+      hint = `넘길 카드 ${m.x}장을 고르세요. ${m.dir === 1 ? '다음' : '이전'} 사람에게 갑니다.`;
+    } else hint = '다른 사람이 고르기를 기다리는 중이에요.';
+  } else if (s.stage === 'victim') {
+    if (!s.myDone) {
+      const row = el('div', 'pp-row');
+      s.players.forEach((p, i) => { if (i === meI) return; const b = el('button', 'btn-gray', p.name); b.onclick = () => action('pp-victim', { target: i }); row.append(b); });
+      ctl.append(row); hint = '지목할 사람을 고르세요. 그 사람이 이번 라운드에 받는 필리를 나도 받아요.';
+    } else hint = '다른 사람이 지목하기를 기다리는 중이에요.';
+  } else if (picking) {
+    const key = [...selected][0], card = s.hand.find(c => c.k === key);
+    const row = el('div', 'pp-row');
+    if (card?.j) {
+      const sel = el('select'); sel.setAttribute('aria-label', '조커 값');
+      for (let v = s.jokerMax; v >= 0; v--) { const o = el('option', '', v); o.value = v; if (v === ppJoker) o.selected = true; sel.append(o); }
+      sel.onchange = () => { ppJoker = Number(sel.value); };
+      row.append(el('span', 'sub', '조커 값'), sel);
+    }
+    const b = el('button', 'btn-primary', s.stage === 'simul' ? '이 카드로 정하기' : '카드 내기');
+    b.disabled = !card; b.onclick = () => action('pp-play', { key, value: card?.j ? ppJoker : undefined }); row.append(b);
+    ctl.append(row);
+    hint = (s.stage === 'simul' ? '모두 고르면 한꺼번에 공개돼요. ' : '') + (m.id === 'reverse' ? '숫자 반전: 낮을수록 강해요.' : '가장 높은 숫자가 트릭을 가져가요.') + (m.id === 'hilo' ? ' 가장 높거나 낮은 카드만 낼 수 있어요.' : '');
+  } else if (s.stage === 'simul') hint = '다른 사람이 고르기를 기다리는 중이에요.';
+  else if (s.stage === 'trick') hint = `${s.players[s.turn].name}님 차례예요.`;
+  $('ppHint').textContent = hint;
+  clockOffset = s.now - Date.now();
+  updateClock();
+  syncHandHeight();
+}
+function buildPiliGuide(target) {
+  const list = el('ol', 'nt-rules');
+  [
+    '2~8명. 숫자 카드 1~55와 조커 1장을 써요. 색깔은 상관없고 숫자만 봐요.',
+    '라운드마다 미션 카드가 받을 카드 수와 특별 규칙을 정해요.',
+    '선부터 차례로 가져갈 트릭 수를 예측해요. 마지막 사람은 예측 합계가 카드 수와 같아지게 할 수 없어요.',
+    '선부터 1장씩 내고, 가장 높은 숫자가 트릭을 가져가요. 이긴 사람이 다음 트릭을 시작해요.',
+    '조커는 낼 때 0~56 중 원하는 값을 정해요. 같은 값이면 먼저 낸 카드가 이겨요.',
+    '라운드가 끝나면 예측과 실제 차이만큼 필리(벌점)를 받아요.',
+    '누군가 필리 6개가 되면 게임이 끝나고, 필리가 가장 적은 사람이 이겨요.',
+  ].forEach(rule => list.append(el('li', '', rule)));
+  const note = el('div', 'sub'); note.style.marginTop = '10px';
+  note.textContent = '3초 보고 기억하기, 안 보고 내기, 트릭마다 카드 교환, 미션 숫자 벌점 미션은 온라인에서 빠졌어요.';
+  target.append(list, note);
+}
+buildPiliGuide($('ppGuideDesk'));
+buildPiliGuide($('ppGuideMobile'));
+
 // 원형 시계 (차례인 사람 카드) + 내 차례 표시
 function updateClock() {
   if (!state) return;
@@ -836,7 +1030,7 @@ function updateClock() {
   const color = sec <= 5 ? '#f04452' : sec <= 10 ? '#ff9f43' : '#3182f6';
   const c = $('clock');
   if (c) { const f = c.querySelector('.fgc'); f.style.strokeDashoffset = 119.4 * (1 - sec / total); f.style.stroke = color; c.querySelector('span').textContent = sec; }
-  const mine = s.phase === 'play' && s.turn === s.me;
+  const mine = s.phase === 'play' && (s.turn === s.me || (s.game === 'pili-pili' && ['pass', 'victim', 'simul'].includes(s.stage) && !s.myDone));
   $('myTurn').textContent = mine ? (s.deadline ? `내 차례 · ${sec}초` : '내 차례') : '';
   $('myTurn').style.color = mine && s.deadline ? color : '';
   if (s.countdownUntil) { const left = Math.max(0, Math.ceil((s.countdownUntil - Date.now() - clockOffset) / 1000)); $('countdown').textContent = left ? `${left}초 뒤 시작` : '시작!'; }

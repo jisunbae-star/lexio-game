@@ -9,6 +9,7 @@ const GAMES = {
   'mud-pigs': require('./games/mud-pigs'),
   'number-stack': require('./games/number-stack'),
   'ninety-nine': require('./games/ninety-nine'),
+  'pili-pili': require('./games/pili-pili'),
 };
 const COUNTDOWN_MS = 3000;   // 모두 레디 후 시작까지
 const CHAT_MAX = 50;         // 채팅 글자 수
