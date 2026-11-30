@@ -202,9 +202,16 @@ input.field:focus{box-shadow:0 0 0 2px var(--blue)}
 [data-game="no-thanks"] .lex-only{display:none!important}
 .nt-table{display:grid;justify-items:center;gap:12px;text-align:center}
 .nt-card{display:grid;place-items:center;width:104px;aspect-ratio:3/4;background:#f3ba79;color:#24170d;border-radius:14px;font-size:60px;font-weight:800;box-shadow:0 4px 0 #a36940}
+.nt-chipbox{display:inline-flex;align-items:center;gap:6px;padding:4px 12px 4px 6px;border-radius:999px;background:rgba(240,68,82,.14);color:var(--text);font-size:14px;font-weight:600;white-space:nowrap}
+.nt-chipbox b{font-size:24px;line-height:1;font-weight:800;color:#ff6b75;font-variant-numeric:tabular-nums}
+.nt-chipbox .lb{color:var(--sub);font-size:13px}
+.nt-chipbox.low{background:rgba(255,166,0,.18)}.nt-chipbox.low b{color:#ffb020}
+.nt-chipbox.empty{background:rgba(255,255,255,.06)}.nt-chipbox.empty b{color:var(--sub)}
+.nt-coin{width:22px;height:22px;border-radius:50%;background:#e8414f;border:3px dashed #fff;box-sizing:border-box;box-shadow:0 0 0 1.5px #e8414f}
 .nt-cards{display:flex;flex-wrap:wrap;gap:5px;margin-top:9px}
 .nt-number{display:inline-grid;place-items:center;min-width:28px;padding:3px 5px;border-radius:6px;background:var(--card2);font-variant-numeric:tabular-nums}
-.nt-number.chain-start{background:#f3ba79;color:#24170d;font-weight:700}
+.nt-number{font-weight:700;border:1px solid rgba(0,0,0,.15)}
+.nt-number:not(.chain-start){opacity:.55;font-weight:600}
 #ntActions{gap:8px;margin-top:10px;grid-template-columns:1fr 1fr}
 [data-game="no-thanks"] #ntActions{display:grid}
 .nt-rules{padding-left:20px;margin:0;color:var(--sub)}
@@ -228,8 +235,17 @@ input.field:focus{box-shadow:0 0 0 2px var(--blue)}
 [data-game="number-stack"] .stack-only,[data-game="number-stack"] .rules-only{display:revert}
 [data-game="number-stack"] .lex-only{display:none!important}
 .stack-cards{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
-.stack-number{display:grid;place-items:center;min-width:29px;aspect-ratio:3/4;border:1px solid #9cdbc7;border-radius:6px;background:#d1f5e9;color:#183c38;font-size:17px;font-weight:800;font-variant-numeric:tabular-nums}
-.stack-bust .stack-number{opacity:.5}
+.fc{display:grid;place-items:center;min-width:30px;height:40px;padding:0 4px;border:1px solid #d9cfb4;border-radius:6px;background:#fbf6e9;color:#1f2a37;font-size:17px;font-weight:800;font-variant-numeric:tabular-nums;white-space:pre-line;line-height:1.05;text-align:center}
+.fc.mod{background:#fde7b0;border-color:#f0c65a;color:#7a4a00;font-size:14px}
+.fc.act{background:#d8e6ff;border-color:#8fb2f5;color:#1d3f8a;font-size:9.5px;min-width:38px}
+.fc.dup{background:#ffe1e1;border:2px solid #f04452;color:#c0202d}
+.fc.dup.new{transform:rotate(8deg);box-shadow:0 0 0 3px rgba(240,68,82,.35)}
+.stack-cards.big .fc{min-width:38px;height:52px;font-size:22px}
+.stack-cards.big .fc.mod{font-size:17px}.stack-cards.big .fc.act{font-size:11px;min-width:46px}
+.player.out .stack-cards .fc:not(.dup){opacity:.45}
+.flip-bust{display:flex;flex-direction:column;gap:6px;padding:10px 12px;margin-top:8px;border-radius:12px;background:rgba(240,68,82,.12);color:#ff8a93}
+.flip-eq{align-self:center;font-weight:800;color:#ff8a93}
+.flip-log{margin-top:6px;display:grid;gap:2px}
 
 .nn-only{display:none}
 [data-game="ninety-nine"] .nn-only,[data-game="ninety-nine"] .rules-only{display:revert}
@@ -262,7 +278,8 @@ input.field:focus{box-shadow:0 0 0 2px var(--blue)}
 .pp-bids button{min-width:48px;padding:12px 0;border-radius:12px;background:var(--blue);color:#fff;font-size:17px}
 .pp-bids button:disabled{background:var(--card2);color:var(--sub);text-decoration:line-through}
 .pp-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:12px}
-.pp-row select{background:var(--card2);color:var(--text);border:0;border-radius:10px;padding:10px 8px;font-size:15px}
+.pp-row select,.pp-joker{background:var(--card2);color:var(--text);border:0;border-radius:10px;padding:10px 8px;font-size:15px}
+.pp-joker{width:92px;font-size:16px!important;text-align:center}
 .pp-stat{margin-top:6px;font-size:13px;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .pp-stat b{color:var(--text)}
 .chili{display:flex;gap:3px;margin-top:6px}
@@ -296,7 +313,7 @@ input.field:focus{box-shadow:0 0 0 2px var(--blue)}
 .tokens i{width:12px;height:12px;border-radius:50%;background:#f3c35b}
 .tokens i.off{background:var(--card2)}
 .player.out{opacity:.45}
-.stack-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:8px}
+.stack-actions{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:6px;margin-top:8px}
 .stack-actions button{padding:10px 4px;min-height:44px}
 .stack-meta{margin-top:8px}
 </style>
@@ -353,10 +370,8 @@ input.field:focus{box-shadow:0 0 0 2px var(--blue)}
           </div>
           <div class="stack-only">
             <div class="sub stack-meta" id="stackHint"></div>
-            <div class="stack-actions">
-              <button class="btn-primary" id="stackDraw" onclick="action('stack-draw')">카드 뽑기</button>
-              <button class="btn-gray" id="stackLock" onclick="action('stack-lock')">금고에 넣기</button>
-              <button class="btn-gray" id="stackStop" onclick="action('stack-stop')">멈추기</button>
+            <div id="stackMine"></div>
+            <div class="stack-actions" id="stackCtl">
             </div>
           </div>
           <div class="pig-only">
@@ -559,6 +574,15 @@ function render() {
   syncHandHeight();
 }
 
+// 3(연한 하늘색)→노랑→주황→빨강→35(보라)로 숫자가 커질수록 진해지는 색
+const NT_STOPS = [[3, [204, 236, 255]], [8, [150, 208, 245]], [14, [246, 214, 74]], [21, [245, 150, 60]], [28, [222, 60, 72]], [35, [104, 36, 150]]];
+function ntColor(n) {
+  let k = 0; while (k < NT_STOPS.length - 2 && n > NT_STOPS[k + 1][0]) k++;
+  const [a, ca] = NT_STOPS[k], [b, cb] = NT_STOPS[k + 1], t = Math.min(1, Math.max(0, (n - a) / (b - a)));
+  const c = ca.map((v, i) => Math.round(v + (cb[i] - v) * t));
+  return { bg: `rgb(${c})`, shade: `rgb(${c.map(v => Math.round(v * .65))})`, fg: n < 22 ? '#24170d' : '#fff' };
+}
+function ntPaint(node, n) { const c = ntColor(n); node.style.background = c.bg; node.style.color = c.fg; node.style.boxShadow = node.id === 'ntCard' ? '0 4px 0 ' + c.shade : ''; }
 function renderNoThanks(s, playing, myTurn) {
   const finished = s.phase === 'finished';
   const me = s.players[s.me];
@@ -578,6 +602,7 @@ function renderNoThanks(s, playing, myTurn) {
         const startsChain = card !== p.cards[j - 1] + 1;
         const number = el('span', 'nt-number' + (startsChain ? ' chain-start' : ''), card);
         number.title = startsChain ? card + '점' : '연속 카드 · 0점';
+        ntPaint(number, card);
         cards.append(number);
       });
       if (p.cards.length) player.append(cards);
@@ -613,8 +638,11 @@ function renderNoThanks(s, playing, myTurn) {
   $('hand').classList.toggle('hidden', !playing);
   $('ntDeck').textContent = '남은 덱 ' + s.remaining + '장';
   $('ntCard').textContent = s.card ?? '';
+  if (s.card != null) ntPaint($('ntCard'), s.card);
   $('ntPot').textContent = '카드 위 칩 ' + s.pot + '개';
-  $('ntChips').textContent = '내 칩 ' + me.chips + '개';
+  const chip = el('span', 'nt-chipbox' + (me.chips === 0 ? ' empty' : me.chips <= 2 ? ' low' : ''));
+  chip.append(el('i', 'nt-coin'), el('span', 'lb', '내 칩'), el('b', '', me.chips), el('span', 'lb', '개'));
+  $('ntChips').replaceChildren(chip);
   $('ntTake').disabled = !myTurn;
   $('ntPass').disabled = !myTurn || me.chips === 0;
   clockOffset = s.now - Date.now();
@@ -713,54 +741,89 @@ function renderMudPigs(s, playing, myTurn) {
   syncHandHeight();
 }
 
+function flipCard(text, cls = '') { const c = el('span', 'fc ' + cls); c.textContent = text; return c; }
+function flipRow(p, big = false) {
+  const row = el('div', 'stack-cards' + (big ? ' big' : ''));
+  row.append(...p.cards.map(v => flipCard(v, 'n' + (p.dupe === v ? ' dup' : ''))));
+  if (p.dupe !== null) row.append(flipCard(p.dupe, 'n dup new'));
+  row.append(...p.mods.map(m => flipCard(m, 'mod')));
+  if (p.sc) row.append(flipCard('한 번\n더', 'act'));
+  return row;
+}
+const FLIP_KIND = { freeze: '얼음', flip3: '3장 연속 받기', chance: '한 번 더' };
 function renderNumberStack(s, playing, myTurn) {
   const finished = s.phase === 'finished';
-  const roundEnd = s.phase === 'end' || finished;
+  const done = s.stage === 'done';
   const me = s.players[s.me];
   const count = s.players.length + '/' + s.maxPlayers + '명';
-  const labels = { active: '진행 중', stopped: '멈춤', bust: '중복' };
+  const labels = { active: '진행 중', stayed: '멈춤', frozen: '얼음', bust: '중복 탈락', flip7: '플립 7!' };
+  const actor = playing && s.turn !== null && s.turn !== undefined ? s.turn : -1;
   $('players').replaceChildren(...s.players.map((p, i) => {
-    const player = el('div', 'player' + (playing && s.turn === i ? ' active' : ''));
+    const player = el('div', 'player' + (actor === i ? ' active' : '') + (p.status === 'bust' ? ' out' : ''));
     const name = el('div', 'name');
     name.append(el('b', '', p.name + (i === s.me ? ' (나)' : '')));
     if (p.ready) name.append(el('span', 'tag green', '레디'));
-    if (playing && i === s.turn) name.append(el('span', 'tag blue', '차례'));
+    if (actor === i) name.append(el('span', 'tag blue', s.pending ? '선택' : '차례'));
+    if (s.round && i === s.dealer && playing && actor !== i) name.append(el('span', 'tag', '딜러'));
+    if (finished && s.winners.includes(p.name)) name.append(el('span', 'tag green', '우승'));
     if (p.left) name.append(el('span', 'tag red', '나감')); else if (!p.online) name.append(el('span', 'tag red', '연결 끊김'));
     player.append(name);
-    if (playing && s.turn === i && s.deadline) { const c = clockEl(); c.classList.add('corner'); player.append(c); }
+    if (actor === i && s.deadline) { const c = clockEl(); c.classList.add('corner'); player.append(c); }
     if (s.round) {
-      player.append(el('div', 'score', '누적 ' + p.total + '점 · 금고 ' + p.bank + '점'));
-      player.append(el('div', 'score', roundEnd ? '이번 라운드 ' + p.points + '점' : labels[p.status]));
-      const row = el('div', 'stack-cards' + (p.status === 'bust' ? ' stack-bust' : ''));
-      row.append(...p.cards.map(number => el('span', 'stack-number', number)));
-      if (p.cards.length) player.append(row);
+      const st = p.status === 'waiting' ? '' : (done || finished) ? '이번 라운드 ' + p.points + '점' : labels[p.status] + ' · ' + p.now + '점';
+      player.append(el('div', 'score', '누적 ' + p.total + '점' + (st ? ' · ' + st : '')));
+      if (p.cards.length || p.mods.length || p.sc || p.dupe !== null) player.append(flipRow(p));
     }
     return player;
   }));
 
-  $('status').textContent = playing ? s.players[s.turn].name + '님 차례'
-    : finished ? '게임 종료 · 모두 레디하면 새 게임'
-    : roundEnd ? '라운드 종료 · 모두 레디하면 다음 라운드'
+  $('status').textContent = finished ? '게임 종료 · 모두 레디하면 새 게임'
+    : done ? s.round + '라운드 끝 · 곧 다음 라운드를 시작해요'
+    : playing && actor >= 0 ? (s.pending ? `${s.players[actor].name}님이 ${FLIP_KIND[s.pending.kind]} 대상을 고르는 중` : s.players[actor].name + '님 차례')
+    : playing ? '카드를 나눠 주는 중'
     : (s.players.length < s.minPlayers ? '친구를 기다리는 중 (최소 ' + s.minPlayers + '명) · ' : '모두 레디하면 시작해요 · ') + count;
   const ready = $('ready');
   ready.className = (me.ready ? 'btn-gray' : 'btn-primary') + (playing ? ' hidden' : '');
-  ready.textContent = me.ready ? '레디 취소' : finished ? '새 게임 레디' : roundEnd ? '다음 라운드 레디' : '레디';
+  ready.textContent = me.ready ? '레디 취소' : finished ? '새 게임 레디' : '레디';
 
   const result = $('result');
   result.classList.toggle('hidden', !s.round);
   result.replaceChildren();
   if (finished) result.append(el('h3', '', (s.winners.length > 1 ? '공동 우승 · ' : '우승 · ') + s.winners.join(', ')));
   if (s.round) {
-    result.append(el('div', 'sub', '라운드 ' + s.round + '/' + s.rounds + (playing ? ' · 남은 덱 ' + s.remaining + '장' : '')));
-    if (s.lastMove) result.append(el('div', 'sub', s.lastMove));
+    result.append(el('div', 'sub', s.round + '라운드 · 목표 ' + s.goal + '점' + (playing ? ' · 남은 덱 ' + s.remaining + '장' : '')));
+    if (s.log.length) { const lg = el('div', 'flip-log'); lg.append(...s.log.slice().reverse().map((t, k) => el('div', k ? 'sub' : '', t))); result.append(lg); }
   }
 
-  const activePoints = me.cards.reduce((total, value) => total + value, 0);
   $('hand').classList.toggle('hidden', !playing);
-  $('stackHint').textContent = '현재 카드 ' + (me.status === 'bust' ? 0 : activePoints) + '점 · 금고 ' + me.bank + '점';
-  $('stackDraw').disabled = !myTurn;
-  $('stackLock').disabled = !myTurn || me.locked || !me.cards.length;
-  $('stackStop').disabled = !myTurn || (!me.cards.length && !me.locked);
+  const box = $('stackMine'); box.replaceChildren();
+  if (playing && me.status) {
+    if (me.status === 'bust') {
+      const b = el('div', 'flip-bust');
+      b.append(el('b', '', me.dupe + ' 중복! 이번 라운드 0점'));
+      const pair = el('div', 'stack-cards big'); pair.append(flipCard(me.dupe, 'n dup'), el('span', 'flip-eq', '='), flipCard(me.dupe, 'n dup new'));
+      b.append(pair); box.append(b);
+    }
+    if (me.status !== 'bust' && (me.cards.length || me.mods.length || me.sc)) box.append(flipRow({ ...me, dupe: null }, true));
+  }
+  const ctl = $('stackCtl'); ctl.replaceChildren();
+  let hint = '';
+  if (s.pending && myTurn) {
+    const k = s.pending.kind;
+    hint = k === 'freeze' ? '얼음: 고른 사람은 지금 점수로 이번 라운드를 멈춰요.'
+      : k === 'flip3' ? '3장 연속 받기: 고른 사람이 카드 3장을 연달아 뒤집어요.'
+      : '한 번 더를 이미 갖고 있어요. 다른 사람에게 줘야 해요.';
+    s.pending.options.forEach(i => { const b = el('button', i === s.me ? 'btn-gray' : 'btn-primary', i === s.me ? '나' : s.players[i].name); b.onclick = () => action('flip-target', { target: i }); ctl.append(b); });
+  } else {
+    const can = myTurn && me.status === 'active';
+    const hit = el('button', 'btn-primary', '뒤집기 (한 장 더)'); hit.disabled = !can; hit.onclick = () => action('flip-hit');
+    const stay = el('button', 'btn-gray', '멈추기 (점수 확정)'); stay.disabled = !can || (!me.cards.length && !me.mods.length); stay.onclick = () => action('flip-stay');
+    ctl.append(hit, stay);
+    hint = !playing ? '' : done ? '라운드 결과를 확인하세요.'
+      : me.status === 'active' ? `지금 멈추면 ${me.now}점 · 숫자가 겹치면 0점이에요` + (me.sc ? ' (한 번 더 있음)' : '')
+      : labels[me.status] + ' · 이번 라운드 ' + me.now + '점';
+  }
+  $('stackHint').textContent = hint;
   clockOffset = s.now - Date.now();
   updateClock();
   syncHandHeight();
@@ -872,7 +935,12 @@ function ppCard(c, opts = {}) {
   b.setAttribute('aria-label', c.j ? '조커' + (c.value != null ? ' ' + c.value : '') : String(c.n));
   return b;
 }
-let ppJoker = 50;
+let ppJoker = '';
+const PP_SHOW_MS = 2500;
+const ppJokerInput = el('input', 'pp-joker');
+Object.assign(ppJokerInput, { type: 'number', min: 0, max: 56, step: 1, inputMode: 'numeric', placeholder: '0~56' });
+ppJokerInput.setAttribute('aria-label', '조커 값 0~56');
+ppJokerInput.addEventListener('input', () => { ppJoker = ppJokerInput.value; });
 function renderPiliPili(s, playing) {
   const finished = s.phase === 'finished', done = s.stage === 'done';
   const me = s.players[s.me], meI = s.me, m = s.mission;
@@ -937,9 +1005,12 @@ function renderPiliPili(s, playing) {
   if (s.trick.length) {
     label = '이번 트릭';
     tr.append(...s.trick.map(t => { const w = el('div', 'pp-slot'); w.append(ppCard(t.card), el('span', '', s.players[t.i].name)); return w; }));
-  } else if (s.lastTrick) {
-    label = `${done ? '마지막' : '지난'} 트릭 · ${s.players[s.lastTrick.winner].name}님 승리`;
+  } else if (s.lastTrick && s.now - s.lastTrick.at < PP_SHOW_MS) {
+    // 트릭이 끝난 직후 잠깐만 보여 주고 지움
+    label = `${s.players[s.lastTrick.winner].name}님이 가져갔어요`;
     tr.append(...s.lastTrick.cards.map(t => { const w = el('div', 'pp-slot'); w.append(ppCard(t.card, { win: t.i === s.lastTrick.winner })); w.append(el('span', '', s.players[t.i].name)); return w; }));
+  } else if (s.lastTrick && !done) {
+    label = `새 트릭 · ${s.players[s.turn]?.name ?? ''}님부터 내요`;
   } else if (s.stage === 'bid') label = '예측: 이번 라운드에 가져갈 트릭 수를 맞혀요';
   $('ppTrickLabel').textContent = label;
 
@@ -985,15 +1056,25 @@ function renderPiliPili(s, playing) {
     } else hint = '다른 사람이 지목하기를 기다리는 중이에요.';
   } else if (picking) {
     const key = [...selected][0], card = s.hand.find(c => c.k === key);
+    // 조커 값을 입력하는 중이면 화면을 다시 그리지 않아 입력이 끊기지 않게
+    if (card?.j && document.activeElement === ppJokerInput) return;
     const row = el('div', 'pp-row');
-    if (card?.j) {
-      const sel = el('select'); sel.setAttribute('aria-label', '조커 값');
-      for (let v = s.jokerMax; v >= 0; v--) { const o = el('option', '', v); o.value = v; if (v === ppJoker) o.selected = true; sel.append(o); }
-      sel.onchange = () => { ppJoker = Number(sel.value); };
-      row.append(el('span', 'sub', '조커 값'), sel);
-    }
     const b = el('button', 'btn-primary', s.stage === 'simul' ? '이 카드로 정하기' : '카드 내기');
-    b.disabled = !card; b.onclick = () => action('pp-play', { key, value: card?.j ? ppJoker : undefined }); row.append(b);
+    if (card?.j) {
+      ppJokerInput.value = ppJoker;
+      ppJokerInput.onkeydown = e => { if (e.key === 'Enter') { ppJokerInput.blur(); b.click(); } };
+      row.append(el('span', 'sub', '조커 값'), ppJokerInput);
+    }
+    b.disabled = !card;
+    b.onclick = () => {
+      let value;
+      if (card?.j) {
+        const t = String(ppJoker).trim(); value = Number(t);
+        if (t === '' || !Number.isInteger(value) || value < 0 || value > s.jokerMax) { toast('조커 값은 0부터 ' + s.jokerMax + '까지 숫자로 입력해 주세요.'); ppJokerInput.focus(); return; }
+      }
+      action('pp-play', { key, value });
+    };
+    row.append(b);
     ctl.append(row);
     hint = (s.stage === 'simul' ? '모두 고르면 한꺼번에 공개돼요. ' : '') + (m.id === 'reverse' ? '숫자 반전: 낮을수록 강해요.' : '가장 높은 숫자가 트릭을 가져가요.') + (m.id === 'hilo' ? ' 가장 높거나 낮은 카드만 낼 수 있어요.' : '');
   } else if (s.stage === 'simul') hint = '다른 사람이 고르기를 기다리는 중이에요.';
@@ -1126,12 +1207,12 @@ buildPigGuide($('pigGuideMobile'));
 function buildStackGuide(target) {
   const list = el('ol', 'nt-rules');
   [
-    '2~5명이 네 라운드를 플레이해요. 매 라운드 1~9 카드 다섯 장씩을 섞어요.',
-    '내 차례에는 한 장 뽑기, 금고에 넣기, 멈추기 중 하나를 골라요.',
-    '라운드마다 한 번, 현재 카드의 합을 금고에 넣고 카드 줄을 비울 수 있어요.',
-    '현재 카드 줄에 있는 숫자를 다시 뽑으면 라운드를 마쳐요. 금고 점수는 남아요.',
-    '멈추면 현재 카드와 금고 점수를 모두 얻어요. 모든 사람이 멈추거나 중복으로 탈락하면 라운드가 끝나요. 덱이 비면 진행 중인 사람도 현재 점수를 얻어요.',
-    '네 라운드 누적 점수가 가장 높은 사람이 이겨요. 동점이면 공동 우승이에요.',
+    '덱은 94장이고 인원과 상관없이 같아요. 숫자 0~12(숫자 N은 N장, 0은 1장), 점수 카드 +2·+4·+6·+8·+10·×2, 액션 카드 얼음·3장 연속 받기·한 번 더 각 3장.',
+    '라운드마다 딜러 다음 사람부터 한 장씩 앞면으로 받아요. 차례가 오면 뒤집기(한 장 더) 또는 멈추기(점수 확정)를 골라요.',
+    '이미 있는 숫자가 또 나오면 중복! 이번 라운드는 0점이에요. 점수 카드는 중복으로 치지 않아요.',
+    '서로 다른 숫자 7장을 모으면 플립 7 — 라운드가 바로 끝나고 15점을 더 받아요.',
+    '얼음: 고른 사람(나 포함)이 지금 점수로 멈춰요. 3장 연속 받기: 고른 사람이 3장을 연달아 뒤집어요. 한 번 더: 중복이 나오면 한 번 버리고 살아남아요(한 장만 가질 수 있어 하나 더 나오면 남에게 줘요).',
+    '점수 = 숫자 합(×2가 있으면 두 배) + 점수 카드 + 플립 7 보너스. 누군가 200점을 넘긴 라운드가 끝나면 가장 높은 사람이 우승이에요.',
   ].forEach(rule => list.append(el('li', '', rule)));
   target.append(list);
 }

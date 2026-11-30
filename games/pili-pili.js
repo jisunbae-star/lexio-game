@@ -163,7 +163,7 @@ function resolveTrick(room) {
   const w = best.i;
   room.won[w]++;
   room.trickNo++;
-  room.lastTrick = { cards: order.map(t => ({ i: t.i, card: t.card })), winner: w, no: room.trickNo };
+  room.lastTrick = { cards: order.map(t => ({ i: t.i, card: t.card })), winner: w, no: room.trickNo, at: Date.now() };
   if (room.mission.id === 'firstlast') {
     room.firstlast = room.firstlast || [];
     if (room.trickNo === 1) room.firstlast.push(w);
