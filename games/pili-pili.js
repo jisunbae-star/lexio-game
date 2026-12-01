@@ -5,7 +5,7 @@
 //
 // 미션 효과는 공식 규칙서(영문판) 기준. 미션별 받을 카드 수(cards)는 공개된 웹 구현(github.com/balaborde/pili-pili)의 값을 따름.
 // 새로 넣은 4가지(3초 보고 예측, 안 보고 내기, 숫자 벌점, 트릭마다 교환)의 카드 수와 숫자 벌점의 숫자 묶음은 공식 확인이 안 된 추정값.
-// 숫자 벌점: 3~8은 BGG 질문글에 나온 카드, 33~35와 43~44는 사용자 기억 기준.
+// 숫자 벌점: 카드마다 숫자 5개(3~7, 31~35, 41~45)는 사용자 기억 기준. 공식 카드 숫자는 공개 자료에서 확인 못 함.
 const { randomInt } = require('node:crypto');
 
 const END_PILIS = 6; // 한국판 규칙서 기준 (원판 일부 언어판은 7개)
@@ -33,9 +33,9 @@ const MISSIONS = [
   { id: 'victim', name: '지목하기', expert: true, cards: 5 },
   { id: 'peek', name: '3초 보고 예측', expert: true, cards: 4 },
   { id: 'blindplay', name: '안 보고 내기', expert: true, cards: 3 },
-  { id: 'cursed', name: '숫자 벌점 (3~8)', expert: true, cards: 5, nums: [3, 4, 5, 6, 7, 8] },
-  { id: 'cursed', name: '숫자 벌점 (33~35)', expert: true, cards: 5, nums: [33, 34, 35] },
-  { id: 'cursed', name: '숫자 벌점 (43·44)', expert: true, cards: 5, nums: [43, 44] },
+  { id: 'cursed', name: '숫자 벌점 (3~7)', expert: true, cards: 5, nums: [3, 4, 5, 6, 7] },
+  { id: 'cursed', name: '숫자 벌점 (31~35)', expert: true, cards: 5, nums: [31, 32, 33, 34, 35] },
+  { id: 'cursed', name: '숫자 벌점 (41~45)', expert: true, cards: 5, nums: [41, 42, 43, 44, 45] },
   { id: 'swap', name: '트릭마다 카드 교환', expert: true, cards: 5 },
 ];
 const PEEK_MS = 3500; // 3초 + 화면 갱신 여유
