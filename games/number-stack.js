@@ -39,12 +39,14 @@ function reset(room) {
 }
 
 function say(room, text) { room.log.push(text); if (room.log.length > 4) room.log.shift(); }
+// 화면 가운데에 크게 띄울 행동 (얼음·3장 연속 받기·한 번 더·중복·플립 7·덱 섞기·멈춤)
+function event(room, kind, text, who = null) { room.eventSeq = (room.eventSeq || 0) + 1; room.event = { id: room.eventSeq, kind, text, who, at: Date.now() }; }
 
 function take(room) {
   if (!room.deck.length) {
     // 덱이 비면 버린 카드를 섞어 새 덱으로(테이블 위 카드는 그대로)
     room.deck = shuffle(room.discard); room.discard = [];
-    if (room.deck.length) say(room, '버린 카드를 섞어 덱을 다시 채웠어요');
+    if (room.deck.length) { say(room, '버린 카드를 섞어 덱을 다시 채웠어요'); event(room, 'shuffle', '덱이 다 떨어져서 버린 카드 ' + room.deck.length + '장을 섞었어요'); }
   }
   return room.deck.pop();
 }
@@ -54,7 +56,7 @@ function startRound(room) {
   clearRound(room);
   room.round++;
   room.dealer = (room.dealer + 1) % room.p.length;
-  room.stage = 'deal'; room.pending = null; room.deferred = {}; room.log = []; room.pauseUntil = null;
+  room.stage = 'deal'; room.pending = null; room.deferred = {}; room.log = []; room.pauseUntil = null; room.event = null;
   const n = room.p.length;
   // 딜러 다음 사람부터 한 장씩 앞면으로
   room.queue = Array.from({ length: n }, (_, k) => ({ t: 'draw', i: (room.dealer + 1 + k) % n }));
@@ -105,14 +107,17 @@ function apply(room, kind, by, target, card) {
     p.status = 'frozen';
     room.discard.push(card);
     say(room, `${who}님이 ${by === target ? '자신' : p.name + '님'}에게 얼음 → ${roundScore(p)}점으로 멈춤`);
+    event(room, 'freeze', `${who}님이 ${by === target ? '자신' : p.name + '님'}에게 얼음! ${p.name}님은 ${roundScore(p)}점으로 멈춰요`, target);
   } else if (kind === 'flip3') {
     room.discard.push(card);
     const id = (room.f3seq = (room.f3seq || 0) + 1);
     say(room, `${who}님이 ${by === target ? '자신' : p.name + '님'}에게 3장 연속 받기`);
+    event(room, 'flip3', `${who}님이 ${by === target ? '자신' : p.name + '님'}에게 3장 연속 받기! ${p.name}님이 3장을 뒤집어요`, target);
     room.queue.unshift({ t: 'draw', i: target, f3: id }, { t: 'draw', i: target, f3: id }, { t: 'draw', i: target, f3: id }, { t: 'f3end', i: target, f3: id });
   } else if (kind === 'chance') {
     p.sc = card;
     say(room, `${who}님이 ${p.name}님에게 한 번 더를 줬어요`);
+    event(room, 'chance', `${who}님이 ${p.name}님에게 한 번 더 카드를 줬어요`, target);
   }
 }
 
@@ -148,9 +153,11 @@ function run(room) {
         if (p.sc) {
           room.discard.push(card, p.sc); p.sc = null;
           say(room, `${p.name}님 ${card.v} 중복! 한 번 더로 살아남았어요`);
+          event(room, 'chance', `${p.name}님 ${card.v} 중복! 한 번 더 카드로 살아남았어요`, task.i);
         } else {
           p.status = 'bust'; p.dupe = card;
           say(room, `${p.name}님 ${card.v} 중복으로 탈락 (0점)`);
+          event(room, 'bust', `${p.name}님 ${card.v} 중복! 이번 라운드 0점`, task.i);
           if (task.f3) { room.queue = room.queue.filter(q => !(q.t === 'draw' && q.f3 === task.f3)); }
         }
       } else {
@@ -159,6 +166,7 @@ function run(room) {
         if (p.cards.length >= FLIP7) {
           p.status = 'flip7';
           say(room, `${p.name}님 플립 7! +${BONUS}점`);
+          event(room, 'flip7', `${p.name}님 플립 7! 보너스 ${BONUS}점`, task.i);
           notes.push(`${p.name}님 플립 7!`);
           notes.push(...finishRound(room)); return notes;
         }
@@ -166,7 +174,7 @@ function run(room) {
     } else if (card.t === 'add' || card.t === 'x2') {
       p.mods.push(card); say(room, `${p.name}님 ${label(card)}`);
     } else if (card.t === 'chance') {
-      if (!p.sc) { p.sc = card; say(room, `${p.name}님 한 번 더 획득`); }
+      if (!p.sc) { p.sc = card; say(room, `${p.name}님 한 번 더 획득`); event(room, 'chance', `${p.name}님이 한 번 더 카드를 얻었어요`, task.i); }
       else room.queue.unshift({ t: 'choose', by: task.i, card });
     } else if (task.f3) {
       // 3장 연속 받기 도중 나온 얼음·3장 연속 받기는 세 장을 다 뽑은 뒤 처리
@@ -221,6 +229,7 @@ function act(room, p, body) {
     if (!p.cards.length && !p.mods.length) throw Error('카드를 한 장 이상 뽑은 뒤에 멈출 수 있어요.');
     p.status = 'stayed';
     say(room, `${p.name}님 ${roundScore(p)}점으로 멈춤`);
+    event(room, 'stay', `${p.name}님 ${roundScore(p)}점으로 멈췄어요`, i);
     room.turnId++;
     return run(room);
   }
@@ -251,7 +260,7 @@ function view(room) {
   return {
     round: room.round || 0, goal: GOAL, turn: room.turn, owner: room.owner, turnId: room.turnId, stage: room.stage,
     dealer: room.dealer, remaining: room.deck?.length ?? 0, discarded: room.discard?.length ?? 0,
-    log: room.log || [], winners: room.winners || [], pauseUntil: room.pauseUntil,
+    log: room.log || [], event: room.event || null, winners: room.winners || [], pauseUntil: room.pauseUntil,
     pending: room.pending ? { kind: room.pending.kind, by: room.pending.by, options: room.pending.options } : null,
     ...(done ? { deadline: null } : {}),
     players: room.p.map(p => ({

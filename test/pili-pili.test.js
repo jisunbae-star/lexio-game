@@ -10,7 +10,8 @@ function room(n, missionId, cards = 5, extra = {}) {
   g.start(r);
   const base = T.MISSIONS.find(m => m.id === missionId);
   r.mission = { ...base, cards, dir: 1, ...extra, desc: '' };
-  r.dealer = 0; r.turn = 0; r.stage = 'bid'; r.bids = r.p.map(() => null); r.won = r.p.map(() => 0); r.trick = []; r.trickNo = 0;
+  r.dealer = 0; r.turn = 0; r.stage = 'bid'; r.bids = r.p.map(() => null); r.won = r.p.map(() => 0); r.trick = []; r.trickNo = 0; r.cursedHits = []; r.swap = null;
+  if (['peek', 'blindplay'].includes(missionId)) { r.stage = 'peek'; r.turn = null; r.peekUntil = Date.now() + 9999; }
   return r;
 }
 const set = (r, hands) => hands.forEach((h, i) => { r.p[i].hand = h; });
@@ -19,7 +20,7 @@ const play = (r, i, card, value) => g.act(r, r.p[i], { action: 'pp-play', key: c
 
 // 미션별 받을 카드 수가 정해져 있고, 8명이어도 덱이 모자라지 않음
 for (const m of T.MISSIONS) assert.ok(m.cards * 8 + (m.id === 'draw' ? 8 : 0) <= 56, m.name);
-assert.equal(T.MISSIONS.length, 17);
+assert.equal(T.MISSIONS.length, 23);
 // 구성: 1~55 + 조커
 const d = T.newDeck(); assert.equal(d.length, 56); assert.equal(d.filter(c => c.j).length, 1);
 
@@ -107,12 +108,37 @@ assert.ok(v.hand.every(c => c.hidden)); assert.ok(v.players[1].hand && v.players
 bid(r, 0, 1); bid(r, 1, 1); bid(r, 2, 0); v = g.view(r, r.p[0]);
 assert.ok(!v.hand[0].hidden, '예측 후 내 카드가 보임'); assert.equal(v.players[1].hand, null);
 
+// 3초 보고 예측: 처음엔 보이고, 예측 중엔 안 보이고, 예측 끝나면 보임
+r = room(3, 'peek', 4);
+assert.equal(r.stage, 'peek'); assert.ok(g.view(r, r.p[0]).hand.every(c => !c.hidden));
+r.peekUntil = 1; g.tick(r); assert.equal(r.stage, 'bid'); assert.ok(g.view(r, r.p[0]).hand.every(c => c.hidden));
+// 안 보고 내기: 위치로만 내고, 내 카드는 끝까지 안 보임
+r = room(3, 'blindplay', 3); set(r, [[C(5), C(30)], [C(10), C(20)], [C(1), C(2)]]);
+r.peekUntil = 1; g.tick(r);
+bid(r, 0, 1); bid(r, 1, 1); bid(r, 2, 0);
+v = g.view(r, r.p[r.turn]); assert.ok(v.hand.every(c => c.hidden && /^b\d$/.test(c.k)));
+{ const t = r.turn; g.act(r, r.p[t], { action: 'pp-play', key: 'b1' }); assert.equal(r.trick[0].card.n, [30, 20, 2][t]); }
+// 숫자 벌점: 벌점 숫자가 든 트릭을 가져가면 +1
+r = room(2, 'cursed', 1); r.mission = { ...r.mission, nums: [3, 4, 5, 6, 7, 8] }; set(r, [[C(5)], [C(40)]]);
+bid(r, r.turn, 0); bid(r, r.turn, 0);
+play(r, r.turn, r.turn === 0 ? C(5) : C(40)); play(r, r.turn, r.turn === 0 ? C(5) : C(40));
+assert.equal(r.stage, 'done'); assert.equal(r.p[1].delta, 1 + 1, '벌점 숫자 트릭 +1');
+// 트릭마다 교환: 이긴 사람이 대상과 카드를 고르고, 대상도 줄 카드를 고름
+r = room(2, 'swap', 2); set(r, [[C(50), C(1)], [C(10), C(20)]]);
+bid(r, r.turn, 1); bid(r, r.turn, 0);
+play(r, r.turn, r.turn === 0 ? C(50) : C(10)); play(r, r.turn, r.turn === 0 ? C(50) : C(10));
+assert.equal(r.stage, 'swap'); assert.equal(r.turn, 0);
+g.act(r, r.p[0], { action: 'pp-swap', target: 1, key: 'c1' }); assert.equal(r.turn, 1);
+g.act(r, r.p[1], { action: 'pp-swap', key: 'c20' });
+assert.equal(r.stage, 'trick'); assert.equal(r.p[0].hand[0].n, 20); assert.equal(r.p[1].hand[0].n, 1);
+
 // 자동 대전 1500판 (2~8명, 모든 미션 무작위): 항상 끝나고, 우승자는 필리 최소
 for (let t = 0; t < 1500; t++) {
   const x = { p: Array.from({ length: 2 + (t % 7) }, (_, i) => ({ name: 'P' + i })) };
   g.start(x);
   for (let s = 0; s < 20000 && x.phase === 'play'; s++) {
     if (x.stage === 'done') { x.pauseUntil = 1; g.tick(x); continue; }
+    if (x.stage === 'peek') { x.peekUntil = 1; g.tick(x); continue; }
     if (['pass', 'victim', 'simul'].includes(x.stage)) { for (const p of x.p) T.autoSimultaneous(x, p); continue; }
     const before = x.bids.filter(b => b !== null).length;
     if (x.stage === 'bid') { g.auto(x); continue; }
@@ -162,6 +188,22 @@ for (let t = 0; t < 1500; t++) {
     s = await post('state', seats[0]);
     assert.ok(s.stage === 'done' || s.phase === 'finished', 'round finished via API: ' + s.stage);
     assert.ok(s.roundPilis);
-    console.log('필리필리 예측 제한·트릭·조커·미션 17가지·필리 계산·자동 대전 1500판·서버 통합 통과');
+    console.log('필리필리 예측 제한·트릭·조커·미션 23가지·필리 계산·자동 대전 1500판·서버 통합 통과');
   } finally { server.kill(); }
 })().catch(e => { console.error(e); process.exit(1); });
+
+// 미션 순환: 23라운드 동안 겹치지 않고, 첫 라운드엔 '성공 보상' 없음
+{
+  const pp = require('../games/pili-pili');
+  for (let g = 0; g < 200; g++) {
+    const room = { p: [{ name: 'a' }, { name: 'b' }, { name: 'c' }], phase: 'lobby' };
+    pp.start(room);
+    if (room.mission.id === 'reward') throw Error('첫 라운드에 성공 보상');
+    const key = m => m.name; const seen = [key(room.mission)];
+    for (let r = 2; r <= 23; r++) { room.stage = 'done'; room.pauseUntil = 1; pp.tick(room); seen.push(key(room.mission)); }
+    if (new Set(seen).size !== 23) throw Error('미션 중복: ' + seen.join(','));
+    room.stage = 'done'; room.pauseUntil = 1; pp.tick(room);
+    if (!room.mission) throw Error('18라운드 미션 없음');
+  }
+  console.log('미션 순환 확인');
+}
