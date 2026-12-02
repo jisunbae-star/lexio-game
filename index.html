@@ -104,7 +104,9 @@ input.field:focus{box-shadow:0 0 0 2px var(--blue)}
 #myTurn{font-size:13px;color:#6aa5f8;font-weight:600;display:flex;align-items:center;gap:6px}
 #noMove{color:#f77c87;font-size:13px;margin:10px 0 0;min-height:0}
 #noMove:empty{display:none}
-#actions{display:flex;gap:8px;margin-top:16px}
+#actions{display:flex;gap:10px;margin-top:16px;align-items:stretch}
+#actions .btn-text{flex:0 0 auto;padding:0 6px}
+#pass.confirm{background:#f04452;color:#fff;animation:fxPop .2s}
 #actions .btn-primary{flex:2}
 #actions .btn-gray,#actions .btn-alt{flex:1}
 /* 오른쪽 칸: 족보 + 채팅 */
@@ -130,6 +132,20 @@ input.field:focus{box-shadow:0 0 0 2px var(--blue)}
 .chat-form{display:flex;gap:6px;margin-top:10px}
 .chat-form input{padding:11px 12px;font-size:16px}
 .chat-form button{white-space:nowrap;padding:0 14px;background:var(--blue);color:#fff;border-radius:12px;font-size:14px}
+.chat-form .chat-close{display:none;background:var(--card2);color:var(--text)}
+#chatSheet .chat-form .chat-close{display:block}
+/* 이모지 */
+.emo-wrap{display:none;position:relative;margin-left:auto}
+#game[data-phase="play"] .emo-wrap{display:inline-flex}
+.emo-toggle{background:var(--card2);border-radius:999px;padding:5px 10px;font-size:18px;line-height:1}
+.emo-pop{position:fixed;display:none;gap:4px;background:#2b2b33;padding:6px;border-radius:16px;box-shadow:0 8px 24px #000a;z-index:60}
+.emo-pop.open{display:flex}
+.emo-pop button{font-size:28px;line-height:1;padding:8px;border-radius:12px;background:transparent}
+.emo-pop button:active{background:#ffffff1a}
+.emo-bubble{position:absolute;top:-14px;right:10px;font-size:34px;line-height:1;background:#fff;border-radius:50%;width:52px;height:52px;display:grid;place-items:center;box-shadow:0 6px 18px #0008;z-index:5;pointer-events:none}
+.emo-bubble.fx-pop{animation:emoIn .35s cubic-bezier(.2,1.6,.4,1) backwards}
+@keyframes emoIn{from{transform:scale(.2) translateY(10px);opacity:0}}
+.emo-bubble.bye{transition:opacity .3s;opacity:0}
 .count{font-size:11px;color:var(--sub);text-align:right;margin-top:4px}
 /* 모바일 전용 요소 */
 .mobile-bar,.sheet,.backdrop,#toast{display:none}
@@ -171,7 +187,8 @@ input.field:focus{box-shadow:0 0 0 2px var(--blue)}
   #cards .tile b{font-size:21px}
   #cards .tile.sel{transform:translateY(-5px)}
   #actions{margin-top:12px}
-  #actions button{padding:13px 10px;min-height:48px}
+  #actions{gap:14px}
+  #actions button{padding:13px 10px;min-height:52px}
   .mobile-bar{display:flex;gap:8px;position:fixed;left:12px;bottom:calc(var(--bar-bottom,12px) + env(safe-area-inset-bottom));z-index:21}
   #game[data-phase="play"] ~ .mobile-bar{display:none}
   #game[data-phase="play"] .hand-tools{display:flex}
@@ -483,13 +500,13 @@ input.field:focus{box-shadow:0 0 0 2px var(--blue)}
         <div class="card nn-only nn-table" id="nnTable"><span class="sub" id="nnRound"></span><div class="nn-total" id="nnTotal">0</div><div class="nn-meter"><i id="nnMeter"></i></div><div class="nn-info"><span class="tag" id="nnDir"></span><span class="tag" id="nnDeck"></span></div><div id="nnLast" class="sub"></div></div>
         <div class="card pp-only pp-table" id="ppTable"><div class="pp-mission" id="ppMission"></div><div class="sub" id="ppTrickLabel" style="text-align:center"></div><div class="pp-trick" id="ppTrick"></div></div>
         <div class="card" id="hand">
-          <div class="head"><h3 class="lex-only">내 패 <span class="sub" id="count"></span></h3><h3 class="nt-only" id="ntChips"></h3><h3 class="pig-only">내 카드</h3><h3 class="stack-only">플립</h3><h3 class="nn-only">내 카드</h3><h3 class="pp-only" id="ppHandTitle">내 카드</h3><span id="myTurn"></span><span class="hand-tools"><button onclick="openSheet('guide')"><span class="lex-only">족보</span><span class="rules-only">규칙</span></button><button onclick="openSheet('chat')">채팅 <span class="badge" id="unread2"></span></button></span></div>
+          <div class="head"><h3 class="lex-only">내 패 <span class="sub" id="count"></span></h3><h3 class="nt-only" id="ntChips"></h3><h3 class="pig-only">내 카드</h3><h3 class="stack-only">플립</h3><h3 class="nn-only">내 카드</h3><h3 class="pp-only" id="ppHandTitle">내 카드</h3><span id="myTurn"></span><span class="emo-wrap"><button class="emo-toggle" type="button" onclick="toggleEmo(event)" aria-label="이모지 보내기">😁</button><span class="emo-pop" id="emoPop"><button type="button" onclick="sendEmo('😁')">😁</button><button type="button" onclick="sendEmo('😭')">😭</button><button type="button" onclick="sendEmo('🥵')">🥵</button><button type="button" onclick="sendEmo('😪')">😪</button></span></span><span class="hand-tools"><button onclick="openSheet('guide')"><span class="lex-only">족보</span><span class="rules-only">규칙</span></button><button onclick="openSheet('chat')">채팅 <span class="badge" id="unread2"></span></button></span></div>
           <div class="tiles lex-only" id="cards"></div>
           <p class="lex-only" id="noMove"></p>
           <div class="lex-only" id="actions">
-            <button id="submit" class="btn-primary" onclick="action('play')">패 내기</button>
-            <button id="pass" class="btn-alt" onclick="action('pass')">패스</button>
+            <button id="pass" class="btn-alt" onclick="passTap()">패스</button>
             <button class="btn-text" onclick="selected.clear();render()">선택 해제</button>
+            <button id="submit" class="btn-primary" onclick="action('play')">패 내기</button>
           </div>
           <div class="stack-only">
             <div class="sub stack-meta" id="stackHint"></div>
@@ -542,7 +559,7 @@ input.field:focus{box-shadow:0 0 0 2px var(--blue)}
 <template id="chatTpl">
   <div id="chatBox">
     <div id="chatList"><div class="empty">접속 중에 주고받은 메시지만 보여요</div></div>
-    <form class="chat-form" onsubmit="sendChat(event)"><input id="chatInput" class="field" maxlength="50" placeholder="메시지 입력" autocomplete="off" enterkeyhint="send"><button>전송</button></form>
+    <form class="chat-form" onsubmit="sendChat(event)"><button type="button" class="chat-close" onclick="closeSheet()" aria-label="채팅 닫기">닫기</button><input id="chatInput" class="field" maxlength="50" placeholder="메시지 입력" autocomplete="off" enterkeyhint="send"><button>전송</button></form>
     <div class="count" id="chatCount">0/50</div>
   </div>
 </template>
@@ -672,6 +689,10 @@ function clockEl() {
 
 function render() {
   if (!state) return;
+  renderGame();
+  drawEmotes(state);
+}
+function renderGame() {
   const s = state, playing = s.phase === 'play', intro = playing && s.now < s.introUntil, myTurn = playing && s.turn === s.me;
   $('game').dataset.phase = s.phase;
   $('entry').classList.add('hidden'); $('game').classList.remove('hidden'); $('mobileBar').classList.remove('hidden');
@@ -1516,6 +1537,43 @@ function openSheet(name) {
   $('guideSheet').classList.toggle('open', name === 'guide');
   $('chatSheet').classList.toggle('open', name === 'chat');
   if (name === 'chat') { unread = 0; $('unread').textContent = $('unread2').textContent = ''; const l = $('chatList'); l.scrollTop = l.scrollHeight; }
+}
+// 카드를 골라 둔 상태에서 패스를 누르면 한 번 더 눌러야 패스 (잘못 누름 방지)
+function passTap() {
+  const b = $('pass');
+  if (selected.size && !b.classList.contains('confirm')) {
+    b.classList.add('confirm'); b.textContent = '다시 눌러 패스';
+    clearTimeout(passTap.t); passTap.t = setTimeout(() => { b.classList.remove('confirm'); b.textContent = '패스'; }, 2500);
+    return;
+  }
+  clearTimeout(passTap.t); b.classList.remove('confirm'); b.textContent = '패스';
+  action('pass');
+}
+function toggleEmo(e) {
+  e.stopPropagation();
+  const pop = $('emoPop');
+  if (pop.parentElement !== document.body) document.body.append(pop); // 손패 칸 밖으로 (잘리지 않게)
+  if (pop.classList.toggle('open')) {
+    const r = e.currentTarget.getBoundingClientRect();
+    pop.style.right = Math.max(8, innerWidth - r.right) + 'px';
+    pop.style.top = Math.max(8, r.top - pop.offsetHeight - 8) + 'px';
+  }
+}
+document.addEventListener('click', e => { if (!e.target.closest('.emo-wrap') && !e.target.closest('#emoPop')) $('emoPop')?.classList.remove('open'); });
+async function sendEmo(em) {
+  $('emoPop').classList.remove('open');
+  try { apply(await api('emote', { ...session, e: em })); } catch (err) { toast(err.message); }
+}
+// 플레이어 칸 위에 이모지 말풍선
+function drawEmotes(s) {
+  const kids = $('players').children;
+  for (const m of s.emotes || []) {
+    const box = kids[m.i]; if (!box) continue;
+    const gone = s.now - m.t;
+    const b = fx(el('div', 'emo-bubble', m.e), 'emo:' + m.id, 'fx-pop', 350);
+    if (gone > 2600) b.classList.add('bye');
+    box.append(b);
+  }
 }
 function closeSheet() { sheet = null; ['backdrop', 'guideSheet', 'chatSheet'].forEach(x => $(x).classList.remove('open')); $('chatInput')?.blur(); }
 

@@ -58,7 +58,9 @@ function note(r, text) {
   r.chat.push({ id: r.chatSeq, t: Date.now(), sys: true, text });
 }
 function notes(r, list) { (list || []).forEach(t => note(r, t)); }
-function pruneChat(r) { const cut = Date.now() - CHAT_KEEP_MS; r.chat = r.chat.filter(m => m.t >= cut); }
+function pruneChat(r) { const cut = Date.now() - CHAT_KEEP_MS; r.chat = r.chat.filter(m => m.t >= cut); r.emotes = (r.emotes || []).filter(m => Date.now() - m.t < EMOTE_MS); }
+// 게임 중 이모지 (루미큐브처럼 짧게 떴다 사라짐)
+const EMOTES = ['😁', '😭', '🥵', '😪'], EMOTE_MS = 3000, EMOTE_GAP_MS = 700;
 
 function canReady(r) { return ['lobby', 'end', 'finished'].includes(r.phase); }
 function clearReady(r) { r.countdownUntil = null; r.p.forEach(q => { q.ready = false; }); }
@@ -121,6 +123,7 @@ function stateFor(r, p, since) {
     players: r.p.map((x, i) => ({ name: x.name, ready: !!x.ready, left: !!x.left, online: !!x.left || Date.now() - (x.seen || 0) < ONLINE_MS, ...gv.players[i] })),
     chat: r.chat.filter(m => m.id > since && m.t >= p.joined).map(({ id, sys, name, text }) => ({ id, sys, name, text })),
     chatSeq: r.chatSeq || 0,
+    emotes: (r.emotes || []).filter(m => Date.now() - m.t < EMOTE_MS).map(m => ({ id: m.id, i: r.p.findIndex(q => q.name === m.name), e: m.e, t: m.t })).filter(m => m.i >= 0),
   };
 }
 
@@ -210,6 +213,15 @@ const server = http.createServer(async (req, res) => {
       p.lastChat = Date.now();
       r.chatSeq++;
       r.chat.push({ id: r.chatSeq, t: Date.now(), name: p.name, text });
+    }
+    if (op === 'emote') {
+      const e = String(b.e || '');
+      if (!EMOTES.includes(e)) throw Error('보낼 수 없는 이모지예요.');
+      if (Date.now() - (p.lastEmote || 0) < EMOTE_GAP_MS) throw Error('조금 천천히 눌러 주세요.');
+      p.lastEmote = Date.now();
+      r.emoteSeq = (r.emoteSeq || 0) + 1;
+      r.emotes = (r.emotes || []).filter(m => m.name !== p.name);
+      r.emotes.push({ id: r.emoteSeq, t: Date.now(), name: p.name, e });
     }
     if (op === 'act') {
       if (req.method !== 'POST') throw Error('잘못된 요청');
