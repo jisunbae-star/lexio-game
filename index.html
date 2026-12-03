@@ -139,7 +139,7 @@ input.field:focus{box-shadow:0 0 0 2px var(--blue)}
 #game[data-phase="play"] .emo-wrap{display:inline-flex}
 .emo-toggle{background:var(--card2);border-radius:999px;padding:5px 10px;font-size:18px;line-height:1}
 .emo-pop{position:fixed;display:none;gap:4px;background:#2b2b33;padding:6px;border-radius:16px;box-shadow:0 8px 24px #000a;z-index:60}
-.emo-pop.open{display:flex}
+.emo-pop.open{display:grid;grid-template-columns:repeat(4,auto)}
 .emo-pop button{font-size:28px;line-height:1;padding:8px;border-radius:12px;background:transparent}
 .emo-pop button:active{background:#ffffff1a}
 .emo-bubble{position:absolute;top:-14px;right:10px;font-size:34px;line-height:1;background:#fff;border-radius:50%;width:52px;height:52px;display:grid;place-items:center;box-shadow:0 6px 18px #0008;z-index:5;pointer-events:none}
@@ -500,7 +500,7 @@ input.field:focus{box-shadow:0 0 0 2px var(--blue)}
         <div class="card nn-only nn-table" id="nnTable"><span class="sub" id="nnRound"></span><div class="nn-total" id="nnTotal">0</div><div class="nn-meter"><i id="nnMeter"></i></div><div class="nn-info"><span class="tag" id="nnDir"></span><span class="tag" id="nnDeck"></span></div><div id="nnLast" class="sub"></div></div>
         <div class="card pp-only pp-table" id="ppTable"><div class="pp-mission" id="ppMission"></div><div class="sub" id="ppTrickLabel" style="text-align:center"></div><div class="pp-trick" id="ppTrick"></div></div>
         <div class="card" id="hand">
-          <div class="head"><h3 class="lex-only">내 패 <span class="sub" id="count"></span></h3><h3 class="nt-only" id="ntChips"></h3><h3 class="pig-only">내 카드</h3><h3 class="stack-only">플립</h3><h3 class="nn-only">내 카드</h3><h3 class="pp-only" id="ppHandTitle">내 카드</h3><span id="myTurn"></span><span class="emo-wrap"><button class="emo-toggle" type="button" onclick="toggleEmo(event)" aria-label="이모지 보내기">😁</button><span class="emo-pop" id="emoPop"><button type="button" onclick="sendEmo('😁')">😁</button><button type="button" onclick="sendEmo('😭')">😭</button><button type="button" onclick="sendEmo('🥵')">🥵</button><button type="button" onclick="sendEmo('😪')">😪</button></span></span><span class="hand-tools"><button onclick="openSheet('guide')"><span class="lex-only">족보</span><span class="rules-only">규칙</span></button><button onclick="openSheet('chat')">채팅 <span class="badge" id="unread2"></span></button></span></div>
+          <div class="head"><h3 class="lex-only">내 패 <span class="sub" id="count"></span></h3><h3 class="nt-only" id="ntChips"></h3><h3 class="pig-only">내 카드</h3><h3 class="stack-only">플립</h3><h3 class="nn-only">내 카드</h3><h3 class="pp-only" id="ppHandTitle">내 카드</h3><span id="myTurn"></span><span class="emo-wrap"><button class="emo-toggle" type="button" onclick="toggleEmo(event)" aria-label="이모지 보내기">😁</button><span class="emo-pop" id="emoPop"><button type="button" onclick="sendEmo('😁')">😁</button><button type="button" onclick="sendEmo('😭')">😭</button><button type="button" onclick="sendEmo('🥵')">🥵</button><button type="button" onclick="sendEmo('😪')">😪</button><button type="button" onclick="sendEmo('❓')">❓</button><button type="button" onclick="sendEmo('🙏')">🙏</button><button type="button" onclick="sendEmo('🐺')">🐺</button><button type="button" onclick="sendEmo('🧐')">🧐</button></span></span><span class="hand-tools"><button onclick="openSheet('guide')"><span class="lex-only">족보</span><span class="rules-only">규칙</span></button><button onclick="openSheet('chat')">채팅 <span class="badge" id="unread2"></span></button></span></div>
           <div class="tiles lex-only" id="cards"></div>
           <p class="lex-only" id="noMove"></p>
           <div class="lex-only" id="actions">
@@ -1555,7 +1555,9 @@ function toggleEmo(e) {
   if (pop.parentElement !== document.body) document.body.append(pop); // 손패 칸 밖으로 (잘리지 않게)
   if (pop.classList.toggle('open')) {
     const r = e.currentTarget.getBoundingClientRect();
-    pop.style.right = Math.max(8, innerWidth - r.right) + 'px';
+    // 화면 밖으로 나가지 않게 좌우 위치 맞춤
+    pop.style.right = 'auto';
+    pop.style.left = Math.max(8, Math.min(r.right - pop.offsetWidth, innerWidth - pop.offsetWidth - 8)) + 'px';
     pop.style.top = Math.max(8, r.top - pop.offsetHeight - 8) + 'px';
   }
 }

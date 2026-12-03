@@ -60,7 +60,7 @@ function note(r, text) {
 function notes(r, list) { (list || []).forEach(t => note(r, t)); }
 function pruneChat(r) { const cut = Date.now() - CHAT_KEEP_MS; r.chat = r.chat.filter(m => m.t >= cut); r.emotes = (r.emotes || []).filter(m => Date.now() - m.t < EMOTE_MS); }
 // 게임 중 이모지 (루미큐브처럼 짧게 떴다 사라짐)
-const EMOTES = ['😁', '😭', '🥵', '😪'], EMOTE_MS = 3000, EMOTE_GAP_MS = 700;
+const EMOTES = ['😁', '😭', '🥵', '😪', '❓', '🙏', '🐺', '🧐'], EMOTE_MS = 3000, EMOTE_GAP_MS = 700;
 
 function canReady(r) { return ['lobby', 'end', 'finished'].includes(r.phase); }
 function clearReady(r) { r.countdownUntil = null; r.p.forEach(q => { q.ready = false; }); }
