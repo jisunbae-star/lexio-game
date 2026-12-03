@@ -214,6 +214,25 @@ const server = http.createServer(async (req, res) => {
       r.chatSeq++;
       r.chat.push({ id: r.chatSeq, t: Date.now(), name: p.name, text });
     }
+    if (op === 'set-game') {
+      // 같은 방·같은 멤버로 다른 게임 고르기 (대기실이나 게임이 끝난 뒤에만)
+      const id2 = String(b.game || '');
+      const ng = GAMES[id2];
+      if (!ng) throw Error('없는 게임입니다.');
+      if (!['lobby', 'finished'].includes(r.phase) || r.countdownUntil) throw Error('대기실에서만 게임을 바꿀 수 있어요.');
+      if (r.p.length > ng.maxPlayers) throw Error(`${ng.name}은(는) 최대 ${ng.maxPlayers}명까지 할 수 있어요.`);
+      if (id2 !== r.game) {
+        // 방은 새로 만든 것처럼 비우고, 채팅·이모지·멤버만 남김
+        const keep = { code: r.code, p: r.p, chat: r.chat, chatSeq: r.chatSeq, emotes: r.emotes, emoteSeq: r.emoteSeq };
+        for (const k of Object.keys(r)) delete r[k];
+        Object.assign(r, keep, { game: id2, phase: 'lobby', round: 0 });
+        r.p = r.p.filter(q => !q.left);
+        const KEEP_P = ['token', 'name', 'seen', 'joined', 'lastChat', 'lastEmote'];
+        for (const q of r.p) { for (const k of Object.keys(q)) if (!KEEP_P.includes(k)) delete q[k]; Object.assign(q, { h: [], score: 0, ready: false }); }
+        clearReady(r);
+        note(r, `${p.name}님이 게임을 ${ng.name}(으)로 바꿨어요`);
+      }
+    }
     if (op === 'emote') {
       const e = String(b.e || '');
       if (!EMOTES.includes(e)) throw Error('보낼 수 없는 이모지예요.');

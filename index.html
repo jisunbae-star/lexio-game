@@ -456,13 +456,19 @@ input.field:focus{box-shadow:0 0 0 2px var(--blue)}
 .pp-peek{font-size:17px;font-weight:800;color:#ffd75e}
 .pp-swap-pick{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
 .pp-swap-pick button.on{box-shadow:0 0 0 3px #ffd75e}
+.head-right{display:flex;align-items:center;gap:8px}
+.sound-btn{background:var(--card2);border-radius:999px;width:34px;height:34px;font-size:16px;line-height:1;display:grid;place-items:center;padding:0}
+.sound-btn.off{opacity:.6}
+.game-pick{display:flex;flex-direction:column;gap:8px;border-top:1px solid #ffffff12;padding-top:12px}
+.game-pick .game-chip{padding:8px 12px;font-size:13px}
+.game-pick .game-chip:disabled{opacity:.35}
 </style>
 </head>
 <body>
 <main>
   <header>
     <div class="logo">보동보동 모바일</div>
-    <div class="sub" id="headSub">PRIVATE GAME ROOM</div>
+    <div class="head-right"><span class="sub" id="headSub">PRIVATE GAME ROOM</span><button id="soundBtn" class="sound-btn" type="button" onclick="toggleSound()" aria-label="소리 끄기">🔊</button></div>
   </header>
 
   <div id="entry" class="card">
@@ -494,6 +500,7 @@ input.field:focus{box-shadow:0 0 0 2px var(--blue)}
             <button id="ready" class="btn-primary" onclick="toggleReady()">레디</button>
           </div>
           <div id="result" class="result hidden"></div>
+          <div id="gamePick" class="game-pick hidden"><span class="sub">게임 바꾸기</span><div class="games" id="gamePickList"></div></div>
         </div>
         <div class="card lex-only" id="table"><span class="sub" id="last">새 조합</span><div class="tiles" id="played"></div></div>
         <div class="card nt-table hidden" id="ntTable"><span class="sub" id="ntDeck"></span><div class="nt-card" id="ntCard"></div><strong id="ntPot"></strong></div>
@@ -583,7 +590,9 @@ async function api(op, b) {
 }
 
 // 게임 목록 (나중에 게임이 추가되면 자동으로 표시)
+let gameList = [];
 fetch('/api/games').then(r => r.json()).then(list => {
+  gameList = list; if (state) render();
   $('games').replaceChildren(...list.map(g => { const b = document.createElement('button'); b.className = 'game-chip' + (g.id === gameChoice ? ' on' : ''); b.textContent = g.name; b.onclick = () => { gameChoice = g.id; [...$('games').children].forEach(c => c.classList.toggle('on', c === b)); }; return b; }));
 }).catch(() => {});
 
@@ -603,6 +612,7 @@ function apply(j) {
   addChat(j.chat || []);
   render();
   fxTransitions(prev, j);
+  sfxTransitions(prev, j);
   if (!fxReady) setTimeout(() => { fxReady = true; }, 0);
 }
 
@@ -691,6 +701,7 @@ function render() {
   if (!state) return;
   renderGame();
   drawEmotes(state);
+  renderGamePick(state);
 }
 function renderGame() {
   const s = state, playing = s.phase === 'play', intro = playing && s.now < s.introUntil, myTurn = playing && s.turn === s.me;
@@ -1419,8 +1430,11 @@ function updateClock() {
   $('myTurn').style.color = mine && s.deadline ? color : '';
   $('hand').classList.toggle('my-turn', !!mine);
   if (mine && !fxMine && fxReady && !reduceMotion.matches) { const h = $('hand'); h.classList.remove('fx-nudge'); void h.offsetWidth; h.classList.add('fx-nudge'); }
+  if (mine && !fxMine && fxReady) setTimeout(() => sfxPlay('turn'), 120);
+  const tickKey = mine && s.deadline && sec > 0 && sec <= 5 ? s.turnId + ':' + sec : null;
+  if (tickKey && tickKey !== sfx.lastTick) { sfx.lastTick = tickKey; sfxPlay('tick'); }
   fxMine = !!mine;
-  if (s.countdownUntil) { const left = Math.max(0, Math.ceil((s.countdownUntil - Date.now() - clockOffset) / 1000)); const txt = left ? `${left}초 뒤 시작` : '시작!'; const cd = $('countdown'); if (cd.textContent !== txt) { cd.textContent = txt; cd.classList.remove('fx-pop'); void cd.offsetWidth; if (!reduceMotion.matches) cd.classList.add('fx-pop'); } }
+  if (s.countdownUntil) { const left = Math.max(0, Math.ceil((s.countdownUntil - Date.now() - clockOffset) / 1000)); const txt = left ? `${left}초 뒤 시작` : '시작!'; const cd = $('countdown'); if (cd.textContent !== txt) { cd.textContent = txt; sfxPlay('tick'); cd.classList.remove('fx-pop'); void cd.offsetWidth; if (!reduceMotion.matches) cd.classList.add('fx-pop'); } }
   else $('countdown').textContent = '';
 }
 setInterval(updateClock, 200);
@@ -1452,6 +1466,7 @@ function addChat(list) {
     l.append(d);
     while (l.children.length > 80) l.firstChild.remove();
     l.scrollTop = l.scrollHeight;
+    if (!mine && !m.sys && fxReady) sfxPlay('chat');
     if (narrow.matches && sheet !== 'chat' && !mine) {
       if (!m.sys) { unread++; $('unread').textContent = $('unread2').textContent = unread > 9 ? '9+' : unread; }
       toast((m.sys ? '' : m.name + ': ') + m.text);
@@ -1539,6 +1554,69 @@ function openSheet(name) {
   if (name === 'chat') { unread = 0; $('unread').textContent = $('unread2').textContent = ''; const l = $('chatList'); l.scrollTop = l.scrollHeight; }
 }
 // 카드를 골라 둔 상태에서 패스를 누르면 한 번 더 눌러야 패스 (잘못 누름 방지)
+// 같은 방에서 게임 바꾸기 (대기실·게임 끝난 뒤)
+function renderGamePick(s) {
+  const show = ['lobby', 'finished'].includes(s.phase) && !s.countdownUntil && gameList.length > 1;
+  $('gamePick').classList.toggle('hidden', !show);
+  if (!show) return;
+  $('gamePickList').replaceChildren(...gameList.map(g => {
+    const b = el('button', 'game-chip' + (g.id === s.game ? ' on' : ''), g.name);
+    const tooMany = s.players.length > g.maxPlayers;
+    b.disabled = tooMany; if (tooMany) b.title = `최대 ${g.maxPlayers}명`;
+    b.onclick = async () => {
+      if (g.id === s.game) return;
+      try { apply(await api('set-game', { ...session, game: g.id, since: lastChat })); sfxPlay('card'); } catch (e) { toast(e.message); }
+    };
+    return b;
+  }));
+}
+
+// ===== 효과음 (소리 파일 없이 코드로 만든 짧은 소리) =====
+const sfx = { ctx: null, on: localStorage.getItem('bodong_sound') !== 'off', lastTick: null, seenEmo: new Set() };
+function sfxCtx() {
+  try { if (!sfx.ctx) sfx.ctx = new (window.AudioContext || window.webkitAudioContext)(); if (sfx.ctx.state === 'suspended') sfx.ctx.resume(); } catch { }
+  return sfx.ctx;
+}
+document.addEventListener('pointerdown', () => { if (sfx.on) sfxCtx(); }, { passive: true }); // 휴대폰은 한 번 눌러야 소리가 켜짐
+function tone(c, f, at, dur, { type = 'sine', vol = 0.07, to = null } = {}) {
+  const o = c.createOscillator(), g = c.createGain(), t = c.currentTime + at;
+  o.type = type; o.frequency.setValueAtTime(f, t); if (to) o.frequency.exponentialRampToValueAtTime(to, t + dur);
+  g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + 0.01); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+  o.connect(g).connect(c.destination); o.start(t); o.stop(t + dur + 0.02);
+}
+function sfxPlay(name) {
+  if (!sfx.on) return;
+  const c = sfxCtx(); if (!c || c.state !== 'running') return;
+  if (name === 'card') { tone(c, 900, 0, 0.07, { type: 'triangle', vol: 0.06, to: 480 }); }
+  else if (name === 'turn') { tone(c, 660, 0, 0.14, { vol: 0.07 }); tone(c, 990, 0.1, 0.2, { vol: 0.07 }); }
+  else if (name === 'start') { [523, 659, 784].forEach((f, i) => tone(c, f, i * 0.09, 0.18, { type: 'triangle', vol: 0.07 })); }
+  else if (name === 'win') { [523, 659, 784, 1047].forEach((f, i) => tone(c, f, i * 0.11, i === 3 ? 0.45 : 0.18, { type: 'triangle', vol: 0.08 })); }
+  else if (name === 'emote') { tone(c, 520, 0, 0.1, { vol: 0.07, to: 1100 }); }
+  else if (name === 'chat') { tone(c, 880, 0, 0.06, { vol: 0.04 }); }
+  else if (name === 'tick') { tone(c, 1200, 0, 0.04, { type: 'square', vol: 0.025 }); }
+  else if (name === 'bad') { tone(c, 420, 0, 0.16, { type: 'sawtooth', vol: 0.04, to: 180 }); }
+}
+function toggleSound() {
+  sfx.on = !sfx.on;
+  localStorage.setItem('bodong_sound', sfx.on ? 'on' : 'off');
+  syncSoundBtn();
+  if (sfx.on) { sfxCtx(); setTimeout(() => sfxPlay('chat'), 30); }
+}
+function syncSoundBtn() { const b = $('soundBtn'); b.textContent = sfx.on ? '🔊' : '🔇'; b.classList.toggle('off', !sfx.on); b.setAttribute('aria-label', sfx.on ? '소리 끄기' : '소리 켜기'); }
+syncSoundBtn();
+// 상태가 바뀔 때 소리
+function sfxTransitions(prev, s) {
+  for (const m of s.emotes || []) { if (!sfx.seenEmo.has(m.id)) { sfx.seenEmo.add(m.id); if (prev && s.now - m.t < 1500) sfxPlay('emote'); } }
+  if (!prev || prev.code !== s.code) return;
+  if (s.phase === 'play' && prev.phase !== 'play') { sfxPlay('start'); return; }
+  if (s.phase === 'finished' && prev.phase !== 'finished') { sfxPlay('win'); return; }
+  if (s.phase === 'play' && prev.phase === 'play' && s.turnId !== prev.turnId) {
+    const bust = s.event && s.event.kind === 'bust' && s.event.id !== prev.event?.id;
+    const out = (s.outOrder?.length || 0) > (prev.outOrder?.length || 0);
+    sfxPlay(bust || out ? 'bad' : 'card');
+  }
+}
+
 function passTap() {
   const b = $('pass');
   if (selected.size && !b.classList.contains('confirm')) {
