@@ -1,5 +1,5 @@
 // 젝스님트 (6 nimmt!) — 공식 규칙
-// 카드 1~104, 소머리: 55=7, 11의 배수=5, 10의 배수=3, 5로 끝남=2, 나머지 1
+// 카드 1~(인원×10+4) (택틱 규칙: 쓰이는 카드가 정확히 다 나와요), 소머리: 55=7, 11의 배수=5, 10의 배수=3, 5로 끝남=2, 나머지 1
 // 각자 10장, 바닥 4줄. 모두 동시에 1장 고르고, 작은 숫자부터 가장 가까운 줄 뒤에 붙임.
 // 6번째로 놓으면 그 줄 5장을 가져가고 내 카드가 새 줄의 첫 장. 모든 줄 끝보다 작으면 줄 하나를 골라 가져감.
 // 누군가 벌점 66 이상이 된 라운드가 끝나면 게임 끝, 벌점이 가장 적은 사람이 우승.
@@ -23,7 +23,7 @@ function reset(room) {
 }
 
 function deal(room) {
-  const deck = shuffle(Array.from({ length: 104 }, (_, i) => card(i + 1)));
+  const deck = shuffle(Array.from({ length: room.p.length * HAND + ROWS }, (_, i) => card(i + 1)));
   room.round++;
   room.rows = Array.from({ length: ROWS }, () => [deck.pop()]);
   for (const p of room.p) {
@@ -31,7 +31,7 @@ function deal(room) {
     p.pick = null; p.roundBulls = 0; p.taken = [];
   }
   room.take = null;
-  return startChoose(room, [`${room.round}라운드 · 카드 10장씩 받았어요`]);
+  return startChoose(room, [`${room.round}라운드 · 카드 1~${room.p.length * HAND + ROWS}로 10장씩 받았어요`]);
 }
 
 function startChoose(room, notes = []) {

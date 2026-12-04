@@ -239,7 +239,8 @@ input.field:focus{box-shadow:0 0 0 2px var(--blue)}
 [data-game="six-nimmt"] .lex-only{display:none!important}
 [data-game="six-nimmt"] .player{padding:10px 12px}
 .six-table{display:flex;flex-direction:column;gap:10px}
-.six-info{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.six-info{display:flex;flex-wrap:wrap;gap:6px;align-items:center;min-height:34px}
+body[data-game="six-nimmt"] *{overflow-anchor:none}
 .six-rows{display:flex;flex-direction:column;gap:6px}
 .six-row{display:grid;grid-template-columns:38px repeat(6,minmax(0,64px));justify-content:start;gap:4px;align-items:center;padding:4px;border-radius:12px;background:transparent;border:0;width:100%;text-align:left}
 button.six-row{background:#3182f61f;box-shadow:inset 0 0 0 2px #3182f6;cursor:pointer;animation:fxPop .3s}
@@ -264,7 +265,7 @@ button.six-row:active{background:#3182f640}
   .six-row{grid-template-columns:34px repeat(6,minmax(0,1fr))}
   .six-row .sc,.six-row .six-slot{aspect-ratio:46/58}
   .six-hand{grid-template-columns:repeat(5,minmax(0,1fr))}
-  .six-hand .sc{aspect-ratio:1/1.05}
+  .six-hand .sc{aspect-ratio:1/.86}
   /* 바닥을 먼저 보이게: 상태 → 바닥 → 플레이어 순 */
   [data-game="six-nimmt"] #game[data-phase="play"] #statusCard{order:1}
   [data-game="six-nimmt"] #game[data-phase="play"] #sixTable{order:2}
@@ -277,8 +278,9 @@ button.six-row:active{background:#3182f640}
 .six-reveal{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
 #sixReveal{flex-direction:column;align-items:center;gap:6px}
 .six-reveal .rv{display:flex;flex-direction:column;align-items:center;gap:3px;width:48px;font-size:11px;color:var(--sub)}
-.six-take{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;background:#f0445222;color:#ff8a93;font-weight:700;box-shadow:inset 0 0 0 1.5px #f04452;animation:pop .35s ease-out}
-.six-take .mini{display:flex;gap:3px}
+.six-take{display:flex;align-items:center;gap:8px;max-width:454px;padding:5px 8px 5px 12px;min-height:34px;box-sizing:border-box;white-space:nowrap;overflow:hidden;border-radius:12px;background:#f0445222;color:#ff8a93;font-weight:700;box-shadow:inset 0 0 0 1.5px #f04452;animation:pop .35s ease-out}
+.six-take .tx{overflow:hidden;text-overflow:ellipsis;font-size:14px}.six-take .pt{font-size:16px;color:#ff6b75}
+.six-take .mini{display:flex;gap:3px;margin-left:auto}
 .six-take .mini .sc{width:26px}
 .six-take .mini .sc .num{font-size:11px}.six-take .mini .sc .bh{display:none}
 .six-score{display:flex;align-items:baseline;gap:6px;margin-top:4px}
@@ -925,7 +927,7 @@ function sixCard(c, tag = 'div', extra = '') {
   b.setAttribute('aria-label', `${c.n} (소머리 ${c.b})`);
   return b;
 }
-let sixSeenTake = null;
+let sixSeenTake = null, sixViewKey = '';
 function renderSix(s, playing) {
   const finished = s.phase === 'finished', done = s.stage === 'done';
   const me = s.players[s.me];
@@ -948,7 +950,7 @@ function renderSix(s, playing) {
     if (s.round) {
       const sc = el('div', 'six-score');
       sc.append(fx(el('b', '', '🐮 ' + (p.total + (done || finished ? 0 : p.roundBulls))), `sixs:${fxGame}:${p.name}:${p.total + p.roundBulls}`, 'fx-pop', 280),
-        el('small', '', (done || finished) ? `이번 라운드 +${p.roundBulls}` : (p.roundBulls ? `이번 +${p.roundBulls}` : '벌점')));
+        el('small', '', (done || finished) ? `이번 +${p.roundBulls}` : (p.roundBulls ? `이번 +${p.roundBulls}` : '벌점')));
       box.append(sc);
       const bar = el('div', 'six-bar'); const fill = el('i'); fill.style.width = Math.min(100, (p.total + (done || finished ? 0 : p.roundBulls)) / s.endScore * 100) + '%'; bar.append(fill); box.append(bar);
     }
@@ -978,16 +980,16 @@ function renderSix(s, playing) {
   // 바닥
   $('sixTable').classList.toggle('hidden', !s.round);
   const info = $('sixInfo'); info.replaceChildren();
-  if (s.round) info.append(el('span', 'tag', s.round + '라운드'), el('span', 'tag', '벌점 ' + s.endScore + ' 이상이면 끝'), el('span', 'tag blue', '내 손패 ' + (s.hand?.length ?? 0) + '장'));
+  const t = s.take, takeOn = !!(t && s.now - t.at < 4000);
+  info.classList.toggle('hidden', takeOn);
+  if (s.round && !takeOn) info.append(el('span', 'tag', s.round + '라운드'), el('span', 'tag', '벌점 ' + s.endScore + ' 이상이면 끝'), el('span', 'tag blue', '내 손패 ' + (s.hand?.length ?? 0) + '장'));
   // 줄 가져간 알림
   const tk = $('sixTake'); tk.replaceChildren();
-  const t = s.take;
-  if (t && s.now - t.at < 4000) {
+  if (takeOn) {
     const b = el('div', 'six-take');
-    b.append(el('span', '', `🐮 ${s.players[t.i]?.name}님이 ${t.row + 1}번째 줄을 가져갔어요 · 벌점 +${t.bulls}`));
+    b.append(el('span', 'tx', `${t.i === s.me ? '내가' : s.players[t.i]?.name + '님'} ${t.row + 1}줄 가져감`), el('b', 'pt', '🐮+' + t.bulls));
     const mini = el('span', 'mini'); mini.append(...t.cards.map(c => sixCard(c))); b.append(mini);
     tk.append(b);
-    if (t.id !== sixSeenTake) { sixSeenTake = t.id; if (narrow.matches) toast(`🐮 ${s.players[t.i]?.name}님 ${t.row + 1}번째 줄 · 벌점 +${t.bulls}`); }
   }
   const pickMine = playing && s.stage === 'pick' && s.turn === s.me;
   $('sixRows').replaceChildren(...(s.rows || []).map((row, r) => {
@@ -1051,6 +1053,12 @@ function renderSix(s, playing) {
     hint = s.stage === 'pick' ? `${s.players[s.turn].name}님이 가져갈 줄을 고르는 중이에요.` : '카드를 놓는 중이에요.';
   }
   $('sixHint').textContent = hint;
+  const vk = `${fxGame}:${s.turnId}:${s.stage}`;
+  if (playing && narrow.matches && vk !== sixViewKey) { sixViewKey = vk; requestAnimationFrame(() => {
+    const tb = $('sixTable').getBoundingClientRect(), sheetTop = $('hand').getBoundingClientRect().top;
+    const head = 8, want = (s.stage === 'reveal' || s.stage === 'place' || pickMine) ? $('sixReveal').getBoundingClientRect().bottom : $('sixRows').getBoundingClientRect().bottom;
+    if (want > sheetTop - 6 && Math.abs(tb.top - head) > 4) window.scrollTo({ top: Math.max(0, window.scrollY + tb.top - head), behavior: 'smooth' });
+  }); }
   clockOffset = s.now - Date.now();
   updateClock();
   syncHandHeight();
@@ -1556,7 +1564,7 @@ function addChat(list) {
     if (!mine && !m.sys && fxReady) sfxPlay('chat');
     if (narrow.matches && sheet !== 'chat' && !mine) {
       if (!m.sys) { unread++; $('unread').textContent = $('unread2').textContent = unread > 9 ? '9+' : unread; }
-      toast((m.sys ? '' : m.name + ': ') + m.text);
+      if (!(m.sys && document.body.dataset.game === 'six-nimmt')) toast((m.sys ? '' : m.name + ': ') + m.text);
     }
   }
 }
@@ -1606,7 +1614,7 @@ function buildSixGuide(target) {
     '그 줄의 6번째로 놓게 되면 앞의 5장을 가져가요(벌점). 내 카드가 새 줄의 첫 장이 돼요.',
     '누군가 벌점 66 이상이 된 라운드가 끝나면 게임 끝, 벌점이 가장 적은 사람이 우승이에요.',
   ], [
-    '2~10명, 카드 1~104. 각자 10장, 바닥에 4줄로 시작해요.',
+    '2~10명. 카드는 1부터 (인원×10+4)까지만 써요(예: 4명이면 1~44). 각자 10장, 바닥에 4줄로 시작해서 카드가 딱 맞게 다 나와요.',
     '내 카드가 모든 줄의 끝보다 작으면, 가져갈 줄을 직접 골라요. 그 줄을 가져가고 내 카드가 새 줄이 돼요.',
     '소머리(벌점): 55는 7, 11의 배수는 5, 10의 배수는 3, 5로 끝나면 2, 나머지는 1개예요.',
     '카드 색: 소머리 1 흰색, 2 하늘색, 3 노랑, 5 빨강, 7 보라.',

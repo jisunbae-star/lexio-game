@@ -75,3 +75,10 @@ for (let t = 0; t < 300; t++) {
   assert.deepEqual(r.winners, r.p.filter(p => p.total === best).map(p => p.name));
 }
 console.log('젝스님트 테스트 통과');
+// 택틱 규칙: 카드는 1~(인원×10+4)
+for (const n of [2, 4, 7, 10]) {
+  const r = mk(n);
+  const all = [...r.rows.flat(), ...r.p.flatMap(p => p.hand)].map(c => c.n).sort((a, b) => a - b);
+  assert.deepEqual(all, Array.from({ length: n * 10 + 4 }, (_, i) => i + 1), 'deck 1..10n+4');
+}
+console.log('택틱 덱 테스트 통과');
