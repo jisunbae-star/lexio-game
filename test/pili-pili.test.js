@@ -164,11 +164,12 @@ for (let t = 0; t < 1500; t++) {
     for (const s of seats) await post('ready', s);
     await new Promise(res => setTimeout(res, 3400));
     let s = await post('state', seats[0]);
-    assert.equal(s.phase, 'play'); assert.equal(s.stage, 'bid'); assert.ok(s.mission && s.mission.desc);
+    assert.equal(s.phase, 'play'); assert.ok(['bid', 'peek'].includes(s.stage), s.stage); assert.ok(s.mission && s.mission.desc);
     // 한 라운드를 API로 끝까지 진행
     for (let k = 0; k < 400; k++) {
       s = await post('state', seats[0]);
       if (s.stage === 'done' || s.phase !== 'play') break;
+      if (s.stage === 'peek') { await new Promise(res => setTimeout(res, 300)); continue; } // 3초 보기 미션은 끝날 때까지 기다림
       if (s.stage === 'bid' || s.stage === 'trick') {
         const me = seats[s.turn]; const st = await post('state', me);
         const r = st.stage === 'bid' ? await post('act', { ...me, action: 'pp-bid', bid: st.legalBids[0], turnId: st.turnId })

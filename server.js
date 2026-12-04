@@ -10,9 +10,11 @@ const GAMES = {
   'ninety-nine': require('./games/ninety-nine'),
   'pili-pili': require('./games/pili-pili'),
   'six-nimmt': require('./games/six-nimmt'),
+  'skull-king': require('./games/skull-king'),
 };
 const COUNTDOWN_MS = 3000;   // 모두 레디 후 시작까지
 const CHAT_MAX = 50;         // 채팅 글자 수
+const NAME_MAX = 5;          // 닉네임 글자 수 (좁은 플레이어 칸에서 잘리지 않게)
 const CHAT_KEEP_MS = 15000;  // 전달용으로만 잠깐 보관 (기록 저장 안 함)
 const CHAT_GAP_MS = 700;     // 연속 전송 제한
 const ONLINE_MS = 15000;
@@ -60,7 +62,7 @@ function note(r, text) {
 function notes(r, list) { (list || []).forEach(t => note(r, t)); }
 function pruneChat(r) { const cut = Date.now() - CHAT_KEEP_MS; r.chat = r.chat.filter(m => m.t >= cut); r.emotes = (r.emotes || []).filter(m => Date.now() - m.t < EMOTE_MS); }
 // 게임 중 이모지 (루미큐브처럼 짧게 떴다 사라짐)
-const EMOTES = ['😁', '😭', '🥵', '😪', '❓', '🙏', '🐺', '🧐'], EMOTE_MS = 3000, EMOTE_GAP_MS = 700;
+const EMOTES = ['😁', '😭', '🥵', '😪', '❓', '🙏', '🐺', '🤕'], EMOTE_MS = 3000, EMOTE_GAP_MS = 700;
 
 function canReady(r) { return ['lobby', 'end', 'finished'].includes(r.phase); }
 function clearReady(r) { r.countdownUntil = null; r.p.forEach(q => { q.ready = false; }); }
@@ -163,8 +165,9 @@ const server = http.createServer(async (req, res) => {
         r = { code, game, p: [], phase: 'lobby', round: 0, chat: [], chatSeq: 0 };
       }
       if (!r || r.phase !== 'lobby' || r.p.length >= GAMES[r.game].maxPlayers) throw Error('입장할 수 없는 방입니다.');
-      const p = { token: id(), name: String(b.name || '').trim().slice(0, 16), h: [], score: 0, seen: Date.now(), joined: Date.now(), ready: false };
+      const p = { token: id(), name: String(b.name || '').trim(), h: [], score: 0, seen: Date.now(), joined: Date.now(), ready: false };
       if (!p.name) throw Error('닉네임을 입력하세요.');
+      if ([...p.name].length > NAME_MAX) throw Error(`닉네임은 ${NAME_MAX}자까지 쓸 수 있어요.`);
       if (r.p.some(q => q.name === p.name)) throw Error('이미 사용 중인 닉네임입니다.');
       if (op === 'create') rooms.set(code, r);
       r.p.push(p);

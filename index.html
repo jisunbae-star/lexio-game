@@ -205,7 +205,7 @@ input.field:focus{box-shadow:0 0 0 2px var(--blue)}
   #guideSheet .guide-list{display:grid;grid-template-columns:1fr 1fr;gap:12px 10px}
   #chatSheet{height:min(70dvh,calc(100dvh - var(--kb,0px) - 40px))}
   #chatSheet #chatBox{height:auto;flex:1;min-height:0}
-  #toast{display:block;position:fixed;top:calc(8px + env(safe-area-inset-top));left:12px;right:12px;z-index:30;background:#2a2a33;padding:10px 14px;border-radius:12px;font-size:13px;box-shadow:0 6px 18px #0007;transform:translateY(-140%);transition:transform .25s;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  #toast{display:block;position:fixed;top:calc(8px + env(safe-area-inset-top));left:12px;right:12px;z-index:30;background:#2a2a33;padding:10px 14px;border-radius:12px;font-size:13px;box-shadow:0 6px 18px #0007;transform:translateY(-140%);transition:transform .25s;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;pointer-events:none}
   #toast.show{transform:none}
   #msg{bottom:auto;top:calc(10px + env(safe-area-inset-top))}
 }
@@ -238,7 +238,8 @@ input.field:focus{box-shadow:0 0 0 2px var(--blue)}
 [data-game="six-nimmt"] .six-only,[data-game="six-nimmt"] .rules-only,[data-game="no-thanks"] .rules-only{display:revert}
 [data-game="six-nimmt"] .lex-only{display:none!important}
 [data-game="six-nimmt"] .player{padding:10px 12px}
-.six-table{display:flex;flex-direction:column;gap:10px}
+.six-table{display:none;flex-direction:column;gap:10px}
+[data-game="six-nimmt"] .six-table{display:flex}
 .six-info{display:flex;flex-wrap:wrap;gap:6px;align-items:center;min-height:34px}
 body[data-game="six-nimmt"] *{overflow-anchor:none}
 .six-rows{display:flex;flex-direction:column;gap:6px}
@@ -362,8 +363,8 @@ button.six-row:active{background:#3182f640}
 .pc.nn-zero{background:#e8f8ef;color:#1d7a46}
 .pc.nn-joker{background:#fde8ec;color:#c22a46}
 .pc.nn-joker .rk{font-size:15px}
-.nn-slot{display:grid;justify-items:center;gap:6px}
-.nn-slot .pc{width:100%;max-width:92px;height:auto;aspect-ratio:5/7;grid-template-rows:1fr auto}
+.nn-slot{display:grid;justify-items:center;align-content:start;gap:6px;min-width:0}
+.nn-slot .pc{width:100%;min-width:0;max-width:92px;height:auto;aspect-ratio:5/7;grid-template-rows:1fr auto;align-self:start}
 .nn-slot button.pc:disabled{opacity:.35}
 .nn-slot button.pc.playable:hover{transform:translateY(-4px)}
 .nn-ace{display:flex;gap:4px;flex-wrap:wrap;justify-content:center}
@@ -507,6 +508,95 @@ button.six-row:active{background:#3182f640}
 .game-pick{display:flex;flex-direction:column;gap:8px;border-top:1px solid #ffffff12;padding-top:12px}
 .game-pick .game-chip{padding:8px 12px;font-size:13px}
 .game-pick .game-chip:disabled{opacity:.35}
+
+/* 스컬킹 */
+.sk-only{display:none}
+[data-game="skull-king"] .sk-only,[data-game="skull-king"] .rules-only{display:revert}
+[data-game="skull-king"] .lex-only{display:none!important}
+[data-game="skull-king"] .sk-table{display:grid}
+.sk-table{gap:12px;padding:16px 16px 18px}
+.sk-info{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:center}
+.sk-trick{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;min-height:100px;align-items:flex-end}
+.sk-slot{display:grid;justify-items:center;gap:4px;font-size:12px;color:var(--sub);max-width:64px}
+.sk-slot span{max-width:64px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sk-event{text-align:center;font-weight:700;font-size:14px;color:#ffd75e;min-height:21px}
+.skc{display:grid;grid-template-rows:auto 1fr auto;justify-items:center;align-items:center;width:54px;height:78px;padding:4px 2px;border-radius:9px;border:0;font-weight:800;line-height:1;position:relative;color:#1e1e24;background:#fffdf8;box-shadow:0 3px 0 #0006}
+.skc .ic{font-size:15px}
+.skc .nm{font-size:26px;font-variant-numeric:tabular-nums}
+.skc .lb{font-size:10.5px;font-weight:700;white-space:nowrap}
+.skc.sp .nm{font-size:28px}
+.skc.g{background:#d9f5df;color:#17663a}.skc.y{background:#fff1bf;color:#8a5a00}.skc.p{background:#eadcff;color:#5b2ca0}.skc.b{background:#2b2b33;color:#fff;box-shadow:0 3px 0 #000,inset 0 0 0 1.5px #ffffff40}
+.skc.t-esc{background:#eef1f5;color:#4b5563}.skc.t-loot{background:#ffe9a8;color:#7a4a00}
+.skc.t-pirate{background:#ffd9d6;color:#a3201a}.skc.t-tigress{background:#ffdcb8;color:#a3480f}
+.skc.t-sk{background:#1f1f26;color:#ffd75e;box-shadow:0 3px 0 #000,inset 0 0 0 2px #ffd75e}
+.skc.t-mermaid{background:#d2f1f7;color:#0d6a80}
+.skc.t-kraken{background:#5a2140;color:#ffc2e0}.skc.t-whale{background:#dbe8ff;color:#1d3f8a}
+.skc.win{outline:3px solid #f3c35b;outline-offset:1px}
+.skc.sel{transform:translateY(-8px);box-shadow:0 0 0 3px var(--blue),0 3px 0 #0006}
+.skc:disabled{opacity:.3}
+.skc.small{width:32px;height:46px;border-radius:6px;padding:2px 1px}
+.skc.small .nm{font-size:15px}.skc.small .ic{font-size:10px}.skc.small .lb{display:none}
+.sk-hand{display:grid;grid-template-columns:repeat(auto-fill,minmax(54px,1fr));gap:8px;justify-items:center}
+.sk-bids{display:grid;grid-template-columns:repeat(auto-fill,minmax(46px,1fr));gap:6px;margin-top:12px}
+.sk-bids button{padding:12px 0;border-radius:12px;background:var(--card2);color:var(--text);font-size:18px;font-weight:800}
+.sk-bids button.on{background:var(--blue);color:#fff}
+.sk-row{display:flex;gap:8px;margin-top:12px}
+.sk-row button{flex:1;min-height:50px}
+.sk-stat{margin-top:6px;font-size:13px;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sk-stat b{color:var(--text)}
+.sk-score{display:flex;align-items:baseline;gap:6px;margin-top:4px}
+.sk-score b{font-size:22px;font-weight:800;font-variant-numeric:tabular-nums}
+.sk-score small{font-size:12px}
+.sk-fx{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+.sk-row.wrap{flex-wrap:wrap}.sk-row.wrap button{flex:1 1 40%}
+.sk-peek{display:grid;gap:6px;margin-top:12px;background:var(--card2);border-radius:12px;padding:10px 12px}
+.sk-pl{display:flex;gap:8px;align-items:baseline;font-size:14px;line-height:1.5}
+.sk-pl b{flex:none;font-size:12px}
+.sk-pl span{font-variant-numeric:tabular-nums;word-break:keep-all}
+.skc.new{box-shadow:0 0 0 3px #ffd75e,0 3px 0 #0006}
+.skc.new.sel{box-shadow:0 0 0 3px var(--blue),0 3px 0 #0006}
+.skc.t-pirate .ic{font-size:10px;font-weight:700}
+.sk-rounds{display:flex;flex-direction:column;gap:8px;border-top:1px solid #ffffff12;padding-top:12px}
+.sk-rounds .games button{padding:8px 14px;font-size:14px}
+.tag.suit-g{background:#2fca7326;color:#6fe0a0}.tag.suit-y{background:#ffb02026;color:#ffc861}.tag.suit-p{background:#b57bff26;color:#d6b6ff}.tag.suit-b{background:#ffffff1a;color:#fff}
+@media (max-width:900px){
+  .skc{width:100%;max-width:58px;height:auto;aspect-ratio:54/78}
+  .sk-hand{grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+  .sk-trick .skc{width:48px;height:70px}
+  .sk-trick{gap:6px;min-height:92px}
+  [data-game="skull-king"] #game[data-phase="play"] #players{grid-template-columns:repeat(3,minmax(0,1fr))}
+  [data-game="skull-king"] .player{padding:9px 10px}
+  [data-game="skull-king"] .sk-score b{font-size:18px}
+}
+
+/* ===== 휴대폰 게임 화면 다듬기: 바닥(낸 카드)이 손패 칸에 가리지 않게 위쪽을 촘촘하게 ===== */
+.recent:empty{display:none}
+@media (max-width:900px){
+  body:has(#game[data-phase="play"]) header{margin-bottom:6px}
+  body:has(#game[data-phase="play"]) .logo{font-size:14px}
+  #game[data-phase="play"] #inviteBtn{display:none}
+  #game[data-phase="play"] .roombar{padding:10px 14px}
+  /* 3명 이상(4명 제외)은 한 줄에 3칸 */
+  #game:is([data-phase="play"],[data-phase="end"]) .players:is([data-n="3"],[data-n="5"],[data-n="6"],[data-n="7"],[data-n="8"],[data-n="9"],[data-n="10"]){grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+  #game:is([data-phase="play"],[data-phase="end"]) .players:is([data-n="3"],[data-n="5"],[data-n="6"],[data-n="7"],[data-n="8"],[data-n="9"],[data-n="10"]) .player{padding:9px 10px}
+  #game:is([data-phase="play"],[data-phase="end"]) .players:is([data-n="3"],[data-n="5"],[data-n="6"],[data-n="7"],[data-n="8"],[data-n="9"],[data-n="10"]) .tag{font-size:10px;padding:1px 5px}
+  #game[data-phase="play"] .players .remain{font-size:17px}
+  #game[data-phase="play"] .clock.corner{width:28px;height:28px;top:7px;right:7px}
+  #game[data-phase="play"] .clock.corner span{font-size:10px}
+  #game[data-phase="play"] .player.active .name{padding-right:30px;min-height:24px}
+  #game[data-phase="play"] .recent{margin-top:4px;min-height:0}
+  #game[data-phase="play"] #statusCard{padding:12px 14px}
+  .pp-table{gap:10px;padding:14px}
+  .pp-mission{padding:10px 12px;gap:4px}
+  .pp-mission .mt{font-size:15px}
+  .pp-mission .md{font-size:13px;line-height:1.45}
+  .pp-trick{min-height:84px}
+  /* 차례인 사람은 파란 테두리·시계로 보이니, 좁은 칸에서는 '차례' 표시를 빼서 이름이 잘리지 않게 */
+  #game[data-phase="play"] .players:is([data-n="3"],[data-n="5"],[data-n="6"],[data-n="7"],[data-n="8"],[data-n="9"],[data-n="10"]) .player.active .name .tag.blue{display:none}
+  #game[data-phase="play"] .players .pmain .clock{width:28px;height:28px}
+  #game[data-phase="play"] .players .pmain .clock span{font-size:10px}
+  #game[data-phase="play"] .players .remain{white-space:nowrap}
+}
 </style>
 </head>
 <body>
@@ -518,7 +608,7 @@ button.six-row:active{background:#3182f640}
 
   <div id="entry" class="card">
     <h2>게임 방</h2>
-    <input id="name" class="field" placeholder="닉네임" maxlength="16" autocomplete="nickname">
+    <input id="name" class="field" placeholder="닉네임 (5자까지)" maxlength="5" autocomplete="nickname">
     <div class="sub">게임 선택</div>
     <div class="games" id="games"><button class="game-chip on" data-game="lexio">렉시오</button></div>
     <button class="btn-primary" onclick="enter('create')">새 방 만들기</button>
@@ -532,7 +622,7 @@ button.six-row:active{background:#3182f640}
         <div class="card roombar">
           <span class="sub">ROOM</span><span class="roomcode" id="room"></span>
           <button class="btn-small" id="copyCode" onclick="copyLink(false)">코드 복사</button>
-          <button class="btn-small" onclick="copyLink(true)">초대 링크 복사</button>
+          <button class="btn-small" id="inviteBtn" onclick="copyLink(true)">초대 링크 복사</button>
           <span class="spacer" style="flex:1"></span>
           <span class="round-wrap lex-only"><span class="sub" id="roundLabel"></span><div class="steps" id="steps"></div></span>
           <button class="btn-small" id="leaveBtn" onclick="leaveRoom()">나가기</button>
@@ -545,15 +635,17 @@ button.six-row:active{background:#3182f640}
             <button id="ready" class="btn-primary" onclick="toggleReady()">레디</button>
           </div>
           <div id="result" class="result hidden"></div>
+          <div id="skRounds" class="sk-only sk-rounds hidden"><span class="sub">라운드 수 (라운드마다 카드가 1장씩 늘어요)</span><div class="games" id="skRoundList"></div></div>
           <div id="gamePick" class="game-pick hidden"><span class="sub">게임 바꾸기</span><div class="games" id="gamePickList"></div></div>
         </div>
         <div class="card lex-only" id="table"><span class="sub" id="last">새 조합</span><div class="tiles" id="played"></div></div>
         <div class="card nt-table hidden" id="ntTable"><strong id="ntPot" class="nt-pot"></strong><div class="nt-card" id="ntCard"></div><span class="sub" id="ntDeck"></span></div>
         <div class="card nn-only nn-table" id="nnTable"><span class="sub" id="nnRound"></span><div class="nn-total" id="nnTotal">0</div><div class="nn-meter"><i id="nnMeter"></i></div><div class="nn-info"><span class="tag" id="nnDir"></span><span class="tag" id="nnDeck"></span></div><div id="nnLast" class="sub"></div></div>
         <div class="card six-only six-table" id="sixTable"><div class="six-info" id="sixInfo"></div><div id="sixTake"></div><div class="six-rows" id="sixRows"></div><div class="six-reveal" id="sixReveal"></div></div>
+        <div class="card sk-only sk-table" id="skTable"><div class="sk-info" id="skInfo"></div><div class="sk-event" id="skEvent"></div><div class="sk-trick" id="skTrick"></div></div>
         <div class="card pp-only pp-table" id="ppTable"><div class="pp-mission" id="ppMission"></div><div class="sub" id="ppTrickLabel" style="text-align:center"></div><div class="pp-trick" id="ppTrick"></div></div>
         <div class="card" id="hand">
-          <div class="head"><h3 class="lex-only">내 패 <span class="sub" id="count"></span></h3><h3 class="nt-only" id="ntChips"></h3><h3 class="six-only">내 카드</h3><h3 class="stack-only">플립</h3><h3 class="nn-only">내 카드</h3><h3 class="pp-only" id="ppHandTitle">내 카드</h3><span id="myTurn"></span><span class="emo-wrap"><button class="emo-toggle" type="button" onclick="toggleEmo(event)" aria-label="이모지 보내기">😁</button><span class="emo-pop" id="emoPop"><button type="button" onclick="sendEmo('😁')">😁</button><button type="button" onclick="sendEmo('😭')">😭</button><button type="button" onclick="sendEmo('🥵')">🥵</button><button type="button" onclick="sendEmo('😪')">😪</button><button type="button" onclick="sendEmo('❓')">❓</button><button type="button" onclick="sendEmo('🙏')">🙏</button><button type="button" onclick="sendEmo('🐺')">🐺</button><button type="button" onclick="sendEmo('🧐')">🧐</button></span></span><span class="hand-tools"><button onclick="openSheet('guide')"><span class="lex-only">족보</span><span class="rules-only">규칙</span></button><button onclick="openSheet('chat')">채팅 <span class="badge" id="unread2"></span></button></span></div>
+          <div class="head"><h3 class="lex-only">내 패 <span class="sub" id="count"></span></h3><h3 class="nt-only" id="ntChips"></h3><h3 class="six-only">내 카드</h3><h3 class="stack-only">플립</h3><h3 class="nn-only">내 카드</h3><h3 class="pp-only" id="ppHandTitle">내 카드</h3><h3 class="sk-only" id="skHandTitle">내 카드</h3><span id="myTurn"></span><span class="emo-wrap"><button class="emo-toggle" type="button" onclick="toggleEmo(event)" aria-label="이모지 보내기">😁</button><span class="emo-pop" id="emoPop"><button type="button" onclick="sendEmo('😁')">😁</button><button type="button" onclick="sendEmo('😭')">😭</button><button type="button" onclick="sendEmo('🥵')">🥵</button><button type="button" onclick="sendEmo('😪')">😪</button><button type="button" onclick="sendEmo('❓')">❓</button><button type="button" onclick="sendEmo('🙏')">🙏</button><button type="button" onclick="sendEmo('🐺')">🐺</button><button type="button" onclick="sendEmo('🤕')">🤕</button></span></span><span class="hand-tools"><button onclick="openSheet('guide')"><span class="lex-only">족보</span><span class="rules-only">규칙</span></button><button onclick="openSheet('chat')">채팅 <span class="badge" id="unread2"></span></button></span></div>
           <div class="tiles lex-only" id="cards"></div>
           <p class="lex-only" id="noMove"></p>
           <div class="lex-only" id="actions">
@@ -569,6 +661,7 @@ button.six-row:active{background:#3182f640}
           </div>
           <div class="six-only"><div class="six-hand" id="sixHand"></div><div class="six-ctl" id="sixCtl"></div><div class="sub" id="sixHint" style="margin-top:10px"></div></div>
           <div class="pp-only"><div class="pp-hand" id="ppHand"></div><div id="ppControls"></div><div class="sub" id="ppHint" style="margin-top:10px"></div></div>
+          <div class="sk-only"><div class="sk-hand" id="skHand"></div><div id="skControls"></div><div class="sub" id="skHint" style="margin-top:10px"></div></div>
           <div class="nn-only"><div class="nn-hand" id="nnHand"></div><div class="sub" id="nnHint" style="margin-top:10px"></div></div>
           <div class="nt-only" id="ntActions">
             <button class="btn-primary" id="ntTake" onclick="action('take')">가져가기</button>
@@ -577,7 +670,7 @@ button.six-row:active{background:#3182f640}
         </div>
       </div>
       <aside class="col side">
-        <div class="card"><h3><span class="lex-only">족보 가이드</span><span class="nt-only">노 땡스 규칙</span><span class="six-only">젝스님트 규칙</span><span class="stack-only">플립 규칙</span><span class="nn-only">구십구 규칙</span><span class="pp-only">필리필리 규칙</span></h3><div class="lex-only" id="guideDesk"></div><div class="nt-only" id="ntGuideDesk"></div><div class="six-only" id="sixGuideDesk"></div><div class="stack-only" id="stackGuideDesk"></div><div class="nn-only" id="nnGuideDesk"></div><div class="pp-only" id="ppGuideDesk"></div></div>
+        <div class="card"><h3><span class="lex-only">족보 가이드</span><span class="nt-only">노 땡스 규칙</span><span class="six-only">젝스님트 규칙</span><span class="stack-only">플립 규칙</span><span class="nn-only">구십구 규칙</span><span class="pp-only">필리필리 규칙</span><span class="sk-only">스컬킹 규칙</span></h3><div class="lex-only" id="guideDesk"></div><div class="nt-only" id="ntGuideDesk"></div><div class="six-only" id="sixGuideDesk"></div><div class="stack-only" id="stackGuideDesk"></div><div class="nn-only" id="nnGuideDesk"></div><div class="pp-only" id="ppGuideDesk"></div><div class="sk-only" id="skGuideDesk"></div></div>
         <div class="card"><h3>채팅</h3><div id="chatHomeDesk"></div></div>
       </aside>
     </div>
@@ -590,7 +683,7 @@ button.six-row:active{background:#3182f640}
 </main>
 
 <div class="backdrop" id="backdrop" onclick="closeSheet()"></div>
-<div class="sheet" id="guideSheet"><div class="sheet-head"><h3><span class="lex-only">족보 가이드</span><span class="nt-only">노 땡스 규칙</span><span class="six-only">젝스님트 규칙</span><span class="stack-only">플립 규칙</span><span class="nn-only">구십구 규칙</span><span class="pp-only">필리필리 규칙</span></h3><button class="btn-small" onclick="closeSheet()">닫기</button></div><div class="lex-only" id="guideMobile"></div><div class="nt-only" id="ntGuideMobile"></div><div class="six-only" id="sixGuideMobile"></div><div class="stack-only" id="stackGuideMobile"></div><div class="nn-only" id="nnGuideMobile"></div><div class="pp-only" id="ppGuideMobile"></div></div>
+<div class="sheet" id="guideSheet"><div class="sheet-head"><h3><span class="lex-only">족보 가이드</span><span class="nt-only">노 땡스 규칙</span><span class="six-only">젝스님트 규칙</span><span class="stack-only">플립 규칙</span><span class="nn-only">구십구 규칙</span><span class="pp-only">필리필리 규칙</span><span class="sk-only">스컬킹 규칙</span></h3><button class="btn-small" onclick="closeSheet()">닫기</button></div><div class="lex-only" id="guideMobile"></div><div class="nt-only" id="ntGuideMobile"></div><div class="six-only" id="sixGuideMobile"></div><div class="stack-only" id="stackGuideMobile"></div><div class="nn-only" id="nnGuideMobile"></div><div class="pp-only" id="ppGuideMobile"></div><div class="sk-only" id="skGuideMobile"></div></div>
 <div class="sheet" id="chatSheet"><div class="sheet-head"><h3>채팅</h3><button class="btn-small" onclick="closeSheet()">닫기</button></div><div id="chatHomeMobile" style="display:flex;flex-direction:column;flex:1;min-height:0"></div></div>
 <div class="jk-back" id="jkBack" onclick="closeJoker()"></div>
 <div class="jk" id="jk" role="dialog" aria-modal="true" aria-labelledby="jkTitle">
@@ -712,7 +805,7 @@ function fxConfetti() {
 function fxTransitions(prev, s) {
   if (!prev || prev.code !== s.code) return;
   if (s.phase === 'play' && prev.phase !== 'play') { if (prev.phase !== 'end') fxGame++; fxBanner(s.game === 'lexio' && s.rounds > 1 ? 'ROUND ' + s.round : 'START!'); }
-  else if (s.phase === 'play' && prev.phase === 'play' && s.round > (prev.round || 0) && ['number-stack', 'pili-pili'].includes(s.game)) fxBanner(s.round + '라운드');
+  else if (s.phase === 'play' && prev.phase === 'play' && s.round > (prev.round || 0) && ['number-stack', 'pili-pili', 'skull-king'].includes(s.game)) fxBanner(s.round + '라운드');
   if (s.phase === 'finished' && prev.phase !== 'finished') fxConfetti();
 }
 function winBanner(names, sub) {
@@ -761,6 +854,7 @@ function renderGame() {
   if (s.game === 'number-stack') { renderNumberStack(s, playing, myTurn); return; }
   if (s.game === 'ninety-nine') { renderNinetyNine(s, playing, myTurn); return; }
   if (s.game === 'pili-pili') { renderPiliPili(s, playing); return; }
+  if (s.game === 'skull-king') { renderSkullKing(s, playing); return; }
   $('roundLabel').textContent = s.round ? `ROUND ${s.round} / ${s.rounds}` : '대기실';
   $('steps').replaceChildren(...Array.from({ length: s.rounds }, (_, i) => {
     const x = el('span');
@@ -1482,6 +1576,247 @@ function buildPiliGuide(target) {
 buildPiliGuide($('ppGuideDesk'));
 buildPiliGuide($('ppGuideMobile'));
 
+// ===== 스컬킹 =====
+const SK_SUIT = { g: { ic: '🦜', name: '초록' }, y: { ic: '🪙', name: '노랑' }, p: { ic: '🗺️', name: '보라' }, b: { ic: '🏴‍☠️', name: '검정' } };
+const SK_SP = { esc: ['🏳️', '탈출'], pirate: ['⚔️', '해적'], tigress: ['🐯', '티그리스'], sk: ['💀', '스컬킹'], mermaid: ['🧜', '인어'], kraken: ['🐙', '크라켄'], whale: ['🐋', '흰 고래'], loot: ['💰', '전리품'] };
+const SK_SHOW_MS = 2600;
+const SK_PIRATE = { rosie: ['로지', '이기면 다음 트릭을 누가 먼저 낼지 정해요'], bendt: ['벤트', '이기면 남은 카드 2장을 받고, 손에서 2장을 골라 버려요'], rascal: ['래스컬', '이기면 0·10·20점을 걸어요. 예측 성공 시 받고, 실패 시 잃어요'], juanita: ['후아니타', '이기면 남은 카드를 혼자 몰래 봐요'], harry: ['해리', '이기면 라운드 끝에 예측을 −1·그대로·+1 중 바꿀 수 있어요'] };
+let skTigress = false;
+function skLabel(c) {
+  if (c.t === 'num') return SK_SUIT[c.s].name + ' ' + c.n;
+  if (c.t === 'pirate' && c.pn) return '해적 ' + SK_PIRATE[c.pn][0];
+  const n = SK_SP[c.t][1];
+  return c.t === 'tigress' && c.as ? n + '(' + (c.as === 'pirate' ? '해적' : '탈출') + ')' : n;
+}
+function skCard(c, opts = {}) {
+  const num = c.t === 'num';
+  const b = el(opts.tag || 'div', 'skc ' + (num ? c.s : 'sp t-' + c.t) + (opts.small ? ' small' : '') + (opts.win ? ' win' : '') + (opts.sel ? ' sel' : ''));
+  if (num) b.append(el('span', 'ic', SK_SUIT[c.s].ic), el('span', 'nm', c.n), el('span', 'lb', c.s === 'b' ? '으뜸' : ''));
+  else {
+    const [ic, name] = SK_SP[c.t];
+    b.append(el('span', 'ic', c.t === 'pirate' ? '해적' : ''), el('span', 'nm', ic), el('span', 'lb', c.t === 'tigress' && c.as ? (c.as === 'pirate' ? '→해적' : '→탈출') : c.t === 'pirate' && c.pn ? SK_PIRATE[c.pn][0] : name));
+  }
+  if (opts.isNew) { b.classList.add('new'); }
+  b.setAttribute('aria-label', skLabel(c));
+  b.title = skLabel(c) + (c.t === 'pirate' && c.pn ? ' · ' + SK_PIRATE[c.pn][1] : '');
+  return b;
+}
+function renderSkullKing(s, playing) {
+  const finished = s.phase === 'finished', done = s.stage === 'done', bidding = s.stage === 'bid';
+  const me = s.players[s.me], meI = s.me;
+  const myTurn = playing && s.stage === 'trick' && s.turn === meI;
+  const ab = s.ability, abMine = ab && ab.i === meI, bendt = abMine && ab.kind === 'bendt';
+  if (!myTurn) skTigress = false;
+
+  // 플레이어
+  const best = Math.max(...s.players.map(p => p.score));
+  $('players').replaceChildren(...s.players.map((p, i) => {
+    const win = finished && s.winners.includes(p.name);
+    const box = el('div', 'player' + (playing && s.turn === i ? ' active' : '') + (win ? ' winner' : ''));
+    const name = el('div', 'name');
+    name.append(el('b', '', p.name + (i === meI ? ' (나)' : '')));
+    if (win) name.append(el('span', 'tag gold', '🏆 우승'));
+    if (p.ready) name.append(el('span', 'tag green', '레디'));
+    if (p.left) name.append(el('span', 'tag red', '나감')); else if (!p.online) name.append(el('span', 'tag red', '연결 끊김'));
+    box.append(name);
+    if (playing && ['trick', 'ability', 'harry'].includes(s.stage) && s.turn === i && s.deadline) { const c = clockEl(); c.classList.add('corner'); box.append(c); }
+    if (s.round) {
+      const sc = el('div', 'sk-score');
+      sc.append(fx(el('b', p.score < 0 ? 'minus' : '', p.score + '점'), `sks:${fxGame}:${p.name}:${p.score}`, 'fx-pop', 280));
+      if ((done || finished) && p.delta) sc.append(el('small', p.delta > 0 ? 'plus' : 'minus', (p.delta > 0 ? '+' : '') + p.delta));
+      box.append(sc);
+      const st = el('div', 'sk-stat');
+      if (bidding) st.append(p.done ? el('b', 'plus', '예측 완료 ✓') : '예측 고르는 중…');
+      else st.append('예측 ', el('b', '', p.bid ?? '-'), ' · 승 ', el('b', '', p.won));
+      if (p.bonus && !bidding) st.append(' · ', el('b', 'plus', '★' + p.bonus));
+      if (p.loot) st.append(' · 💰' + p.loot);
+      box.append(st);
+      const fx2 = [];
+      if (p.rascal) fx2.push(el('span', 'tag gold', '래스컬 ' + p.rascal + '점 걸음'));
+      if (p.harry && !(s.stage === 'harry' && s.turn === i)) fx2.push(el('span', 'tag blue', p.harryDelta ? '해리 ' + (p.harryDelta > 0 ? '+1' : '−1') : '해리 능력 있음'));
+      if (ab && ab.i === i) fx2.push(el('span', 'tag hot', SK_PIRATE[ab.kind][0] + ' 능력 중'));
+      if (s.stage === 'harry' && s.turn === i) fx2.push(el('span', 'tag hot', '해리 능력 중'));
+      if (fx2.length) { const w = el('div', 'sk-fx'); w.append(...fx2); box.append(w); }
+    }
+    return box;
+  }));
+
+  // 상태 / 레디 / 결과
+  const count = s.players.length + '/' + s.maxPlayers + '명';
+  $('status').textContent = !playing ? (finished ? '게임 종료 · 모두 레디하면 새 게임' : (s.players.length < s.minPlayers ? '친구를 기다리는 중 (최소 ' + s.minPlayers + '명) · ' : '모두 레디하면 시작해요 · ') + count + ' · ' + s.skRounds + '라운드')
+    : done ? `${s.round}/${s.rounds}라운드 결과 · 곧 다음 라운드`
+    : bidding ? `${s.round}/${s.rounds}라운드 · 모두 동시에 예측 (${s.players.filter(p => p.done).length}/${s.players.length})`
+    : ab ? `${s.players[ab.i].name}님이 ${SK_PIRATE[ab.kind][0]} 능력을 쓰는 중`
+    : s.stage === 'harry' ? `${s.players[s.turn].name}님이 해리 능력으로 예측을 바꾸는 중`
+    : `${s.round}/${s.rounds}라운드 · ${s.players[s.turn]?.name ?? ''}님 차례`;
+  const ready = $('ready');
+  ready.className = (me.ready ? 'btn-gray' : 'btn-primary') + (playing ? ' hidden' : '');
+  ready.textContent = me.ready ? '레디 취소' : finished ? '새 게임 레디' : '레디';
+  // 라운드 수 고르기 (대기실·게임 끝난 뒤)
+  const pick = ['lobby', 'finished'].includes(s.phase) && !s.countdownUntil;
+  $('skRounds').classList.toggle('hidden', !pick);
+  if (pick) $('skRoundList').replaceChildren(...s.roundChoices.map(n => {
+    const b = el('button', 'game-chip' + (n === s.skRounds ? ' on' : ''), n + '라운드' + (n === 10 ? ' (정식)' : ''));
+    b.onclick = () => { if (n !== s.skRounds) action('sk-rounds', { n }); };
+    return b;
+  }));
+  const result = $('result'); result.replaceChildren();
+  result.classList.toggle('hidden', !(finished || done));
+  if (finished || done) {
+    if (finished) result.append(winBanner(s.winners, '최종 ' + best + '점 · ' + s.rounds + '라운드'));
+    else result.append(el('h3', '', `${s.round}라운드 결과`));
+    const tb = el('table'); const hr = el('tr'); ['플레이어', '예측', '승', '이번 점수', '누적'].forEach(h => hr.append(el('th', '', h))); tb.append(hr);
+    [...s.players].sort((a, b) => b.score - a.score).forEach(p => {
+      const tr = el('tr'); const d = el('td', p.delta > 0 ? 'plus' : p.delta < 0 ? 'minus' : '');
+      d.append((p.delta > 0 ? '+' : '') + p.delta); if (p.detail) { d.append(el('br'), el('small', 'sub', p.detail)); }
+      tr.append(el('td', '', p.name), el('td', '', p.bid ?? '-'), el('td', '', p.won), d, el('td', '', p.score + '점')); tb.append(tr);
+    });
+    result.append(tb);
+  }
+
+  // 테이블: 라운드 정보 + 트릭
+  $('skTable').classList.toggle('hidden', !s.round || finished);
+  const info = $('skInfo'); info.replaceChildren();
+  if (s.round) {
+    info.append(el('span', 'tag blue', `${s.round} / ${s.rounds}라운드`), el('span', 'tag', `카드 ${s.cards}장`));
+    if (!bidding) {
+      const sum = s.players.reduce((a, p) => a + (p.bid ?? 0), 0);
+      info.append(el('span', 'tag sum' + (sum > s.cards ? ' over' : sum < s.cards ? ' under' : ''), `예측 합계 ${sum} / ${s.cards}`));
+    }
+    if (s.stage === 'trick' && s.trick.length) info.append(s.leadSuit ? el('span', 'tag suit-' + s.leadSuit, SK_SUIT[s.leadSuit].ic + ' ' + SK_SUIT[s.leadSuit].name + ' 따라 내기') : el('span', 'tag', '아무 카드나'));
+  }
+  const tr = $('skTrick'); tr.replaceChildren();
+  let ev = '';
+  if (s.trick.length) {
+    tr.append(...s.trick.map(t => { const w = el('div', 'sk-slot'); w.append(fx(skCard(t.card), `skt:${fxGame}:${s.round}:${t.card.k}`, 'fx-fly', 280), el('span', '', s.players[t.i].name)); return w; }));
+  } else if (s.lastTrick && s.now - s.lastTrick.at < SK_SHOW_MS) {
+    ev = s.lastTrick.text;
+    const gone = s.now - s.lastTrick.at;
+    tr.append(...s.lastTrick.cards.map(t => {
+      const w = el('div', 'sk-slot'); w.append(skCard(t.card, { win: t.i === s.lastTrick.winner }), el('span', '', s.players[t.i].name));
+      if (!reduceMotion.matches) w.style.animation = `fxCollect .35s ease-in ${2100 - gone}ms forwards`;
+      return w;
+    }));
+  } else if (bidding) ev = '이번 라운드에 가져갈 트릭 수를 예측해요';
+  else if (s.stage === 'trick') ev = `${s.players[s.turn]?.name ?? ''}님부터 내요`;
+  else if (ab) ev = `⚔️ ${s.players[ab.i].name}님 ${SK_PIRATE[ab.kind][0]} 능력: ${SK_PIRATE[ab.kind][1].replace('이기면 ', '')}`;
+  else if (s.stage === 'harry') ev = `⚔️ ${s.players[s.turn].name}님 해리 능력: 예측을 바꿀 수 있어요`;
+  $('skEvent').textContent = ev;
+
+  // 내 손패와 조작
+  $('hand').classList.toggle('hidden', !playing || done);
+  if (!myTurn && !bendt) selected.clear();
+  $('skHandTitle').textContent = '내 카드 ' + s.hand.length + '장';
+  $('skHand').replaceChildren(...s.hand.map((c, hi) => {
+    if (bendt) {
+      const b = skCard(c, { tag: 'button', sel: selected.has(c.k), isNew: s.drawn.includes(c.k) });
+      b.onclick = () => { if (selected.has(c.k)) selected.delete(c.k); else if (selected.size < ab.n) selected.add(c.k); render(); };
+      return fx(b, `skh:${fxGame}:${s.round}:${c.k}`, 'fx-deal', 240, hi * 30);
+    }
+    if (!myTurn) return fx(skCard(c), `skh:${fxGame}:${s.round}:${c.k}`, 'fx-deal', 240, hi * 30);
+    const b = skCard(c, { tag: 'button', sel: selected.has(c.k) });
+    b.disabled = !s.legalKeys.includes(c.k);
+    b.onclick = () => { selected.clear(); selected.add(c.k); skTigress = c.t === 'tigress'; render(); };
+    return fx(b, `skh:${fxGame}:${s.round}:${c.k}`, 'fx-deal', 240, hi * 30);
+  }));
+  const ctl = $('skControls'); ctl.replaceChildren();
+  let hint = '';
+  if (bidding) {
+    const row = el('div', 'sk-bids');
+    for (let b = 0; b <= s.cards; b++) { const x = el('button', s.myBid === b ? 'on' : '', b); x.onclick = () => action('sk-bid', { bid: b }); row.append(x); }
+    ctl.append(row);
+    hint = s.myBid == null ? '가져갈 트릭 수를 고르세요. 모두 고르면 한꺼번에 공개돼요.' : `${s.myBid}(으)로 예측했어요. 모두 고르기 전까지 바꿀 수 있어요.`;
+    if (s.myBid == null) hint += ' 0을 맞히면 카드 수 × 10점!';
+  } else if (myTurn) {
+    const key = [...selected][0], card = s.hand.find(c => c.k === key);
+    const row = el('div', 'sk-row');
+    if (card?.t === 'tigress') {
+      const a = el('button', 'btn-primary', '⚔️ 해적으로 내기'); a.onclick = () => action('sk-play', { key, as: 'pirate' });
+      const e = el('button', 'btn-gray', '🏳️ 탈출로 내기'); e.onclick = () => action('sk-play', { key, as: 'esc' });
+      row.append(a, e);
+    } else {
+      const b = el('button', 'btn-primary', card ? skLabel(card) + ' 내기' : '카드를 골라 주세요');
+      b.disabled = !card; b.onclick = () => action('sk-play', { key });
+      row.append(b);
+    }
+    ctl.append(row);
+    hint = card?.t === 'tigress' ? '티그리스를 해적으로 낼지, 탈출로 낼지 골라요.'
+      : s.leadSuit && s.hand.some(c => c.t === 'num' && c.s === s.leadSuit) ? `${SK_SUIT[s.leadSuit].name} 카드가 있으면 ${SK_SUIT[s.leadSuit].name}이나 특수 카드만 낼 수 있어요.`
+      : card ? '' : '낼 카드를 눌러 고르세요.';
+  } else if (abMine) {
+    const row = el('div', 'sk-row');
+    if (ab.kind === 'rosie') {
+      row.classList.add('wrap');
+      s.players.forEach((p, i) => { const b = el('button', i === meI ? 'btn-gray' : 'btn-primary', (i === meI ? '나' : p.name) + ' 먼저'); b.onclick = () => action('sk-ability', { target: i }); row.append(b); });
+      hint = '로지 능력: 다음 트릭을 누가 먼저 낼지 골라요.';
+    } else if (ab.kind === 'bendt') {
+      const b = el('button', 'btn-alt', `${selected.size}/${ab.n}장 버리기`); b.disabled = selected.size !== ab.n;
+      b.onclick = () => action('sk-ability', { keys: [...selected] }); row.append(b);
+      hint = `벤트 능력: 카드 ${ab.n}장을 받았어요(노란 테두리). 버릴 카드 ${ab.n}장을 골라요.`;
+    } else if (ab.kind === 'rascal') {
+      s.rascalBets.forEach(v => { const b = el('button', v ? 'btn-primary' : 'btn-gray', v + '점 걸기'); b.onclick = () => action('sk-ability', { bet: v }); row.append(b); });
+      hint = '래스컬 능력: 예측에 성공하면 건 점수를 받고, 실패하면 잃어요.';
+    } else if (ab.kind === 'juanita') {
+      const b = el('button', 'btn-primary', '다 봤어요'); b.onclick = () => action('sk-ability'); row.append(b);
+      ctl.append(row);
+      // 남은 카드를 무늬별 한 줄로 짧게 (휴대폰에서 한눈에)
+      const peek = el('div', 'sk-peek'), list = s.peek || [];
+      peek.append(el('div', 'sub', `남은 카드 ${list.length}장 · 나만 보여요`));
+      const sp = list.filter(c => c.t !== 'num');
+      if (sp.length) {
+        const cnt = {}; sp.forEach(c => { const n = c.t === 'pirate' ? '⚔️' + SK_PIRATE[c.pn][0] : SK_SP[c.t][0] + SK_SP[c.t][1]; cnt[n] = (cnt[n] || 0) + 1; });
+        const line = el('div', 'sk-pl'); line.append(el('b', '', '특수'), el('span', '', Object.entries(cnt).map(([n, k]) => k > 1 ? n + '×' + k : n).join('  '))); peek.append(line);
+      }
+      for (const su of ['g', 'y', 'p', 'b']) {
+        const ns = list.filter(c => c.t === 'num' && c.s === su).map(c => c.n);
+        if (!ns.length) continue;
+        const line = el('div', 'sk-pl'); line.append(el('b', 'tag suit-' + su, SK_SUIT[su].ic + ' ' + SK_SUIT[su].name), el('span', '', ns.join(' '))); peek.append(line);
+      }
+      ctl.append(peek);
+      hint = '후아니타 능력: 이번 라운드에 아무도 안 받은 카드예요.';
+    }
+    if (ab.kind !== 'juanita') ctl.append(row);
+  } else if (s.stage === 'harry' && s.turn === meI) {
+    const row = el('div', 'sk-row');
+    [-1, 0, 1].forEach(d => {
+      const b = el('button', d ? 'btn-primary' : 'btn-gray', d ? `예측 ${s.myBid + d}로` : `그대로 ${s.myBid}`);
+      b.disabled = s.myBid + d < 0 || s.myBid + d > s.cards; b.onclick = () => action('sk-harry', { d }); row.append(b);
+    });
+    ctl.append(row);
+    hint = `해리 능력: 지금 ${me.won}승이에요. 예측을 1만큼 바꿀 수 있어요.`;
+  } else if (ab) hint = `${s.players[ab.i].name}님이 ${SK_PIRATE[ab.kind][0]} 능력을 쓰는 중이에요.`;
+  else if (s.stage === 'harry') hint = `${s.players[s.turn].name}님이 해리 능력으로 예측을 바꾸는 중이에요.`;
+  else if (s.stage === 'trick') hint = `${s.players[s.turn]?.name ?? ''}님 차례예요.`;
+  $('skHint').textContent = hint;
+  clockOffset = s.now - Date.now();
+  updateClock();
+  syncHandHeight();
+}
+function buildSkullGuide(target) {
+  buildRules(target, [
+    '라운드마다 카드가 1장씩 늘어나요(1라운드 1장 … 10라운드 10장).',
+    '카드를 보고 모두 동시에, 이번 라운드에 가져갈 트릭 수를 예측해요.',
+    '선부터 1장씩 내요. 처음 나온 숫자의 무늬가 있으면 그 무늬나 특수 카드를 내야 해요.',
+    '숫자는 따라 낸 무늬 중 큰 수가 이기고, 검정(해적 깃발)은 어떤 무늬도 이기는 으뜸이에요.',
+    '예측 성공: 트릭당 20점 + 보너스. 실패: 차이 1당 −10점. 0 예측은 성공 시 카드 수×10, 실패 시 그만큼 감점.',
+  ], [
+    '특수 카드 서열: 해적 ⚔️ > 인어 🧜 > 숫자, 스컬킹 💀 > 해적, 인어 > 스컬킹. 같은 종류끼리는 먼저 낸 카드가 이겨요.',
+    '탈출 🏳️은 항상 져요. 모두 탈출이면 먼저 낸 사람이 가져가요.',
+    '티그리스 🐯는 낼 때 해적 또는 탈출 중 골라요.',
+    '인물 카드(해적·스컬킹·인어)로 시작하면 그 트릭은 무늬를 따르지 않아도 돼요. 탈출로 시작하면 다음 숫자가 무늬를 정해요.',
+    '크라켄 🐙: 그 트릭은 아무도 못 가져가요. 원래 이겼을 사람이 다음 트릭을 시작해요.',
+    '흰 고래 🐋: 특수 카드는 모두 탈출이 되고, 무늬와 상관없이 가장 큰 숫자가 이겨요. 숫자가 없으면 트릭이 사라지고 흰 고래를 낸 사람이 다음 선이에요.',
+    '크라켄과 흰 고래가 같이 나오면 나중에 낸 카드만 효과가 있어요.',
+    '해적 능력: 해적마다 능력이 있고, 그 해적으로 트릭을 이기면 써요. 로지(다음 선 정하기), 벤트(남은 카드 2장 받고 2장 버리기), 래스컬(0·10·20점 걸기), 후아니타(남은 카드 몰래 보기), 해리(라운드 끝에 예측 ±1). 마지막 트릭에선 로지·벤트·후아니타는 넘어가요. 티그리스는 능력이 없어요.',
+    '전리품 💰: 탈출처럼 지지만, 트릭을 가져간 사람과 한 편이 돼요. 둘 다 예측에 성공하면 각자 +20점.',
+    '보너스(예측 성공 시에만): 색 14 +10, 검정 14 +20, 해적이 잡은 인어 1명당 +20, 스컬킹이 잡은 해적 1명당 +30, 스컬킹을 잡은 인어 +40.',
+    '카드 74장(숫자 56, 탈출 5, 해적 5, 티그리스, 스컬킹, 인어 2, 크라켄, 흰 고래, 전리품 2). 8명일 땐 카드가 모자라 마지막 라운드도 9장이에요.',
+    '마지막 라운드가 끝나면 점수가 가장 높은 사람이 우승해요.',
+  ]);
+}
+buildSkullGuide($('skGuideDesk'));
+buildSkullGuide($('skGuideMobile'));
+
 // ===== 조커 값 고르기 창 (화면 갱신과 상관없이 떠 있음, 키보드 없이 버튼·슬라이더로) =====
 const jk = { open: false, min: 0, max: 0, v: 0, onOk: null, valid: null, typed: '' };
 function jkSet(v) {
@@ -1520,7 +1855,7 @@ function updateClock() {
   const color = sec <= 5 ? '#f04452' : sec <= 10 ? '#ff9f43' : '#3182f6';
   const c = $('clock');
   if (c) { const f = c.querySelector('.fgc'); f.style.strokeDashoffset = 119.4 * (1 - sec / total); f.style.stroke = color; c.querySelector('span').textContent = sec; }
-  const mine = s.phase === 'play' && (s.turn === s.me || (s.game === 'pili-pili' && ['pass', 'victim', 'simul'].includes(s.stage) && !s.myDone) || (s.game === 'six-nimmt' && s.stage === 'choose' && s.myPick == null));
+  const mine = s.phase === 'play' && (s.turn === s.me || (s.game === 'pili-pili' && ['pass', 'victim', 'simul'].includes(s.stage) && !s.myDone) || (s.game === 'six-nimmt' && s.stage === 'choose' && s.myPick == null) || (s.game === 'skull-king' && s.stage === 'bid' && !s.myDone));
   $('myTurn').textContent = mine ? (s.deadline ? `내 차례 · ${sec}초` : '내 차례') : '';
   $('myTurn').style.color = mine && s.deadline ? color : '';
   $('hand').classList.toggle('my-turn', !!mine);
@@ -1564,7 +1899,8 @@ function addChat(list) {
     if (!mine && !m.sys && fxReady) sfxPlay('chat');
     if (narrow.matches && sheet !== 'chat' && !mine) {
       if (!m.sys) { unread++; $('unread').textContent = $('unread2').textContent = unread > 9 ? '9+' : unread; }
-      if (!(m.sys && document.body.dataset.game === 'six-nimmt')) toast((m.sys ? '' : m.name + ': ') + m.text);
+      // 위쪽 알림은 친구 채팅과 들어옴·나감만. 나머지 진행 안내는 화면에 이미 보이니 채팅창에만 남김
+      if (!m.sys || /님이 (들어왔어요|나갔어요)$/.test(m.text)) toast((m.sys ? '' : m.name + ': ') + m.text);
     }
   }
 }
