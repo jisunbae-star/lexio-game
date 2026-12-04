@@ -7,10 +7,10 @@
 - server.js        공통 서버 (방 만들기·입장·레디·채팅·나가기)
 - games/lexio.js   렉시오 규칙 (분배·족보·점수·시간 초과·해 2 자동 정리)
 - games/no-thanks.js   노 땡스 기본판 규칙 및 점수
-- games/mud-pigs.js   깨돼더돼 규칙
 - games/number-stack.js   플립 규칙
 - games/ninety-nine.js   구십구 규칙
 - games/pili-pili.js   필리필리 규칙
+- games/six-nimmt.js   젝스님트 규칙
 - index.html       화면
 - test/            규칙·서버 동작 확인용 테스트
 
@@ -44,17 +44,15 @@ AMIGO 기본판 규칙서: https://blog.amigo-spiele.de/content/ap/rule/02455-GB
 - node test/rules.test.js
 - node test/sim.test.js
 - node test/no-thanks.test.js
-- node test/mud-pigs.test.js
+- node test/six-nimmt.test.js
 - node test/number-stack.test.js
 - node test/ninety-nine.test.js
 - node test/pili-pili.test.js
 
-깨돼더돼
-방을 만들 때 깨돼더돼를 선택하세요. 2~4명이 돼지 3마리와 손패 3장씩으로 시작합니다.
-진흙 웅덩이는 내 깨끗한 돼지를 더럽히고, 물장난은 상대 진흙 돼지를 씻깁니다.
-우비는 내 진흙 돼지에 입히며, 물장난을 한 번 막으면 벗겨집니다.
-카드 한 장을 쓰거나 버리면 새 카드 한 장을 뽑고 차례를 넘깁니다.
-덱이 비면 버린 카드 더미를 섞어 재사용합니다. 내 돼지 3마리가 모두 진흙투성이가 되면 승리합니다.
+젝스님트 (6 nimmt! 공식 규칙)
+2~10명. 카드 1~104(소머리 55=7, 11의 배수=5, 10의 배수=3, 5로 끝남=2, 나머지 1). 각자 10장, 바닥 4줄.
+모두 동시에 1장을 고르고(30초), 공개 후 작은 숫자부터 끝 숫자가 가장 가까운 줄 뒤에 붙입니다. 6번째로 놓으면 그 줄 5장을 가져갑니다.
+모든 줄보다 작은 카드를 낸 사람은 가져갈 줄을 고릅니다(20초, 시간 초과 시 소머리가 가장 적은 줄). 벌점 66 이상이 나온 라운드가 끝나면 벌점이 가장 적은 사람이 우승.
 
 플립 (Flip 7 공식 규칙)
 2~8명. 덱 94장은 인원과 상관없이 고정: 숫자 0~12(숫자 N은 N장, 0은 1장) 79장, 점수 카드 +2 +4 +6 +8 +10 ×2 각 1장, 액션 카드 얼음·3장 연속 받기·한 번 더 각 3장.

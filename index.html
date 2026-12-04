@@ -234,21 +234,60 @@ input.field:focus{box-shadow:0 0 0 2px var(--blue)}
 .nt-rules{padding-left:20px;margin:0;color:var(--sub)}
 .nt-rules li+li{margin-top:8px}
 
-.pig-only,.rules-only{display:none}
-[data-game="mud-pigs"] .pig-only,[data-game="mud-pigs"] .rules-only,[data-game="no-thanks"] .rules-only{display:revert}
-[data-game="mud-pigs"] .lex-only{display:none!important}
-.pig-row,.pig-hand{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:10px}
-.pig-tile{display:grid;justify-items:center;gap:2px;background:#f6cfbb;color:#372119;padding:7px 3px;font-size:12px;min-height:54px}
-.pig-tile.muddy{background:#955735;color:#fff}
-.pig-tile:disabled{opacity:1}
-.pig-tile.target{outline:2px solid #78bf8d;outline-offset:1px}
-.pig-icon{font-size:22px;line-height:1.1}
-.pig-hand button{padding:10px 5px;background:#f6cfbb;color:#372119;min-height:44px}
-.pig-hand button.on{background:#73ca91;color:#172b1d;box-shadow:0 0 0 3px #2fca73}
-.pig-hand button:disabled{opacity:1;background:#3a2c27;color:#8a7368}
-.pig-tile.target{outline:3px solid #2fca73;outline-offset:2px;animation:pop .4s}
-.pig-controls{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:8px}
-.pig-controls button{flex:none}
+.six-only,.rules-only{display:none}
+[data-game="six-nimmt"] .six-only,[data-game="six-nimmt"] .rules-only,[data-game="no-thanks"] .rules-only{display:revert}
+[data-game="six-nimmt"] .lex-only{display:none!important}
+[data-game="six-nimmt"] .player{padding:10px 12px}
+.six-table{display:flex;flex-direction:column;gap:10px}
+.six-info{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.six-rows{display:flex;flex-direction:column;gap:6px}
+.six-row{display:grid;grid-template-columns:38px repeat(6,minmax(0,64px));justify-content:start;gap:4px;align-items:center;padding:4px;border-radius:12px;background:transparent;border:0;width:100%;text-align:left}
+button.six-row{background:#3182f61f;box-shadow:inset 0 0 0 2px #3182f6;cursor:pointer;animation:fxPop .3s}
+button.six-row:active{background:#3182f640}
+.six-row .rl{display:flex;flex-direction:column;align-items:center;font-size:11px;color:var(--sub);line-height:1.2}
+.six-row .rl b{font-size:13px;color:#ff8a93}
+.six-slot{aspect-ratio:46/62;border-radius:8px;border:1.5px dashed #ffffff1f}
+.six-slot.danger{border-color:#f0445280;display:grid;place-items:center;color:#f04452aa;font-size:11px;font-weight:700}
+.sc{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;aspect-ratio:46/62;border-radius:8px;background:#fbf7ee;color:#1f2a37;box-shadow:0 2px 0 #00000040;font-weight:800;line-height:1;width:100%;padding:0;border:0}
+.sc .num{font-size:clamp(14px,4.4vw,19px);font-variant-numeric:tabular-nums}
+.sc .bh{font-size:clamp(11px,3.3vw,14px);margin-top:4px;font-weight:800;white-space:nowrap;letter-spacing:-.3px}
+.sc.b2{background:#cfe6fa;color:#12385e}
+.sc.b3{background:#ffe38a;color:#5a4300}
+.sc.b5{background:#ffb3a1;color:#6b1d0f}
+.sc.b7{background:#c9a7f5;color:#33125e}
+.sc.sel{outline:3px solid #3182f6;outline-offset:2px;transform:translateY(-4px)}
+.sc.picked{outline:3px solid #2fca73;outline-offset:2px}
+.sc.now{outline:3px solid #ffd75e;outline-offset:2px}
+.sc:disabled{opacity:1}
+.six-hand{display:grid;grid-template-columns:repeat(5,minmax(0,72px));gap:6px;margin-top:10px}
+@media (max-width:900px){
+  .six-row{grid-template-columns:34px repeat(6,minmax(0,1fr))}
+  .six-row .sc,.six-row .six-slot{aspect-ratio:46/58}
+  .six-hand{grid-template-columns:repeat(5,minmax(0,1fr))}
+  .six-hand .sc{aspect-ratio:1/1.05}
+  /* 바닥을 먼저 보이게: 상태 → 바닥 → 플레이어 순 */
+  [data-game="six-nimmt"] #game[data-phase="play"] #statusCard{order:1}
+  [data-game="six-nimmt"] #game[data-phase="play"] #sixTable{order:2}
+  [data-game="six-nimmt"] #game[data-phase="play"] #players{order:3;grid-template-columns:repeat(3,minmax(0,1fr))}
+  [data-game="six-nimmt"] .six-score b{font-size:18px}
+  [data-game="six-nimmt"] .player .name b{font-size:13px}
+}
+.six-hand .sc .num{font-size:20px}
+.six-hand .sc .bh{font-size:14px}
+.six-reveal{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+#sixReveal{flex-direction:column;align-items:center;gap:6px}
+.six-reveal .rv{display:flex;flex-direction:column;align-items:center;gap:3px;width:48px;font-size:11px;color:var(--sub)}
+.six-take{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;background:#f0445222;color:#ff8a93;font-weight:700;box-shadow:inset 0 0 0 1.5px #f04452;animation:pop .35s ease-out}
+.six-take .mini{display:flex;gap:3px}
+.six-take .mini .sc{width:26px}
+.six-take .mini .sc .num{font-size:11px}.six-take .mini .sc .bh{display:none}
+.six-score{display:flex;align-items:baseline;gap:6px;margin-top:4px}
+.six-score b{font-size:22px;font-weight:800;color:#ff8a93;font-variant-numeric:tabular-nums}
+.six-score small{color:var(--sub);font-size:12px}
+.six-ctl{display:flex;gap:8px;margin-top:10px}
+.six-ctl button{flex:1;min-height:48px}
+.six-bar{height:5px;border-radius:99px;background:#ffffff14;overflow:hidden;margin-top:6px}
+.six-bar i{display:block;height:100%;background:linear-gradient(90deg,#ffb020,#f04452)}
 
 .stack-only{display:none}
 [data-game="number-stack"] .stack-only,[data-game="number-stack"] .rules-only{display:revert}
@@ -364,6 +403,10 @@ input.field:focus{box-shadow:0 0 0 2px var(--blue)}
 .rules-more[open] summary .closed,.rules-more:not([open]) summary .opened{display:none}
 .rules-more .nt-rules{margin-top:8px}
 /* 노 땡스 남은 덱 */
+.nt-pot{display:inline-flex;align-items:center;gap:7px;padding:6px 16px 6px 8px;border-radius:999px;background:#f044521f;color:var(--text);font-size:15px;font-weight:600}
+.nt-pot b{font-size:30px;font-weight:800;line-height:1;color:#ff6b75;font-variant-numeric:tabular-nums}
+.nt-pot .lb{color:var(--sub);font-size:14px}
+.nt-pot.zero{background:var(--card2)}.nt-pot.zero b{color:var(--sub)}
 .nt-deck{display:inline-flex;align-items:baseline;gap:4px;padding:6px 14px;border-radius:999px;background:var(--card2);color:var(--text);font-weight:600;font-size:14px}
 .nt-deck b{font-size:24px;font-weight:800;font-variant-numeric:tabular-nums;line-height:1}
 .nt-deck.low b{color:#ff9f1a}
@@ -503,11 +546,12 @@ input.field:focus{box-shadow:0 0 0 2px var(--blue)}
           <div id="gamePick" class="game-pick hidden"><span class="sub">게임 바꾸기</span><div class="games" id="gamePickList"></div></div>
         </div>
         <div class="card lex-only" id="table"><span class="sub" id="last">새 조합</span><div class="tiles" id="played"></div></div>
-        <div class="card nt-table hidden" id="ntTable"><span class="sub" id="ntDeck"></span><div class="nt-card" id="ntCard"></div><strong id="ntPot"></strong></div>
+        <div class="card nt-table hidden" id="ntTable"><strong id="ntPot" class="nt-pot"></strong><div class="nt-card" id="ntCard"></div><span class="sub" id="ntDeck"></span></div>
         <div class="card nn-only nn-table" id="nnTable"><span class="sub" id="nnRound"></span><div class="nn-total" id="nnTotal">0</div><div class="nn-meter"><i id="nnMeter"></i></div><div class="nn-info"><span class="tag" id="nnDir"></span><span class="tag" id="nnDeck"></span></div><div id="nnLast" class="sub"></div></div>
+        <div class="card six-only six-table" id="sixTable"><div class="six-info" id="sixInfo"></div><div id="sixTake"></div><div class="six-rows" id="sixRows"></div><div class="six-reveal" id="sixReveal"></div></div>
         <div class="card pp-only pp-table" id="ppTable"><div class="pp-mission" id="ppMission"></div><div class="sub" id="ppTrickLabel" style="text-align:center"></div><div class="pp-trick" id="ppTrick"></div></div>
         <div class="card" id="hand">
-          <div class="head"><h3 class="lex-only">내 패 <span class="sub" id="count"></span></h3><h3 class="nt-only" id="ntChips"></h3><h3 class="pig-only">내 카드</h3><h3 class="stack-only">플립</h3><h3 class="nn-only">내 카드</h3><h3 class="pp-only" id="ppHandTitle">내 카드</h3><span id="myTurn"></span><span class="emo-wrap"><button class="emo-toggle" type="button" onclick="toggleEmo(event)" aria-label="이모지 보내기">😁</button><span class="emo-pop" id="emoPop"><button type="button" onclick="sendEmo('😁')">😁</button><button type="button" onclick="sendEmo('😭')">😭</button><button type="button" onclick="sendEmo('🥵')">🥵</button><button type="button" onclick="sendEmo('😪')">😪</button><button type="button" onclick="sendEmo('❓')">❓</button><button type="button" onclick="sendEmo('🙏')">🙏</button><button type="button" onclick="sendEmo('🐺')">🐺</button><button type="button" onclick="sendEmo('🧐')">🧐</button></span></span><span class="hand-tools"><button onclick="openSheet('guide')"><span class="lex-only">족보</span><span class="rules-only">규칙</span></button><button onclick="openSheet('chat')">채팅 <span class="badge" id="unread2"></span></button></span></div>
+          <div class="head"><h3 class="lex-only">내 패 <span class="sub" id="count"></span></h3><h3 class="nt-only" id="ntChips"></h3><h3 class="six-only">내 카드</h3><h3 class="stack-only">플립</h3><h3 class="nn-only">내 카드</h3><h3 class="pp-only" id="ppHandTitle">내 카드</h3><span id="myTurn"></span><span class="emo-wrap"><button class="emo-toggle" type="button" onclick="toggleEmo(event)" aria-label="이모지 보내기">😁</button><span class="emo-pop" id="emoPop"><button type="button" onclick="sendEmo('😁')">😁</button><button type="button" onclick="sendEmo('😭')">😭</button><button type="button" onclick="sendEmo('🥵')">🥵</button><button type="button" onclick="sendEmo('😪')">😪</button><button type="button" onclick="sendEmo('❓')">❓</button><button type="button" onclick="sendEmo('🙏')">🙏</button><button type="button" onclick="sendEmo('🐺')">🐺</button><button type="button" onclick="sendEmo('🧐')">🧐</button></span></span><span class="hand-tools"><button onclick="openSheet('guide')"><span class="lex-only">족보</span><span class="rules-only">규칙</span></button><button onclick="openSheet('chat')">채팅 <span class="badge" id="unread2"></span></button></span></div>
           <div class="tiles lex-only" id="cards"></div>
           <p class="lex-only" id="noMove"></p>
           <div class="lex-only" id="actions">
@@ -521,10 +565,7 @@ input.field:focus{box-shadow:0 0 0 2px var(--blue)}
             <div class="stack-actions" id="stackCtl">
             </div>
           </div>
-          <div class="pig-only">
-            <div class="pig-hand" id="pigHand"></div>
-            <div class="pig-controls"><span class="sub" id="pigHint"></span><button class="btn-alt" style="padding:10px 14px" id="pigDiscard" onclick="action('pig-discard', { slot: [...selected][0] })">버리고 뽑기</button></div>
-          </div>
+          <div class="six-only"><div class="six-hand" id="sixHand"></div><div class="six-ctl" id="sixCtl"></div><div class="sub" id="sixHint" style="margin-top:10px"></div></div>
           <div class="pp-only"><div class="pp-hand" id="ppHand"></div><div id="ppControls"></div><div class="sub" id="ppHint" style="margin-top:10px"></div></div>
           <div class="nn-only"><div class="nn-hand" id="nnHand"></div><div class="sub" id="nnHint" style="margin-top:10px"></div></div>
           <div class="nt-only" id="ntActions">
@@ -534,7 +575,7 @@ input.field:focus{box-shadow:0 0 0 2px var(--blue)}
         </div>
       </div>
       <aside class="col side">
-        <div class="card"><h3><span class="lex-only">족보 가이드</span><span class="nt-only">노 땡스 규칙</span><span class="pig-only">깨돼더돼 규칙</span><span class="stack-only">플립 규칙</span><span class="nn-only">구십구 규칙</span><span class="pp-only">필리필리 규칙</span></h3><div class="lex-only" id="guideDesk"></div><div class="nt-only" id="ntGuideDesk"></div><div class="pig-only" id="pigGuideDesk"></div><div class="stack-only" id="stackGuideDesk"></div><div class="nn-only" id="nnGuideDesk"></div><div class="pp-only" id="ppGuideDesk"></div></div>
+        <div class="card"><h3><span class="lex-only">족보 가이드</span><span class="nt-only">노 땡스 규칙</span><span class="six-only">젝스님트 규칙</span><span class="stack-only">플립 규칙</span><span class="nn-only">구십구 규칙</span><span class="pp-only">필리필리 규칙</span></h3><div class="lex-only" id="guideDesk"></div><div class="nt-only" id="ntGuideDesk"></div><div class="six-only" id="sixGuideDesk"></div><div class="stack-only" id="stackGuideDesk"></div><div class="nn-only" id="nnGuideDesk"></div><div class="pp-only" id="ppGuideDesk"></div></div>
         <div class="card"><h3>채팅</h3><div id="chatHomeDesk"></div></div>
       </aside>
     </div>
@@ -547,7 +588,7 @@ input.field:focus{box-shadow:0 0 0 2px var(--blue)}
 </main>
 
 <div class="backdrop" id="backdrop" onclick="closeSheet()"></div>
-<div class="sheet" id="guideSheet"><div class="sheet-head"><h3><span class="lex-only">족보 가이드</span><span class="nt-only">노 땡스 규칙</span><span class="pig-only">깨돼더돼 규칙</span><span class="stack-only">플립 규칙</span><span class="nn-only">구십구 규칙</span><span class="pp-only">필리필리 규칙</span></h3><button class="btn-small" onclick="closeSheet()">닫기</button></div><div class="lex-only" id="guideMobile"></div><div class="nt-only" id="ntGuideMobile"></div><div class="pig-only" id="pigGuideMobile"></div><div class="stack-only" id="stackGuideMobile"></div><div class="nn-only" id="nnGuideMobile"></div><div class="pp-only" id="ppGuideMobile"></div></div>
+<div class="sheet" id="guideSheet"><div class="sheet-head"><h3><span class="lex-only">족보 가이드</span><span class="nt-only">노 땡스 규칙</span><span class="six-only">젝스님트 규칙</span><span class="stack-only">플립 규칙</span><span class="nn-only">구십구 규칙</span><span class="pp-only">필리필리 규칙</span></h3><button class="btn-small" onclick="closeSheet()">닫기</button></div><div class="lex-only" id="guideMobile"></div><div class="nt-only" id="ntGuideMobile"></div><div class="six-only" id="sixGuideMobile"></div><div class="stack-only" id="stackGuideMobile"></div><div class="nn-only" id="nnGuideMobile"></div><div class="pp-only" id="ppGuideMobile"></div></div>
 <div class="sheet" id="chatSheet"><div class="sheet-head"><h3>채팅</h3><button class="btn-small" onclick="closeSheet()">닫기</button></div><div id="chatHomeMobile" style="display:flex;flex-direction:column;flex:1;min-height:0"></div></div>
 <div class="jk-back" id="jkBack" onclick="closeJoker()"></div>
 <div class="jk" id="jk" role="dialog" aria-modal="true" aria-labelledby="jkTitle">
@@ -714,7 +755,7 @@ function renderGame() {
   $('room').textContent = s.code;
   if (s.game === 'no-thanks') { renderNoThanks(s, playing, myTurn); return; }
   $('ntTable').classList.add('hidden');
-  if (s.game === 'mud-pigs') { renderMudPigs(s, playing, myTurn); return; }
+  if (s.game === 'six-nimmt') { renderSix(s, playing); return; }
   if (s.game === 'number-stack') { renderNumberStack(s, playing, myTurn); return; }
   if (s.game === 'ninety-nine') { renderNinetyNine(s, playing, myTurn); return; }
   if (s.game === 'pili-pili') { renderPiliPili(s, playing); return; }
@@ -865,7 +906,7 @@ function renderNoThanks(s, playing, myTurn) {
   $('ntDeck').replaceChildren(deck);
   $('ntCard').textContent = s.card ?? '';
   if (s.card != null) { ntPaint($('ntCard'), s.card); const nc = $('ntCard'); nc.classList.remove('fx-flip'); nc.style.animationDelay = ''; fx(nc, `ntc:${fxGame}:${s.card}`, 'fx-flip', 320); }
-  $('ntPot').textContent = '카드 위 칩 ' + s.pot + '개';
+  { const pot = $('ntPot'); pot.replaceChildren(el('i', 'nt-coin'), el('span', 'lb', '카드 위 칩'), el('b', '', s.pot), el('span', 'lb', '개')); pot.classList.toggle('zero', !s.pot); }
   const chip = el('span', 'nt-chipbox' + (me.chips === 0 ? ' empty' : me.chips <= 2 ? ' low' : ''));
   chip.append(el('i', 'nt-coin'), el('span', 'lb', '내 칩'), fx(el('b', '', me.chips), `chip:${fxGame}:${me.chips}`, 'fx-pop', 280), el('span', 'lb', '개'));
   $('ntPot').classList.remove('fx-pop'); fx($('ntPot'), `pot:${fxGame}:${s.card}:${s.pot}`, 'fx-pop', 260);
@@ -877,98 +918,144 @@ function renderNoThanks(s, playing, myTurn) {
   syncHandHeight();
 }
 
-const PIG_CARDS = {
-  "mud": {
-    "name": "진흙 웅덩이",
-    "hint": "내 깨끗한 돼지를 골라요."
-  },
-  "splash": {
-    "name": "물장난",
-    "hint": "상대의 진흙 돼지를 골라요."
-  },
-  "coat": {
-    "name": "우비",
-    "hint": "내 우비 없는 진흙 돼지를 골라요."
-  }
-};
-
-function pigTarget(card, mine, pig) {
-  if (card === 'mud') return mine && !pig.muddy;
-  if (card === 'splash') return !mine && pig.muddy;
-  return card === 'coat' && mine && pig.muddy && !pig.coat;
+// ===== 젝스님트 =====
+function sixCard(c, tag = 'div', extra = '') {
+  const b = el(tag, 'sc b' + c.b + (extra ? ' ' + extra : ''));
+  b.append(el('span', 'num', c.n), el('span', 'bh', '🐮' + c.b));
+  b.setAttribute('aria-label', `${c.n} (소머리 ${c.b})`);
+  return b;
 }
-
-function renderMudPigs(s, playing, myTurn) {
-  const finished = s.phase === 'finished';
+let sixSeenTake = null;
+function renderSix(s, playing) {
+  const finished = s.phase === 'finished', done = s.stage === 'done';
   const me = s.players[s.me];
-  const slot = [...selected][0];
-  const card = myTurn ? s.hand[slot] : null;
+  const count = s.players.length + '/' + s.maxPlayers + '명';
+  const choosing = playing && s.stage === 'choose';
+  const queueBy = {}; (s.queue || []).forEach(q => { queueBy[q.i] = q; });
+  // 플레이어
   $('players').replaceChildren(...s.players.map((p, i) => {
-    const mine = i === s.me;
-    const pigWin = finished && p.name === s.winner;
-    const player = el('div', 'player' + (playing && s.turn === i ? ' active' : '') + (pigWin ? ' winner' : ''));
+    const win = finished && s.winners.includes(p.name);
+    const box = el('div', 'player' + (playing && s.turn === i ? ' active' : '') + (win ? ' winner' : ''));
     const name = el('div', 'name');
-    name.append(el('b', '', p.name + (mine ? ' (나)' : '')));
-    if (playing && s.turn === i) name.append(el('span', 'tag blue', '차례'));
-    if (pigWin) name.append(el('span', 'tag gold', '🏆 우승'));
+    name.append(el('b', '', p.name + (i === s.me ? ' (나)' : '')));
+    if (choosing) name.append(p.picked ? el('span', 'tag green', '고름') : el('span', 'tag', '고르는 중'));
+    if (playing && s.turn === i) name.append(el('span', 'tag blue', '줄 선택'));
+    if (win) name.append(el('span', 'tag gold', '🏆 우승'));
     if (p.ready) name.append(el('span', 'tag green', '레디'));
     if (p.left) name.append(el('span', 'tag red', '나감')); else if (!p.online) name.append(el('span', 'tag red', '연결 끊김'));
-    player.append(name);
-    if (playing && s.turn === i && s.deadline) { const c = clockEl(); c.classList.add('corner'); player.append(c); }
-    if (playing || finished) {
-      const row = el('div', 'pig-row');
-      p.pigs.forEach((pig, j) => {
-        const target = playing && pigTarget(card, mine, pig);
-        const button = el('button', 'pig-tile' + (pig.muddy ? ' muddy' : '') + (target ? ' target' : ''));
-        const condition = pig.coat ? '우비' : pig.muddy ? '진흙' : '깨끗함';
-        const icon = el('span', 'pig-icon', '🐷');
-        icon.setAttribute('aria-hidden', 'true');
-        button.append(icon, el('span', '', condition));
-        button.setAttribute('aria-label', p.name + ' 돼지 ' + (j + 1) + ' · ' + condition);
-        button.disabled = !target;
-        button.onclick = () => action('pig-card', { slot, target: i, pigIndex: j });
-        row.append(fx(button, `pig:${fxGame}:${p.name}:${j}:${condition}`, 'fx-flip', 320));
-      });
-      player.append(row);
-      player.append(el('div', 'score', '진흙 ' + p.pigs.filter(pig => pig.muddy).length + '/3 · 손패 ' + p.handCount + '장'));
+    box.append(name);
+    if (playing && s.turn === i && s.deadline) { const c = clockEl(); c.classList.add('corner'); box.append(c); }
+    if (s.round) {
+      const sc = el('div', 'six-score');
+      sc.append(fx(el('b', '', '🐮 ' + (p.total + (done || finished ? 0 : p.roundBulls))), `sixs:${fxGame}:${p.name}:${p.total + p.roundBulls}`, 'fx-pop', 280),
+        el('small', '', (done || finished) ? `이번 라운드 +${p.roundBulls}` : (p.roundBulls ? `이번 +${p.roundBulls}` : '벌점')));
+      box.append(sc);
+      const bar = el('div', 'six-bar'); const fill = el('i'); fill.style.width = Math.min(100, (p.total + (done || finished ? 0 : p.roundBulls)) / s.endScore * 100) + '%'; bar.append(fill); box.append(bar);
     }
-    return player;
+    return box;
   }));
-
-  const count = s.players.length + '/' + s.maxPlayers + '명';
-  $('status').textContent = playing ? s.players[s.turn].name + '님 차례'
-    : finished ? '게임 종료 · 모두 레디하면 새 게임'
+  // 상태
+  $('status').textContent = finished ? '게임 종료 · 모두 레디하면 새 게임'
+    : done ? `${s.round}라운드 끝 · 곧 다음 라운드를 시작해요`
+    : choosing ? `${s.round}라운드 · 낼 카드를 골라요 (${s.players.filter(p => p.picked).length}/${s.players.length})`
+    : s.stage === 'pick' ? `${s.players[s.turn].name}님이 가져갈 줄을 고르는 중`
+    : playing ? '카드를 작은 숫자부터 놓는 중'
     : (s.players.length < s.minPlayers ? '친구를 기다리는 중 (최소 ' + s.minPlayers + '명) · ' : '모두 레디하면 시작해요 · ') + count;
   const ready = $('ready');
   ready.className = (me.ready ? 'btn-gray' : 'btn-primary') + (playing ? ' hidden' : '');
   ready.textContent = me.ready ? '레디 취소' : finished ? '새 게임 레디' : '레디';
   const result = $('result');
-  result.classList.toggle('hidden', !finished && !s.lastMove);
+  result.classList.toggle('hidden', !(finished || done));
   result.replaceChildren();
-  if (finished) result.append(winBanner([s.winner], '돼지 3마리를 모두 진흙투성이로 만들었어요'));
-  if (s.lastMove) result.append(el('div', 'sub', s.lastMove));
-
-  $('hand').classList.toggle('hidden', !playing);
-  $('pigHand').replaceChildren(...s.hand.map((key, index) => {
-    const button = fx(el('button', index === slot ? 'on' : '', PIG_CARDS[key].name), `pigh:${fxGame}:${s.turnId}:${index}:${key}`, 'fx-deal', 240, index * 30);
-    button.disabled = !myTurn;
-    button.setAttribute('aria-pressed', String(index === slot));
-    button.onclick = () => {
-      selected.clear();
-      if (slot !== index) selected.add(index);
-      render();
-    };
-    return button;
+  if (finished || done) {
+    if (finished) { const best = Math.min(...s.players.map(p => p.total)); result.append(winBanner(s.winners, '벌점 ' + best + '점 · 가장 적게 받았어요')); }
+    const tb = el('table'); const hr = el('tr'); ['플레이어', '이번 라운드', '누적 벌점'].forEach(h => hr.append(el('th', '', h))); tb.append(hr);
+    [...s.players].map((p, i) => ({ p, i })).sort((a, b) => (a.p.total + (done ? 0 : 0)) - (b.p.total)).forEach(({ p }) => {
+      const tr = el('tr'); tr.append(el('td', '', p.name), el('td', '', '+' + p.roundBulls), el('td', '', p.total)); tb.append(tr);
+    });
+    result.append(tb);
+  }
+  // 바닥
+  $('sixTable').classList.toggle('hidden', !s.round);
+  const info = $('sixInfo'); info.replaceChildren();
+  if (s.round) info.append(el('span', 'tag', s.round + '라운드'), el('span', 'tag', '벌점 ' + s.endScore + ' 이상이면 끝'), el('span', 'tag blue', '내 손패 ' + (s.hand?.length ?? 0) + '장'));
+  // 줄 가져간 알림
+  const tk = $('sixTake'); tk.replaceChildren();
+  const t = s.take;
+  if (t && s.now - t.at < 4000) {
+    const b = el('div', 'six-take');
+    b.append(el('span', '', `🐮 ${s.players[t.i]?.name}님이 ${t.row + 1}번째 줄을 가져갔어요 · 벌점 +${t.bulls}`));
+    const mini = el('span', 'mini'); mini.append(...t.cards.map(c => sixCard(c))); b.append(mini);
+    tk.append(b);
+    if (t.id !== sixSeenTake) { sixSeenTake = t.id; if (narrow.matches) toast(`🐮 ${s.players[t.i]?.name}님 ${t.row + 1}번째 줄 · 벌점 +${t.bulls}`); }
+  }
+  const pickMine = playing && s.stage === 'pick' && s.turn === s.me;
+  $('sixRows').replaceChildren(...(s.rows || []).map((row, r) => {
+    const bull = row.reduce((a, c) => a + c.b, 0);
+    const line = el(pickMine ? 'button' : 'div', 'six-row');
+    const rl = el('span', 'rl'); rl.append(el('span', '', (r + 1) + '줄'), el('b', '', '🐮' + bull)); line.append(rl);
+    for (let k = 0; k < 6; k++) {
+      const c = row[k];
+      if (c) line.append(fx(sixCard(c), `sixc:${fxGame}:${s.round}:${c.n}:${r}:${k}`, 'fx-fly', 300));
+      else line.append(el('span', 'six-slot' + (k === 5 ? ' danger' : ''), k === 5 ? '6' : ''));
+    }
+    if (pickMine) { line.onclick = () => action('six-row', { row: r }); line.setAttribute('aria-label', `${r + 1}번째 줄 가져가기 (소머리 ${bull})`); }
+    return line;
   }));
-  const hasTarget = s.players.some((p, i) => p.pigs.some(pig => pigTarget(card, i === s.me, pig)));
-  $('pigHint').textContent = !myTurn ? '다른 플레이어의 차례예요.'
-    : !card ? '사용하거나 버릴 카드를 골라요.'
-    : hasTarget ? PIG_CARDS[card].hint : '쓸 대상이 없어요. 버리고 새 카드를 뽑을 수 있어요.';
-  $('pigDiscard').disabled = !card;
+  // 공개된 카드 (놓을 순서)
+  const rv = $('sixReveal'); rv.replaceChildren();
+  if (playing && ['reveal', 'place', 'pick'].includes(s.stage)) {
+    const list = [];
+    if (s.stage === 'pick' && s.pickCard != null) list.push({ i: s.turn, n: s.pickCard, now: true });
+    else if (s.placing) list.push({ i: s.placing.i, n: s.placing.n, now: true, placed: true });
+    (s.queue || []).forEach(q => list.push(q));
+    if (list.length) {
+      rv.append(el('div', 'sub', s.stage === 'reveal' ? '공개된 카드 · 작은 숫자부터 놓아요' : '놓을 카드'));
+      const wrap = el('div', 'six-reveal');
+      for (const q of list) {
+        if (q.placed) continue;
+        const c = { n: q.n, b: q.b ?? sixBulls(q.n) };
+        const box = el('div', 'rv'); box.append(fx(sixCard(c, 'div', q.now ? 'now' : ''), `sixr:${fxGame}:${s.round}:${q.n}`, 'fx-flip', 300), el('span', '', s.players[q.i]?.name ?? ''));
+        wrap.append(box);
+      }
+      rv.append(wrap);
+    }
+  }
+  // 손패
+  $('hand').classList.toggle('hidden', !playing || done);
+  // 고르는 때가 아니면 손패 칸을 접어서 바닥이 다 보이게 (머리줄·안내만)
+  $('sixHand').classList.toggle('hidden', !choosing);
+  if (!choosing) selected.clear();
+  $('sixHand').replaceChildren(...(s.hand || []).map((c, hi) => {
+    const picked = s.myPick === c.n;
+    const b = sixCard(c, 'button', selected.has(c.n) ? 'sel' : picked ? 'picked' : '');
+    b.disabled = !choosing;
+    b.onclick = () => { if (s.myPick != null) return; selected.clear(); selected.add(c.n); render(); };
+    return fx(b, `sixh:${fxGame}:${s.round}:${c.n}`, 'fx-deal', 240, hi * 25);
+  }));
+  const ctl = $('sixCtl'); ctl.replaceChildren();
+  let hint = '';
+  if (choosing && s.myPick == null) {
+    const n = [...selected][0];
+    const go = el('button', 'btn-primary', n != null ? `${n} 내기` : '낼 카드를 골라요');
+    go.disabled = n == null; go.onclick = () => action('six-pick', { n });
+    ctl.append(go);
+    hint = '모두 고르면 한꺼번에 공개돼요. 작은 숫자부터 가장 가까운 줄 뒤에 붙어요.';
+  } else if (choosing) {
+    const ch = el('button', 'btn-gray', `${s.myPick} 냈어요 · 바꾸기`); ch.onclick = () => action('six-unpick');
+    ctl.append(ch);
+    hint = '다른 사람이 고르는 중이에요. 모두 고르기 전에는 바꿀 수 있어요.';
+  } else if (pickMine) {
+    hint = `내 카드(${s.pickCard})가 모든 줄보다 작아요. 가져갈 줄을 눌러 고르세요. 소머리가 적은 줄이 유리해요.`;
+  } else if (playing) {
+    hint = s.stage === 'pick' ? `${s.players[s.turn].name}님이 가져갈 줄을 고르는 중이에요.` : '카드를 놓는 중이에요.';
+  }
+  $('sixHint').textContent = hint;
   clockOffset = s.now - Date.now();
   updateClock();
   syncHandHeight();
 }
+function sixBulls(n) { return n === 55 ? 7 : n % 11 === 0 ? 5 : n % 10 === 0 ? 3 : n % 5 === 0 ? 2 : 1; }
 
 function flipCard(text, cls = '') { const c = el('span', 'fc ' + cls); c.textContent = text; return c; }
 function flipRow(p, big = false, kp = '') {
@@ -1425,7 +1512,7 @@ function updateClock() {
   const color = sec <= 5 ? '#f04452' : sec <= 10 ? '#ff9f43' : '#3182f6';
   const c = $('clock');
   if (c) { const f = c.querySelector('.fgc'); f.style.strokeDashoffset = 119.4 * (1 - sec / total); f.style.stroke = color; c.querySelector('span').textContent = sec; }
-  const mine = s.phase === 'play' && (s.turn === s.me || (s.game === 'pili-pili' && ['pass', 'victim', 'simul'].includes(s.stage) && !s.myDone));
+  const mine = s.phase === 'play' && (s.turn === s.me || (s.game === 'pili-pili' && ['pass', 'victim', 'simul'].includes(s.stage) && !s.myDone) || (s.game === 'six-nimmt' && s.stage === 'choose' && s.myPick == null));
   $('myTurn').textContent = mine ? (s.deadline ? `내 차례 · ${sec}초` : '내 차례') : '';
   $('myTurn').style.color = mine && s.deadline ? color : '';
   $('hand').classList.toggle('my-turn', !!mine);
@@ -1512,16 +1599,21 @@ function buildNoThanksGuide(target) {
 }
 buildNoThanksGuide($('ntGuideDesk'));
 buildNoThanksGuide($('ntGuideMobile'));
-function buildPigGuide(target) {
+function buildSixGuide(target) {
   buildRules(target, [
-    '카드 1장을 쓰거나 버리고 1장 뽑으면 다음 사람 차례예요.',
-    '진흙 웅덩이: 내 깨끗한 돼지를 더럽혀요. 물장난: 상대 진흙 돼지를 씻겨요.',
-    '우비: 내 진흙 돼지에게 입혀요. 물장난을 한 번 막아 줘요.',
-    '내 돼지 3마리가 모두 진흙투성이가 되면 바로 이겨요.',
-  ], ['2~4명이 돼지 3마리와 손패 3장씩으로 시작해요.']);
+    '모두 동시에 카드 1장을 골라요. 다 고르면 공개해서 작은 숫자부터 놓아요.',
+    '카드는 끝 숫자가 내 카드보다 작으면서 가장 가까운 줄 뒤에 붙어요.',
+    '그 줄의 6번째로 놓게 되면 앞의 5장을 가져가요(벌점). 내 카드가 새 줄의 첫 장이 돼요.',
+    '누군가 벌점 66 이상이 된 라운드가 끝나면 게임 끝, 벌점이 가장 적은 사람이 우승이에요.',
+  ], [
+    '2~10명, 카드 1~104. 각자 10장, 바닥에 4줄로 시작해요.',
+    '내 카드가 모든 줄의 끝보다 작으면, 가져갈 줄을 직접 골라요. 그 줄을 가져가고 내 카드가 새 줄이 돼요.',
+    '소머리(벌점): 55는 7, 11의 배수는 5, 10의 배수는 3, 5로 끝나면 2, 나머지는 1개예요.',
+    '카드 색: 소머리 1 흰색, 2 하늘색, 3 노랑, 5 빨강, 7 보라.',
+  ]);
 }
-buildPigGuide($('pigGuideDesk'));
-buildPigGuide($('pigGuideMobile'));
+buildSixGuide($('sixGuideDesk'));
+buildSixGuide($('sixGuideMobile'));
 function buildStackGuide(target) {
   buildRules(target, [
     '차례마다 뒤집기(한 장 더) 또는 멈추기(점수 확정)를 골라요.',
@@ -1613,7 +1705,8 @@ function sfxTransitions(prev, s) {
   if (s.phase === 'play' && prev.phase === 'play' && s.turnId !== prev.turnId) {
     const bust = s.event && s.event.kind === 'bust' && s.event.id !== prev.event?.id;
     const out = (s.outOrder?.length || 0) > (prev.outOrder?.length || 0);
-    sfxPlay(bust || out ? 'bad' : 'card');
+    const took = s.take && s.take.id !== prev.take?.id;
+    sfxPlay(bust || out || took ? 'bad' : 'card');
   }
 }
 
