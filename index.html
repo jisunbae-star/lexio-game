@@ -526,7 +526,7 @@ button.six-row:active{background:#3182f640}
 .skc .lb{font-size:10.5px;font-weight:700;white-space:nowrap}
 .skc.sp .nm{font-size:28px}
 .skc.g{background:#d9f5df;color:#17663a}.skc.y{background:#fff1bf;color:#8a5a00}.skc.p{background:#eadcff;color:#5b2ca0}.skc.b{background:#2b2b33;color:#fff;box-shadow:0 3px 0 #000,inset 0 0 0 1.5px #ffffff40}
-.skc.t-esc{background:#eef1f5;color:#4b5563}.skc.t-loot{background:#ffe9a8;color:#7a4a00}
+.skc.t-esc{background:#eef1f5;color:#4b5563}.skc.t-loot{background:#eadfce;color:#5e4325}
 .skc.t-pirate{background:#ffd9d6;color:#a3201a}.skc.t-tigress{background:#ffdcb8;color:#a3480f}
 .skc.t-sk{background:#1f1f26;color:#ffd75e;box-shadow:0 3px 0 #000,inset 0 0 0 2px #ffd75e}
 .skc.t-mermaid{background:#d2f1f7;color:#0d6a80}
@@ -555,7 +555,7 @@ button.six-row:active{background:#3182f640}
 .sk-pl span{font-variant-numeric:tabular-nums;word-break:keep-all}
 .skc.new{box-shadow:0 0 0 3px #ffd75e,0 3px 0 #0006}
 .skc.new.sel{box-shadow:0 0 0 3px var(--blue),0 3px 0 #0006}
-.skc.t-pirate .ic{font-size:10px;font-weight:700}
+.skc.t-pirate .ic,.skc.t-tigress .ic{font-size:10px;font-weight:700}
 .sk-rounds{display:flex;flex-direction:column;gap:8px;border-top:1px solid #ffffff12;padding-top:12px}
 .sk-rounds .games button{padding:8px 14px;font-size:14px}
 .tag.suit-g{background:#2fca7326;color:#6fe0a0}.tag.suit-y{background:#ffb02026;color:#ffc861}.tag.suit-p{background:#b57bff26;color:#d6b6ff}.tag.suit-b{background:#ffffff1a;color:#fff}
@@ -596,6 +596,48 @@ button.six-row:active{background:#3182f640}
   #game[data-phase="play"] .players .pmain .clock{width:28px;height:28px}
   #game[data-phase="play"] .players .pmain .clock span{font-size:10px}
   #game[data-phase="play"] .players .remain{white-space:nowrap}
+}
+
+/* 아브라카왓 */
+.aw-only{display:none}
+[data-game="abracada-what"] .aw-only,[data-game="abracada-what"] .rules-only{display:revert}
+[data-game="abracada-what"] .lex-only{display:none!important}
+[data-game="abracada-what"] .aw-table{display:grid}
+.aw-table{gap:12px;padding:14px}
+.aw-info{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.aw-event{text-align:center;font-weight:700;font-size:14px;line-height:1.5;min-height:21px}
+.aw-event.ok{color:#7ce3a6}.aw-event.bad{color:#ff9b9b}
+.aw-board{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.aw-cell{display:grid;gap:2px;justify-items:center;padding:8px 4px;border-radius:12px;background:var(--card2);font-size:12px;line-height:1.2;text-align:center}
+.aw-cell .ic{font-size:20px}
+.aw-cell b{font-size:12px;white-space:nowrap}
+.aw-cell .cnt{color:var(--sub);font-variant-numeric:tabular-nums}
+.aw-cell.hot{outline:2px solid #ffd75e}
+.aws{display:inline-grid;place-items:center;width:24px;height:30px;border-radius:7px;font-weight:800;font-size:15px;color:#fff;box-shadow:0 2px 0 #0007;font-variant-numeric:tabular-nums}
+.aws.q{background:#3a3a46;color:#a8a8b8}
+.aws.n1{background:#c62d2d}.aws.n2{background:#6b3fb5}.aws.n3{background:#d94f9a}.aws.n4{background:#3550b5}
+.aws.n5{background:#c99a12}.aws.n6{background:#1d9bb5}.aws.n7{background:#e0661c}.aws.n8{background:#2e9a54}
+.aw-stones{display:flex;flex-wrap:wrap;gap:3px;margin-top:6px}
+.aw-life{font-size:13px;letter-spacing:-1px;margin-top:4px;white-space:nowrap}
+.aw-life .off{opacity:.18}
+.aw-score{display:flex;gap:6px;align-items:baseline;margin-top:2px;font-size:12px;color:var(--sub)}
+.aw-score b{font-size:17px;color:var(--text)}
+.aw-mine{display:flex;flex-wrap:wrap;gap:5px;align-items:center}
+.aw-mine .aws{width:30px;height:38px;font-size:18px}
+.aw-spells{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:12px}
+.aw-spells button{display:grid;gap:1px;justify-items:center;padding:8px 2px;border-radius:12px;background:var(--card2);color:var(--text);line-height:1.2;min-height:64px}
+.aw-spells button .ic{font-size:20px}
+.aw-spells button b{font-size:12px;white-space:nowrap}
+.aw-spells button small{font-size:10.5px;color:var(--sub)}
+.aw-spells button .tg{font-size:10.5px;font-weight:700;color:#ffd75e;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:0 2px}
+.aw-spells button:not(:disabled){box-shadow:inset 0 0 0 1.5px #ffffff22}
+.aw-spells button:disabled{opacity:.3}
+.aw-row{display:flex;gap:8px;margin-top:10px}
+.aw-row button{flex:1;min-height:48px}
+@media (max-width:900px){
+  .aw-cell{padding:6px 2px}
+  .aw-cell .ic{font-size:17px}
+  .aw-cell b{font-size:11px}
 }
 </style>
 </head>
@@ -643,9 +685,10 @@ button.six-row:active{background:#3182f640}
         <div class="card nn-only nn-table" id="nnTable"><span class="sub" id="nnRound"></span><div class="nn-total" id="nnTotal">0</div><div class="nn-meter"><i id="nnMeter"></i></div><div class="nn-info"><span class="tag" id="nnDir"></span><span class="tag" id="nnDeck"></span></div><div id="nnLast" class="sub"></div></div>
         <div class="card six-only six-table" id="sixTable"><div class="six-info" id="sixInfo"></div><div id="sixTake"></div><div class="six-rows" id="sixRows"></div><div class="six-reveal" id="sixReveal"></div></div>
         <div class="card sk-only sk-table" id="skTable"><div class="sk-info" id="skInfo"></div><div class="sk-event" id="skEvent"></div><div class="sk-trick" id="skTrick"></div></div>
+        <div class="card aw-only aw-table" id="awTable"><div class="aw-info" id="awInfo"></div><div class="aw-event" id="awEvent"></div><div class="aw-board" id="awBoard"></div></div>
         <div class="card pp-only pp-table" id="ppTable"><div class="pp-mission" id="ppMission"></div><div class="sub" id="ppTrickLabel" style="text-align:center"></div><div class="pp-trick" id="ppTrick"></div></div>
         <div class="card" id="hand">
-          <div class="head"><h3 class="lex-only">내 패 <span class="sub" id="count"></span></h3><h3 class="nt-only" id="ntChips"></h3><h3 class="six-only">내 카드</h3><h3 class="stack-only">플립</h3><h3 class="nn-only">내 카드</h3><h3 class="pp-only" id="ppHandTitle">내 카드</h3><h3 class="sk-only" id="skHandTitle">내 카드</h3><span id="myTurn"></span><span class="emo-wrap"><button class="emo-toggle" type="button" onclick="toggleEmo(event)" aria-label="이모지 보내기">😁</button><span class="emo-pop" id="emoPop"><button type="button" onclick="sendEmo('😁')">😁</button><button type="button" onclick="sendEmo('😭')">😭</button><button type="button" onclick="sendEmo('🥵')">🥵</button><button type="button" onclick="sendEmo('😪')">😪</button><button type="button" onclick="sendEmo('❓')">❓</button><button type="button" onclick="sendEmo('🙏')">🙏</button><button type="button" onclick="sendEmo('🐺')">🐺</button><button type="button" onclick="sendEmo('🤕')">🤕</button></span></span><span class="hand-tools"><button onclick="openSheet('guide')"><span class="lex-only">족보</span><span class="rules-only">규칙</span></button><button onclick="openSheet('chat')">채팅 <span class="badge" id="unread2"></span></button></span></div>
+          <div class="head"><h3 class="lex-only">내 패 <span class="sub" id="count"></span></h3><h3 class="nt-only" id="ntChips"></h3><h3 class="six-only">내 카드</h3><h3 class="stack-only">플립</h3><h3 class="nn-only">내 카드</h3><h3 class="pp-only" id="ppHandTitle">내 카드</h3><h3 class="sk-only" id="skHandTitle">내 카드</h3><h3 class="aw-only" id="awHandTitle">내 돌</h3><span id="myTurn"></span><span class="emo-wrap"><button class="emo-toggle" type="button" onclick="toggleEmo(event)" aria-label="이모지 보내기">😁</button><span class="emo-pop" id="emoPop"><button type="button" onclick="sendEmo('😁')">😁</button><button type="button" onclick="sendEmo('😭')">😭</button><button type="button" onclick="sendEmo('🥵')">🥵</button><button type="button" onclick="sendEmo('😪')">😪</button><button type="button" onclick="sendEmo('❓')">❓</button><button type="button" onclick="sendEmo('🙏')">🙏</button><button type="button" onclick="sendEmo('🐺')">🐺</button><button type="button" onclick="sendEmo('🤕')">🤕</button></span></span><span class="hand-tools"><button onclick="openSheet('guide')"><span class="lex-only">족보</span><span class="rules-only">규칙</span></button><button onclick="openSheet('chat')">채팅 <span class="badge" id="unread2"></span></button></span></div>
           <div class="tiles lex-only" id="cards"></div>
           <p class="lex-only" id="noMove"></p>
           <div class="lex-only" id="actions">
@@ -661,6 +704,7 @@ button.six-row:active{background:#3182f640}
           </div>
           <div class="six-only"><div class="six-hand" id="sixHand"></div><div class="six-ctl" id="sixCtl"></div><div class="sub" id="sixHint" style="margin-top:10px"></div></div>
           <div class="pp-only"><div class="pp-hand" id="ppHand"></div><div id="ppControls"></div><div class="sub" id="ppHint" style="margin-top:10px"></div></div>
+          <div class="aw-only"><div class="aw-mine" id="awMine"></div><div id="awControls"></div><div class="sub" id="awHint" style="margin-top:10px"></div></div>
           <div class="sk-only"><div class="sk-hand" id="skHand"></div><div id="skControls"></div><div class="sub" id="skHint" style="margin-top:10px"></div></div>
           <div class="nn-only"><div class="nn-hand" id="nnHand"></div><div class="sub" id="nnHint" style="margin-top:10px"></div></div>
           <div class="nt-only" id="ntActions">
@@ -670,7 +714,7 @@ button.six-row:active{background:#3182f640}
         </div>
       </div>
       <aside class="col side">
-        <div class="card"><h3><span class="lex-only">족보 가이드</span><span class="nt-only">노 땡스 규칙</span><span class="six-only">젝스님트 규칙</span><span class="stack-only">플립 규칙</span><span class="nn-only">구십구 규칙</span><span class="pp-only">필리필리 규칙</span><span class="sk-only">스컬킹 규칙</span></h3><div class="lex-only" id="guideDesk"></div><div class="nt-only" id="ntGuideDesk"></div><div class="six-only" id="sixGuideDesk"></div><div class="stack-only" id="stackGuideDesk"></div><div class="nn-only" id="nnGuideDesk"></div><div class="pp-only" id="ppGuideDesk"></div><div class="sk-only" id="skGuideDesk"></div></div>
+        <div class="card"><h3><span class="lex-only">족보 가이드</span><span class="nt-only">노 땡스 규칙</span><span class="six-only">젝스님트 규칙</span><span class="stack-only">플립 규칙</span><span class="nn-only">구십구 규칙</span><span class="pp-only">필리필리 규칙</span><span class="sk-only">스컬킹 해적 능력</span><span class="aw-only">아브라카왓 규칙</span></h3><div class="lex-only" id="guideDesk"></div><div class="nt-only" id="ntGuideDesk"></div><div class="six-only" id="sixGuideDesk"></div><div class="stack-only" id="stackGuideDesk"></div><div class="nn-only" id="nnGuideDesk"></div><div class="pp-only" id="ppGuideDesk"></div><div class="sk-only" id="skGuideDesk"></div><div class="aw-only" id="awGuideDesk"></div></div>
         <div class="card"><h3>채팅</h3><div id="chatHomeDesk"></div></div>
       </aside>
     </div>
@@ -683,7 +727,7 @@ button.six-row:active{background:#3182f640}
 </main>
 
 <div class="backdrop" id="backdrop" onclick="closeSheet()"></div>
-<div class="sheet" id="guideSheet"><div class="sheet-head"><h3><span class="lex-only">족보 가이드</span><span class="nt-only">노 땡스 규칙</span><span class="six-only">젝스님트 규칙</span><span class="stack-only">플립 규칙</span><span class="nn-only">구십구 규칙</span><span class="pp-only">필리필리 규칙</span><span class="sk-only">스컬킹 규칙</span></h3><button class="btn-small" onclick="closeSheet()">닫기</button></div><div class="lex-only" id="guideMobile"></div><div class="nt-only" id="ntGuideMobile"></div><div class="six-only" id="sixGuideMobile"></div><div class="stack-only" id="stackGuideMobile"></div><div class="nn-only" id="nnGuideMobile"></div><div class="pp-only" id="ppGuideMobile"></div><div class="sk-only" id="skGuideMobile"></div></div>
+<div class="sheet" id="guideSheet"><div class="sheet-head"><h3><span class="lex-only">족보 가이드</span><span class="nt-only">노 땡스 규칙</span><span class="six-only">젝스님트 규칙</span><span class="stack-only">플립 규칙</span><span class="nn-only">구십구 규칙</span><span class="pp-only">필리필리 규칙</span><span class="sk-only">스컬킹 해적 능력</span><span class="aw-only">아브라카왓 규칙</span></h3><button class="btn-small" onclick="closeSheet()">닫기</button></div><div class="lex-only" id="guideMobile"></div><div class="nt-only" id="ntGuideMobile"></div><div class="six-only" id="sixGuideMobile"></div><div class="stack-only" id="stackGuideMobile"></div><div class="nn-only" id="nnGuideMobile"></div><div class="pp-only" id="ppGuideMobile"></div><div class="sk-only" id="skGuideMobile"></div><div class="aw-only" id="awGuideMobile"></div></div>
 <div class="sheet" id="chatSheet"><div class="sheet-head"><h3>채팅</h3><button class="btn-small" onclick="closeSheet()">닫기</button></div><div id="chatHomeMobile" style="display:flex;flex-direction:column;flex:1;min-height:0"></div></div>
 <div class="jk-back" id="jkBack" onclick="closeJoker()"></div>
 <div class="jk" id="jk" role="dialog" aria-modal="true" aria-labelledby="jkTitle">
@@ -805,7 +849,7 @@ function fxConfetti() {
 function fxTransitions(prev, s) {
   if (!prev || prev.code !== s.code) return;
   if (s.phase === 'play' && prev.phase !== 'play') { if (prev.phase !== 'end') fxGame++; fxBanner(s.game === 'lexio' && s.rounds > 1 ? 'ROUND ' + s.round : 'START!'); }
-  else if (s.phase === 'play' && prev.phase === 'play' && s.round > (prev.round || 0) && ['number-stack', 'pili-pili', 'skull-king'].includes(s.game)) fxBanner(s.round + '라운드');
+  else if (s.phase === 'play' && prev.phase === 'play' && s.round > (prev.round || 0) && ['number-stack', 'pili-pili', 'skull-king', 'abracada-what'].includes(s.game)) fxBanner(s.round + '라운드');
   if (s.phase === 'finished' && prev.phase !== 'finished') fxConfetti();
 }
 function winBanner(names, sub) {
@@ -855,6 +899,7 @@ function renderGame() {
   if (s.game === 'ninety-nine') { renderNinetyNine(s, playing, myTurn); return; }
   if (s.game === 'pili-pili') { renderPiliPili(s, playing); return; }
   if (s.game === 'skull-king') { renderSkullKing(s, playing); return; }
+  if (s.game === 'abracada-what') { renderAbracada(s, playing); return; }
   $('roundLabel').textContent = s.round ? `ROUND ${s.round} / ${s.rounds}` : '대기실';
   $('steps').replaceChildren(...Array.from({ length: s.rounds }, (_, i) => {
     const x = el('span');
@@ -1577,8 +1622,8 @@ buildPiliGuide($('ppGuideDesk'));
 buildPiliGuide($('ppGuideMobile'));
 
 // ===== 스컬킹 =====
-const SK_SUIT = { g: { ic: '🦜', name: '초록' }, y: { ic: '🪙', name: '노랑' }, p: { ic: '🗺️', name: '보라' }, b: { ic: '🏴‍☠️', name: '검정' } };
-const SK_SP = { esc: ['🏳️', '탈출'], pirate: ['⚔️', '해적'], tigress: ['🐯', '티그리스'], sk: ['💀', '스컬킹'], mermaid: ['🧜', '인어'], kraken: ['🐙', '크라켄'], whale: ['🐋', '흰 고래'], loot: ['💰', '전리품'] };
+const SK_SUIT = { g: { ic: '🦜', name: '초록' }, y: { ic: '👑', name: '노랑' }, p: { ic: '🗺️', name: '보라' }, b: { ic: '🏴‍☠️', name: '검정' } };
+const SK_SP = { esc: ['🏳️', '탈출'], pirate: ['⚔️', '해적'], tigress: ['⚔️', '티그리스'], sk: ['💀', '스컬킹'], mermaid: ['🧜', '인어'], kraken: ['🐙', '크라켄'], whale: ['🐋', '흰 고래'], loot: ['💰', '동맹'] };
 const SK_SHOW_MS = 2600;
 const SK_PIRATE = { rosie: ['로지', '이기면 다음 트릭을 누가 먼저 낼지 정해요'], bendt: ['벤트', '이기면 남은 카드 2장을 받고, 손에서 2장을 골라 버려요'], rascal: ['래스컬', '이기면 0·10·20점을 걸어요. 예측 성공 시 받고, 실패 시 잃어요'], juanita: ['후아니타', '이기면 남은 카드를 혼자 몰래 봐요'], harry: ['해리', '이기면 라운드 끝에 예측을 −1·그대로·+1 중 바꿀 수 있어요'] };
 let skTigress = false;
@@ -1594,7 +1639,7 @@ function skCard(c, opts = {}) {
   if (num) b.append(el('span', 'ic', SK_SUIT[c.s].ic), el('span', 'nm', c.n), el('span', 'lb', c.s === 'b' ? '으뜸' : ''));
   else {
     const [ic, name] = SK_SP[c.t];
-    b.append(el('span', 'ic', c.t === 'pirate' ? '해적' : ''), el('span', 'nm', ic), el('span', 'lb', c.t === 'tigress' && c.as ? (c.as === 'pirate' ? '→해적' : '→탈출') : c.t === 'pirate' && c.pn ? SK_PIRATE[c.pn][0] : name));
+    b.append(el('span', 'ic', c.t === 'pirate' || c.t === 'tigress' ? '해적' : ''), el('span', 'nm', ic), el('span', 'lb', c.t === 'tigress' && c.as ? (c.as === 'pirate' ? '→해적' : '→탈출') : c.t === 'pirate' && c.pn ? SK_PIRATE[c.pn][0] : name));
   }
   if (opts.isNew) { b.classList.add('new'); }
   b.setAttribute('aria-label', skLabel(c));
@@ -1793,29 +1838,157 @@ function renderSkullKing(s, playing) {
   syncHandHeight();
 }
 function buildSkullGuide(target) {
+  // 해적 능력만 (기본 규칙은 다들 알아서 생략)
   buildRules(target, [
-    '라운드마다 카드가 1장씩 늘어나요(1라운드 1장 … 10라운드 10장).',
-    '카드를 보고 모두 동시에, 이번 라운드에 가져갈 트릭 수를 예측해요.',
-    '선부터 1장씩 내요. 처음 나온 숫자의 무늬가 있으면 그 무늬나 특수 카드를 내야 해요.',
-    '숫자는 따라 낸 무늬 중 큰 수가 이기고, 검정(해적 깃발)은 어떤 무늬도 이기는 으뜸이에요.',
-    '예측 성공: 트릭당 20점 + 보너스. 실패: 차이 1당 −10점. 0 예측은 성공 시 카드 수×10, 실패 시 그만큼 감점.',
-  ], [
-    '특수 카드 서열: 해적 ⚔️ > 인어 🧜 > 숫자, 스컬킹 💀 > 해적, 인어 > 스컬킹. 같은 종류끼리는 먼저 낸 카드가 이겨요.',
-    '탈출 🏳️은 항상 져요. 모두 탈출이면 먼저 낸 사람이 가져가요.',
-    '티그리스 🐯는 낼 때 해적 또는 탈출 중 골라요.',
-    '인물 카드(해적·스컬킹·인어)로 시작하면 그 트릭은 무늬를 따르지 않아도 돼요. 탈출로 시작하면 다음 숫자가 무늬를 정해요.',
-    '크라켄 🐙: 그 트릭은 아무도 못 가져가요. 원래 이겼을 사람이 다음 트릭을 시작해요.',
-    '흰 고래 🐋: 특수 카드는 모두 탈출이 되고, 무늬와 상관없이 가장 큰 숫자가 이겨요. 숫자가 없으면 트릭이 사라지고 흰 고래를 낸 사람이 다음 선이에요.',
-    '크라켄과 흰 고래가 같이 나오면 나중에 낸 카드만 효과가 있어요.',
-    '해적 능력: 해적마다 능력이 있고, 그 해적으로 트릭을 이기면 써요. 로지(다음 선 정하기), 벤트(남은 카드 2장 받고 2장 버리기), 래스컬(0·10·20점 걸기), 후아니타(남은 카드 몰래 보기), 해리(라운드 끝에 예측 ±1). 마지막 트릭에선 로지·벤트·후아니타는 넘어가요. 티그리스는 능력이 없어요.',
-    '전리품 💰: 탈출처럼 지지만, 트릭을 가져간 사람과 한 편이 돼요. 둘 다 예측에 성공하면 각자 +20점.',
-    '보너스(예측 성공 시에만): 색 14 +10, 검정 14 +20, 해적이 잡은 인어 1명당 +20, 스컬킹이 잡은 해적 1명당 +30, 스컬킹을 잡은 인어 +40.',
-    '카드 74장(숫자 56, 탈출 5, 해적 5, 티그리스, 스컬킹, 인어 2, 크라켄, 흰 고래, 전리품 2). 8명일 땐 카드가 모자라 마지막 라운드도 9장이에요.',
-    '마지막 라운드가 끝나면 점수가 가장 높은 사람이 우승해요.',
-  ]);
+    '로지: 다음 트릭을 누가 먼저 낼지 정해요.',
+    '벤트: 남은 카드에서 2장을 무작위로 받고, 손에서 2장을 골라 버려요.',
+    '래스컬: 0·10·20점을 걸어요. 예측 성공하면 받고, 실패하면 잃어요.',
+    '후아니타: 아무도 안 받은 남은 카드를 혼자 몰래 봐요.',
+    '해리: 라운드 끝에 내 예측을 −1·그대로·+1 중에 바꿔요.',
+  ], [], '그 해적으로 트릭을 이겼을 때만 써요. 티그리스는 능력이 없고, 마지막 트릭에선 로지·벤트·후아니타는 넘어가요.');
 }
 buildSkullGuide($('skGuideDesk'));
 buildSkullGuide($('skGuideMobile'));
+
+// ===== 아브라카왓 =====
+const AW_IC = { 1: '🐉', 2: '👻', 3: '💤', 4: '🌙', 5: '⚡', 6: '❄️', 7: '🔥', 8: '🧪' };
+const AW_FX = { 1: '주사위만큼 모두 −', 2: '모두 −1 · 나 +1', 3: '주사위만큼 나 +', 4: '비밀 돌 보기', 5: '양옆 −1', 6: '다음 사람 −1', 7: '이전 사람 −1', 8: '나 +1' };
+function awStone(n, big) { const d = el('span', 'aws ' + (n ? 'n' + n : 'q'), n || '?'); if (big) d.classList.add('big'); return d; }
+function awLife(life, max) {
+  const w = el('div', 'aw-life');
+  for (let k = 0; k < max; k++) w.append(el('span', k < life ? '' : 'off', '❤️'));
+  w.setAttribute('aria-label', '생명 ' + life);
+  return w;
+}
+function renderAbracada(s, playing) {
+  const finished = s.phase === 'finished', done = s.stage === 'done';
+  const me = s.players[s.me], meI = s.me;
+  const myTurn = playing && s.stage === 'cast' && s.turn === meI;
+
+  // 플레이어: 생명·점수·돌(나는 ?)
+  $('players').replaceChildren(...s.players.map((p, i) => {
+    const win = finished && s.winners.includes(p.name);
+    const emptied = done && s.endKind === 'empty';
+    const box = el('div', 'player' + (playing && s.turn === i ? ' active' : '') + (win ? ' winner' : '') + (s.round && p.life <= 0 && !emptied ? ' elim' : ''));
+    const name = el('div', 'name');
+    name.append(el('b', '', p.name + (i === meI ? ' (나)' : '')));
+    if (playing && s.turn === i) name.append(el('span', 'tag blue', '차례'));
+    if (done && s.roundWinner === i) name.append(el('span', 'tag gold', '라운드 승'));
+    if (win) name.append(el('span', 'tag gold', '🏆 우승'));
+    if (p.ready) name.append(el('span', 'tag green', '레디'));
+    if (p.left) name.append(el('span', 'tag red', '나감')); else if (!p.online) name.append(el('span', 'tag red', '연결 끊김'));
+    box.append(name);
+    if (playing && s.turn === i && s.deadline) { const c = clockEl(); c.classList.add('corner'); box.append(c); }
+    if (s.round) {
+      if (emptied && i !== s.roundWinner) box.append(el('div', 'aw-life sub', '라운드 끝'));
+      else box.append(fx(awLife(p.life, s.maxLife), `awl:${fxGame}:${s.round}:${p.name}:${p.life}`, 'fx-pop', 280));
+      const sc = el('div', 'aw-score');
+      sc.append(el('b', '', p.score + '점'));
+      if ((done || finished) && p.gain) sc.append(el('span', 'plus', '+' + p.gain));
+      if (p.secretCount) sc.append(el('span', '', '🤫' + p.secretCount));
+      box.append(sc);
+      const st = el('div', 'aw-stones');
+      if (p.stones) st.append(...p.stones.map(n => awStone(n)));
+      else for (let k = 0; k < p.count; k++) st.append(awStone(0));
+      box.append(st);
+    }
+    return box;
+  }));
+
+  // 상태 / 레디 / 결과
+  const count = s.players.length + '/' + s.maxPlayers + '명';
+  $('status').textContent = !playing ? (finished ? '게임 종료 · 모두 레디하면 새 게임' : (s.players.length < s.minPlayers ? '친구를 기다리는 중 (최소 ' + s.minPlayers + '명) · ' : '모두 레디하면 시작해요 · ') + count + ' · ' + s.goal + '점 먼저 내면 우승')
+    : done ? `${s.round}라운드 결과 · 곧 다음 라운드`
+    : `${s.round}라운드 · ${s.players[s.turn]?.name ?? ''}님 차례` + (s.chain ? ` · ${s.chain}번 이상만` : '');
+  const ready = $('ready');
+  ready.className = (me.ready ? 'btn-gray' : 'btn-primary') + (playing ? ' hidden' : '');
+  ready.textContent = me.ready ? '레디 취소' : finished ? '새 게임 레디' : '레디';
+  const result = $('result'); result.replaceChildren();
+  result.classList.toggle('hidden', !(finished || done));
+  if (finished || done) {
+    if (finished) result.append(winBanner(s.winners, s.goal + '점 달성'));
+    else result.append(el('h3', '', `${s.round}라운드 결과`));
+    const why = { empty: '님이 돌을 다 써서 끝났어요', ko: '님이 상대를 쓰러뜨려서 끝났어요', self: '님이 스스로 쓰러져서 승자 없이 끝났어요' }[s.endKind];
+    const ender = s.endKind === 'self' ? s.players[s.last?.by]?.name : s.players[s.roundWinner]?.name;
+    if (why && ender) result.append(el('p', 'sub', ender + why));
+    const tb = el('table'); const hr = el('tr'); ['플레이어', '생명', '이번 점수', '누적'].forEach(h => hr.append(el('th', '', h))); tb.append(hr);
+    [...s.players].sort((a, b) => b.score - a.score).forEach(p => {
+      const tr = el('tr'); const d = el('td', p.gain ? 'plus' : '');
+      d.append(p.gain ? '+' + p.gain : '0'); if (p.detail) d.append(el('br'), el('small', 'sub', p.detail));
+      const lifeTxt = p.life > 0 ? '❤️' + p.life : s.endKind === 'empty' ? '−' : '쓰러짐';
+      tr.append(el('td', '', p.name), el('td', '', lifeTxt), d, el('td', '', p.score + '점')); tb.append(tr);
+    });
+    result.append(tb);
+  }
+
+  // 테이블: 공개된 돌 현황 + 방금 일어난 일
+  $('awTable').classList.toggle('hidden', !s.round || finished);
+  const info = $('awInfo'); info.replaceChildren();
+  if (s.round) info.append(el('span', 'tag blue', s.round + '라운드'), el('span', 'tag', '더미 ' + s.pileCount + '개'), el('span', 'tag', '🤫 비밀 돌 ' + s.secretCount + '개'));
+  const ev = $('awEvent'); ev.className = 'aw-event';
+  if (s.last) {
+    const who = s.players[s.last.by]?.name ?? '';
+    ev.classList.add(s.last.ok ? 'ok' : 'bad');
+    ev.textContent = `${who}: ${AW_IC[s.last.n]} ${s.last.n}번 ${s.spells[s.last.n]} → ${s.last.ok ? '성공!' : '실패…'}` + (s.last.roll ? ` 🎲${s.last.roll}` : '') + (s.last.fx?.length ? ' · ' + s.last.fx.join(', ') : '');
+  } else ev.textContent = s.round ? '내 돌은 나만 못 봐요. 다른 사람 돌과 공개된 돌로 추리해요.' : '';
+  $('awBoard').replaceChildren(...[1, 2, 3, 4, 5, 6, 7, 8].map(n => {
+    const c = el('div', 'aw-cell' + (s.last && s.last.n === n ? ' hot' : ''));
+    c.append(el('span', 'ic', AW_IC[n]), el('b', '', n + ' ' + s.spells[n]), el('span', 'cnt', `공개 ${s.board[n] || 0}/${n}`));
+    return c;
+  }));
+
+  // 내 돌(안 보임)과 주문 버튼
+  $('hand').classList.toggle('hidden', !playing);
+  $('awHandTitle').textContent = '내 돌 ' + s.myCount + '개';
+  const mine = $('awMine'); mine.replaceChildren();
+  if (s.myStones) mine.append(...s.myStones.map(n => awStone(n)));
+  else for (let k = 0; k < s.myCount; k++) mine.append(awStone(0));
+  if (s.mySecrets.length) { mine.append(el('span', 'sub', ' · 🤫 내 비밀 돌')); mine.append(...s.mySecrets.map(n => awStone(n))); }
+  const ctl = $('awControls'); ctl.replaceChildren();
+  let hint = '';
+  if (myTurn) {
+    const grid = el('div', 'aw-spells');
+    const N = s.players.length, nm = k => s.players[k].name;
+    const L = nm((meI + 1) % N), R = nm((meI - 1 + N) % N);
+    const target = { 1: '모두 −🎲', 2: '모두 −1 · 나 +1', 3: '나 +🎲', 4: '비밀 돌 보기', 5: N === 2 ? L + ' −1' : (L === R ? L : L + '·' + R) + ' −1', 6: L + ' −1', 7: R + ' −1', 8: '나 +1' };
+    for (let n = 1; n <= 8; n++) {
+      // 남은 개수는 일부러 안 보여줌 — 추리는 플레이어 몫
+      const b = el('button');
+      b.append(el('span', 'ic', AW_IC[n]), el('b', '', n + ' ' + s.spells[n]), el('span', 'tg', target[n]));
+      b.title = AW_FX[n];
+      b.disabled = n < s.chain;
+      b.onclick = () => action('aw-cast', { n });
+      grid.append(b);
+    }
+    ctl.append(grid);
+    if (s.chain) {
+      const row = el('div', 'aw-row');
+      const e = el('button', 'btn-alt', '여기서 차례 끝내기'); e.onclick = () => action('aw-end'); row.append(e);
+      ctl.append(row);
+      hint = `성공! ${s.chain}번 이상을 더 외치거나 차례를 끝내요. 틀리면 생명을 잃어요.`;
+    } else hint = '내 돌(나만 못 봐요)에 있을 것 같은 주문을 외쳐요. 공개된 돌과 다른 사람 돌을 보고 추리해 보세요.';
+  } else if (playing && !done) hint = `${s.players[s.turn]?.name ?? ''}님 차례예요. 내 돌은 나만 못 봐요.`;
+  $('awHint').textContent = hint;
+  clockOffset = s.now - Date.now();
+  updateClock();
+  syncHandHeight();
+}
+function buildAbracadaGuide(target) {
+  buildRules(target, [
+    '각자 돌 5개. 다른 사람 돌은 보이지만 내 돌은 못 봐요. 생명은 6(최대 6).',
+    '내 차례에 내 돌에 있을 것 같은 주문을 외쳐요. 있으면 성공해서 효과가 나고, 같거나 더 큰 번호로 계속 외치거나 끝낼 수 있어요.',
+    '없으면 실패: 생명 −1(1번 고대 드래곤은 주사위만큼)하고 차례가 끝나요. 차례가 끝나면 돌을 5개까지 채워요.',
+    '주문: 1 고대 드래곤(주사위만큼 모두 −) · 2 어둠의 방랑자(모두 −1, 나 +1) · 3 달콤한 꿈(주사위만큼 나 +) · 4 밤의 노래꾼(비밀 돌 1개 가져와 몰래 보기) · 5 번개 폭풍(양옆 −1) · 6 눈보라(다음 사람 −1) · 7 불덩이(이전 사람 −1) · 8 마법 물약(나 +1)',
+    '누가 돌을 다 쓰면 그 사람 3점(나머지 0점). 누가 쓰러지면 쓰러뜨린 사람 3점, 다른 생존자 1점(스스로 쓰러지면 생존자만 1점). 살아남으면 비밀 돌 1개당 +1점.',
+    '라운드가 끝났을 때 8점 이상이면 우승!',
+  ], [
+    '돌은 1번 1개, 2번 2개 … 8번 8개로 모두 36개예요.',
+    '2명이면 12개, 3명이면 6개를 빼서 공개해 두고, 비밀 돌 4개를 따로 둬요.',
+    '8점을 여러 명이 넘으면 마지막 라운드 점수 → 남은 생명 순으로 정하고, 그래도 같으면 공동 우승이에요.',
+  ]);
+}
+buildAbracadaGuide($('awGuideDesk'));
+buildAbracadaGuide($('awGuideMobile'));
 
 // ===== 조커 값 고르기 창 (화면 갱신과 상관없이 떠 있음, 키보드 없이 버튼·슬라이더로) =====
 const jk = { open: false, min: 0, max: 0, v: 0, onOk: null, valid: null, typed: '' };

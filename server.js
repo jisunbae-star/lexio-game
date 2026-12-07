@@ -11,6 +11,7 @@ const GAMES = {
   'pili-pili': require('./games/pili-pili'),
   'six-nimmt': require('./games/six-nimmt'),
   'skull-king': require('./games/skull-king'),
+  'abracada-what': require('./games/abracada-what'),
 };
 const COUNTDOWN_MS = 3000;   // 모두 레디 후 시작까지
 const CHAT_MAX = 50;         // 채팅 글자 수

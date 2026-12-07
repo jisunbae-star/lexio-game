@@ -1,6 +1,6 @@
-// 스컬킹 (Skull King) — Grandpa Beck's 공식 규칙 + 확장 카드(크라켄·흰 고래·전리품)
+// 스컬킹 (Skull King) — Grandpa Beck's 공식 규칙 + 확장 카드(크라켄·흰 고래·동맹)
 // 카드 74장: 숫자 1~14 × 4무늬(초록 앵무새·노랑 보물상자·보라 보물지도·검정 해적 깃발=으뜸) 56장,
-// 탈출 5, 해적 5, 티그리스 1, 스컬킹 1, 인어 2, 크라켄 1, 흰 고래 1, 전리품 2.
+// 탈출 5, 해적 5, 티그리스 1, 스컬킹 1, 인어 2, 크라켄 1, 흰 고래 1, 동맹 2.
 // 라운드 n에 n장씩(인원이 많아 카드가 모자라면 74÷인원까지). 모두 동시에 예측 → 트릭 → 기본 점수.
 // 해적 능력은 항상 사용: 그 해적으로 트릭을 이기면 능력을 씀 (티그리스는 능력 없음, 흰 고래·크라켄이 효과를 내면 능력 없음)
 //   로지: 다음 트릭 선 지정 · 벤트: 남은 카드 2장 무작위로 받고 2장 골라 버림 · 래스컬: 0/10/20점 걸기
@@ -17,7 +17,7 @@ const SUIT_NAME = { g: '초록', y: '노랑', p: '보라', b: '검정' };
 const PIRATES = ['rosie', 'bendt', 'rascal', 'juanita', 'harry'];
 const PIRATE_NAME = { rosie: '로지', bendt: '벤트', rascal: '래스컬', juanita: '후아니타', harry: '해리' };
 const RASCAL_BETS = [0, 10, 20];
-const SPECIAL_NAME = { esc: '탈출', pirate: '해적', tigress: '티그리스', sk: '스컬킹', mermaid: '인어', kraken: '크라켄', whale: '흰 고래', loot: '전리품' };
+const SPECIAL_NAME = { esc: '탈출', pirate: '해적', tigress: '티그리스', sk: '스컬킹', mermaid: '인어', kraken: '크라켄', whale: '흰 고래', loot: '동맹' };
 
 function shuffle(a) { for (let i = a.length - 1; i > 0; i--) { const j = randomInt(i + 1); [a[i], a[j]] = [a[j], a[i]]; } return a; }
 function newDeck() {
@@ -37,7 +37,7 @@ const sortHand = h => h.sort((a, b) => {
 });
 const cardsFor = (round, n) => Math.min(round, Math.floor(DECK_SIZE / n));
 
-// 낸 카드의 실제 역할: 티그리스는 고른 쪽, 전리품은 탈출처럼 짐
+// 낸 카드의 실제 역할: 티그리스는 고른 쪽, 동맹은 탈출처럼 짐
 function role(c) {
   if (c.t === 'tigress') return c.as === 'pirate' ? 'pirate' : 'esc';
   if (c.t === 'loot') return 'esc';
@@ -45,11 +45,11 @@ function role(c) {
 }
 const isCharacter = c => ['pirate', 'sk', 'mermaid'].includes(role(c));
 
-// 따라 내야 하는 무늬: 첫 숫자 카드의 무늬. 그 전에 인물 카드(해적·스컬킹·인어)가 나오면 이번 트릭은 무늬 없음
+// 따라 내야 하는 무늬: 첫 숫자 카드의 무늬. 그 전에 인물 카드(해적·스컬킹·인어)나 크라켄·흰 고래가 나오면 이번 트릭은 무늬 없음 (규칙서 12쪽)
 function leadSuit(trick) {
   for (const t of trick) {
     if (t.card.t === 'num') return t.card.s;
-    if (isCharacter(t.card)) return null;
+    if (isCharacter(t.card) || t.card.t === 'kraken' || t.card.t === 'whale') return null;
   }
   return null;
 }
@@ -136,7 +136,7 @@ function resolveTrick(room) {
   if (res.winner !== null) {
     const w = room.p[res.winner];
     w.won++; w.bonus += res.bonus;
-    // 전리품: 낸 사람과 이긴 사람이 한 편. 둘 다 예측 성공하면 각자 +20
+    // 동맹: 낸 사람과 이긴 사람이 한 편. 둘 다 예측 성공하면 각자 +20
     for (const t of room.trick) if (t.card.t === 'loot' && t.i !== res.winner) { room.p[t.i].loot.push(res.winner); w.loot.push(t.i); }
   }
   let text;

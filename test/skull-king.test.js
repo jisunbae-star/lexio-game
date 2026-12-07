@@ -29,6 +29,12 @@ assert.equal(T.leadSuit(tr(E(), N('y', 3))), 'y');
 assert.equal(win(E(), N('y', 3), N('g', 13)), 1);
 // 인물 카드로 시작하면 무늬 없음
 assert.equal(T.leadSuit(tr(PI(), N('y', 3))), null);
+// 크라켄·흰 고래로 시작해도 무늬 없음, 숫자 뒤에 나오면 무늬 그대로
+assert.equal(T.leadSuit(tr(KR, N('y', 3))), null);
+assert.equal(T.leadSuit(tr(WH, N('g', 3))), null);
+assert.equal(T.leadSuit(tr(N('p', 2), KR, N('y', 3))), 'p');
+assert.equal(T.leadSuit(tr(N('y', 5), PI(), N('y', 3))), 'y', '중간 해적은 무늬를 안 지움');
+assert.equal(T.leadSuit(tr(E(), KR, N('y', 3))), null);
 // 모두 탈출이면 먼저 낸 사람
 assert.equal(win(E('e1'), E('e2'), L(), TGE), 0);
 // 특수 카드 서열
@@ -41,7 +47,7 @@ assert.equal(win(PI('pi1'), PI('pi2')), 0, '해적끼리는 먼저 낸 쪽');
 assert.equal(win(M('m1'), M('m2')), 0, '인어끼리는 먼저 낸 쪽');
 assert.equal(win(TGP, PI()), 0, '티그리스(해적)는 해적');
 assert.equal(win(TGE, N('g', 1)), 1, '티그리스(탈출)는 탈출');
-assert.equal(win(L(), N('g', 1)), 1, '전리품은 탈출처럼 짐');
+assert.equal(win(L(), N('g', 1)), 1, '동맹은 탈출처럼 짐');
 
 // 보너스
 assert.equal(T.judge(tr(SK, PI('pi1'), TGP)).bonus, 60, '스컬킹이 해적 2명 잡음');
@@ -77,7 +83,7 @@ function room(n, rounds = 10) { const r = { p: Array.from({ length: n }, (_, i) 
 const bid = (r, i, b) => g.act(r, r.p[i], { action: 'sk-bid', bid: b });
 const play = (r, i, card, as) => g.act(r, r.p[i], { action: 'sk-play', key: card.k, as });
 
-// 직접 짠 라운드: 보너스는 예측 성공했을 때만, 전리품 동맹
+// 직접 짠 라운드: 보너스는 예측 성공했을 때만, 동맹 보너스
 let r = room(3);
 r.cards = 2; r.round = 2; r.leader = 0;
 r.p[0].hand = [SK, N('g', 3)]; r.p[1].hand = [PI(), N('g', 5)]; r.p[2].hand = [L(), N('g', 14)];
@@ -91,7 +97,7 @@ play(r, 0, SK); play(r, 1, PI()); play(r, 2, L());
 assert.equal(r.p[0].won, 1); assert.equal(r.p[0].bonus, 30); assert.equal(r.turn, 0);
 play(r, 0, N('g', 3)); play(r, 1, N('g', 5)); play(r, 2, N('g', 14));
 assert.equal(r.stage, 'done');
-// P0: 1/1 → 20 + 30 + 전리품 20 = 70, P1: 0/0 → 20, P2: 1/1 → 20 + 14보너스 10 + 전리품 20 = 50
+// P0: 1/1 → 20 + 30 + 동맹 20 = 70, P1: 0/0 → 20, P2: 1/1 → 20 + 14보너스 10 + 동맹 20 = 50
 assert.deepEqual(r.p.map(p => p.delta), [70, 20, 50]);
 
 // 티그리스는 고르지 않으면 못 냄, 무늬 위반 막음
