@@ -25,7 +25,8 @@ function reset(room) {
 function deal(room) {
   const deck = shuffle(Array.from({ length: room.p.length * HAND + ROWS }, (_, i) => card(i + 1)));
   room.round++;
-  room.rows = Array.from({ length: ROWS }, () => [deck.pop()]);
+  // 처음 깔리는 4줄만 큰 숫자가 위로 오게 (진행 중에는 그대로)
+  room.rows = Array.from({ length: ROWS }, () => [deck.pop()]).sort((a, b) => b[0].n - a[0].n);
   for (const p of room.p) {
     p.hand = deck.splice(-HAND).sort((a, b) => a.n - b.n);
     p.pick = null; p.roundBulls = 0; p.taken = [];

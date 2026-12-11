@@ -124,6 +124,9 @@ assert.deepEqual(T.newDeck().filter(c => c.t === 'pirate').map(c => c.pn).sort()
 function setup(n, hands, bids) {
   const r = room(n); r.cards = hands[0].length; r.leader = 0;
   hands.forEach((h, i) => { r.p[i].hand = h; });
+  // 직접 넣은 카드와 같은 카드가 남은 더미에 있으면 빼기 (실제 게임처럼 카드는 1장씩만)
+  const used = new Set(hands.flat().map(c => c.k));
+  r.deck = r.deck.filter(c => !used.has(c.k));
   bids.forEach((b, i) => bid(r, i, b));
   return r;
 }

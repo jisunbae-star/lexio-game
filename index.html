@@ -639,6 +639,66 @@ button.six-row:active{background:#3182f640}
   .aw-cell .ic{font-size:17px}
   .aw-cell b{font-size:11px}
 }
+
+/* 카드 게임 공통 (원카드·조커잡기·우노) */
+.cg-only,.oc-only,.jg-only,.uno-only{display:none}
+:is([data-game="one-card"],[data-game="joker-grab"],[data-game="uno"]) .cg-only,[data-game="one-card"] .oc-only,[data-game="joker-grab"] .jg-only,[data-game="uno"] .uno-only,:is([data-game="one-card"],[data-game="joker-grab"],[data-game="uno"]) .rules-only{display:revert}
+:is([data-game="one-card"],[data-game="joker-grab"],[data-game="uno"]) .lex-only{display:none!important}
+:is([data-game="one-card"],[data-game="joker-grab"],[data-game="uno"]) .cg-table{display:grid}
+.cg-table{gap:12px;padding:16px;justify-items:center}
+.cg-info{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.cg-top{display:flex;justify-content:center;min-height:96px;align-items:center}
+.cg-event{text-align:center;font-weight:700;font-size:14px;line-height:1.5;min-height:21px}
+.cg-call{width:100%;min-height:52px;font-size:17px}
+.cg-call.me{animation:cgPulse 1s ease-in-out infinite}
+@keyframes cgPulse{50%{transform:scale(1.03)}}
+@media (prefers-reduced-motion:reduce){.cg-call.me{animation:none}}
+.cg-count{display:flex;align-items:baseline;gap:3px;margin-top:4px;flex-wrap:wrap}
+.cg-count b{font-size:22px;font-weight:800;font-variant-numeric:tabular-nums}
+.cg-mini{display:flex;flex-wrap:wrap;gap:3px;margin-top:6px}
+.cg-mini .tc{width:28px;height:40px;border-radius:5px}.cg-mini .tc .rk{font-size:12px}.cg-mini .tc .st{font-size:11px}
+.cg-hand{display:grid;grid-template-columns:repeat(auto-fill,minmax(50px,1fr));gap:6px;justify-items:center}
+.cg-row{display:flex;gap:8px;margin-top:12px}.cg-row button{flex:1;min-height:50px}
+.cg-pick{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:12px}
+.cg-pick button{min-height:50px;font-size:16px;font-weight:800;border-radius:12px;background:var(--card2);color:var(--text)}
+.cg-pick .suit-H,.cg-pick .suit-D{color:#ff7b88}
+/* 트럼프 카드 */
+.tc{display:inline-grid;grid-template-rows:1fr 1fr;justify-items:center;align-items:center;width:50px;height:72px;padding:4px 2px;border-radius:9px;background:#fffdf8;color:#1e1e24;box-shadow:0 3px 0 #0006;font-weight:800;line-height:1;border:0}
+.tc .rk{font-size:22px}.tc .st{font-size:20px}
+.tc.red{color:#d63447}
+.tc.joker{background:linear-gradient(135deg,#fff 0%,#eee 100%)}.tc.joker .rk{font-size:24px}.tc.joker .st{font-size:11px;font-weight:700}
+.tc.cj{background:linear-gradient(135deg,#ffe0e6,#fff3c4 45%,#d8f3ff)}.tc.bj{background:#e9e9ee;color:#333}
+.tc.back{background:repeating-linear-gradient(45deg,#3b4bb8 0 6px,#5064e0 6px 12px);box-shadow:0 3px 0 #0007,inset 0 0 0 3px #fff}
+.tc.big{width:72px;height:104px}.tc.big .rk{font-size:32px}.tc.big .st{font-size:28px}
+.tc.sel,.uc.sel{transform:translateY(-8px);box-shadow:0 0 0 3px var(--blue),0 3px 0 #0006}
+button.tc:disabled,button.uc:disabled{opacity:.3}
+.jg-backs{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;max-width:100%}
+.jg-backs button.tc{cursor:pointer}
+.jg-backs button.tc:active{transform:translateY(-6px)}
+/* 우노 카드 */
+.uc{display:inline-grid;grid-template-rows:1fr auto;justify-items:center;align-items:center;width:50px;height:72px;padding:4px 2px;border-radius:10px;color:#fff;box-shadow:0 3px 0 #0007,inset 0 0 0 3px #fff;font-weight:900;line-height:1;border:0;text-shadow:0 1px 0 #0005}
+.uc .v{font-size:22px}.uc .lb{font-size:9.5px;font-weight:700}
+.uc.cR{background:#e53935}.uc.cY{background:#f9b800}.uc.cG{background:#2e9e48}.uc.cB{background:#1e7fe0}
+.uc.wild{background:conic-gradient(#e53935 0 25%,#f9b800 0 50%,#2e9e48 0 75%,#1e7fe0 0)}
+.uc.wild .v{background:#1e1e24;border-radius:50%;width:34px;height:34px;display:grid;place-items:center;font-size:17px}
+.uc.wild.chR{box-shadow:0 3px 0 #0007,inset 0 0 0 4px #e53935}.uc.wild.chY{box-shadow:0 3px 0 #0007,inset 0 0 0 4px #f9b800}
+.uc.wild.chG{box-shadow:0 3px 0 #0007,inset 0 0 0 4px #2e9e48}.uc.wild.chB{box-shadow:0 3px 0 #0007,inset 0 0 0 4px #1e7fe0}
+.uc.back{background:#1e1e24}.uc.back .v{font-size:14px;color:#f9b800}
+.uc.big{width:72px;height:104px}.uc.big .v{font-size:32px}.uc.big.wild .v{width:46px;height:46px;font-size:22px}
+.uc.new{box-shadow:0 0 0 3px #ffd75e,0 3px 0 #0007,inset 0 0 0 3px #fff}
+.tag.uc-tag.cR{background:#e5393533;color:#ff8a8a}.tag.uc-tag.cY{background:#f9b80033;color:#ffd75e}.tag.uc-tag.cG{background:#2e9e4833;color:#7ce3a6}.tag.uc-tag.cB{background:#1e7fe033;color:#8ec5ff}
+.uc-btn{color:#fff!important;text-shadow:0 1px 0 #0005}
+.uc-btn.cR{background:#e53935!important}.uc-btn.cY{background:#f9b800!important}.uc-btn.cG{background:#2e9e48!important}.uc-btn.cB{background:#1e7fe0!important}
+@media (max-width:900px){
+  .cg-hand{grid-template-columns:repeat(6,minmax(0,1fr));gap:5px}
+  .cg-hand .tc,.cg-hand .uc{width:100%;max-width:54px;height:auto;aspect-ratio:50/72}
+  .tc.big,.uc.big{width:60px;height:86px}.tc.big .rk,.uc.big .v{font-size:27px}.tc.big .st{font-size:23px}
+  .cg-table{gap:10px;padding:14px}.cg-top{min-height:86px}
+  /* 손패가 많으면 한 줄에 8장으로 촘촘하게 (테이블이 가리지 않게) */
+  .cg-hand.many{grid-template-columns:repeat(8,minmax(0,1fr));gap:4px}
+  .cg-hand.many .tc .rk{font-size:17px}.cg-hand.many .tc .st{font-size:15px}.cg-hand.many .uc .v{font-size:17px}.cg-hand.many .uc .lb{display:none}
+  .cg-hand.many .uc.wild .v{width:24px;height:24px;font-size:12px}
+}
 </style>
 </head>
 <body>
@@ -686,9 +746,10 @@ button.six-row:active{background:#3182f640}
         <div class="card six-only six-table" id="sixTable"><div class="six-info" id="sixInfo"></div><div id="sixTake"></div><div class="six-rows" id="sixRows"></div><div class="six-reveal" id="sixReveal"></div></div>
         <div class="card sk-only sk-table" id="skTable"><div class="sk-info" id="skInfo"></div><div class="sk-event" id="skEvent"></div><div class="sk-trick" id="skTrick"></div></div>
         <div class="card aw-only aw-table" id="awTable"><div class="aw-info" id="awInfo"></div><div class="aw-event" id="awEvent"></div><div class="aw-board" id="awBoard"></div></div>
+        <div class="card cg-only cg-table" id="cgTable"><div class="cg-info" id="cgInfo"></div><div class="cg-top" id="cgTop"></div><div class="cg-event" id="cgEvent"></div><div id="cgCall" style="width:100%"></div></div>
         <div class="card pp-only pp-table" id="ppTable"><div class="pp-mission" id="ppMission"></div><div class="sub" id="ppTrickLabel" style="text-align:center"></div><div class="pp-trick" id="ppTrick"></div></div>
         <div class="card" id="hand">
-          <div class="head"><h3 class="lex-only">내 패 <span class="sub" id="count"></span></h3><h3 class="nt-only" id="ntChips"></h3><h3 class="six-only">내 카드</h3><h3 class="stack-only">플립</h3><h3 class="nn-only">내 카드</h3><h3 class="pp-only" id="ppHandTitle">내 카드</h3><h3 class="sk-only" id="skHandTitle">내 카드</h3><h3 class="aw-only" id="awHandTitle">내 돌</h3><span id="myTurn"></span><span class="emo-wrap"><button class="emo-toggle" type="button" onclick="toggleEmo(event)" aria-label="이모지 보내기">😁</button><span class="emo-pop" id="emoPop"><button type="button" onclick="sendEmo('😁')">😁</button><button type="button" onclick="sendEmo('😭')">😭</button><button type="button" onclick="sendEmo('🥵')">🥵</button><button type="button" onclick="sendEmo('😪')">😪</button><button type="button" onclick="sendEmo('❓')">❓</button><button type="button" onclick="sendEmo('🙏')">🙏</button><button type="button" onclick="sendEmo('🐺')">🐺</button><button type="button" onclick="sendEmo('🤕')">🤕</button></span></span><span class="hand-tools"><button onclick="openSheet('guide')"><span class="lex-only">족보</span><span class="rules-only">규칙</span></button><button onclick="openSheet('chat')">채팅 <span class="badge" id="unread2"></span></button></span></div>
+          <div class="head"><h3 class="lex-only">내 패 <span class="sub" id="count"></span></h3><h3 class="nt-only" id="ntChips"></h3><h3 class="six-only">내 카드</h3><h3 class="stack-only">플립</h3><h3 class="nn-only">내 카드</h3><h3 class="pp-only" id="ppHandTitle">내 카드</h3><h3 class="sk-only" id="skHandTitle">내 카드</h3><h3 class="aw-only" id="awHandTitle">내 돌</h3><h3 class="cg-only" id="cgHandTitle">내 카드</h3><span id="myTurn"></span><span class="emo-wrap"><button class="emo-toggle" type="button" onclick="toggleEmo(event)" aria-label="이모지 보내기">😁</button><span class="emo-pop" id="emoPop"><button type="button" onclick="sendEmo('😁')">😁</button><button type="button" onclick="sendEmo('😭')">😭</button><button type="button" onclick="sendEmo('🥵')">🥵</button><button type="button" onclick="sendEmo('😪')">😪</button><button type="button" onclick="sendEmo('❓')">❓</button><button type="button" onclick="sendEmo('🙏')">🙏</button><button type="button" onclick="sendEmo('🐺')">🐺</button><button type="button" onclick="sendEmo('🤕')">🤕</button></span></span><span class="hand-tools"><button onclick="openSheet('guide')"><span class="lex-only">족보</span><span class="rules-only">규칙</span></button><button onclick="openSheet('chat')">채팅 <span class="badge" id="unread2"></span></button></span></div>
           <div class="tiles lex-only" id="cards"></div>
           <p class="lex-only" id="noMove"></p>
           <div class="lex-only" id="actions">
@@ -704,6 +765,7 @@ button.six-row:active{background:#3182f640}
           </div>
           <div class="six-only"><div class="six-hand" id="sixHand"></div><div class="six-ctl" id="sixCtl"></div><div class="sub" id="sixHint" style="margin-top:10px"></div></div>
           <div class="pp-only"><div class="pp-hand" id="ppHand"></div><div id="ppControls"></div><div class="sub" id="ppHint" style="margin-top:10px"></div></div>
+          <div class="cg-only"><div class="cg-hand" id="cgHand"></div><div id="cgControls"></div><div class="sub" id="cgHint" style="margin-top:10px"></div></div>
           <div class="aw-only"><div class="aw-mine" id="awMine"></div><div id="awControls"></div><div class="sub" id="awHint" style="margin-top:10px"></div></div>
           <div class="sk-only"><div class="sk-hand" id="skHand"></div><div id="skControls"></div><div class="sub" id="skHint" style="margin-top:10px"></div></div>
           <div class="nn-only"><div class="nn-hand" id="nnHand"></div><div class="sub" id="nnHint" style="margin-top:10px"></div></div>
@@ -714,7 +776,7 @@ button.six-row:active{background:#3182f640}
         </div>
       </div>
       <aside class="col side">
-        <div class="card"><h3><span class="lex-only">족보 가이드</span><span class="nt-only">노 땡스 규칙</span><span class="six-only">젝스님트 규칙</span><span class="stack-only">플립 규칙</span><span class="nn-only">구십구 규칙</span><span class="pp-only">필리필리 규칙</span><span class="sk-only">스컬킹 해적 능력</span><span class="aw-only">아브라카왓 규칙</span></h3><div class="lex-only" id="guideDesk"></div><div class="nt-only" id="ntGuideDesk"></div><div class="six-only" id="sixGuideDesk"></div><div class="stack-only" id="stackGuideDesk"></div><div class="nn-only" id="nnGuideDesk"></div><div class="pp-only" id="ppGuideDesk"></div><div class="sk-only" id="skGuideDesk"></div><div class="aw-only" id="awGuideDesk"></div></div>
+        <div class="card"><h3><span class="lex-only">족보 가이드</span><span class="nt-only">노 땡스 규칙</span><span class="six-only">젝스님트 규칙</span><span class="stack-only">플립 규칙</span><span class="nn-only">구십구 규칙</span><span class="pp-only">필리필리 규칙</span><span class="sk-only">스컬킹 해적 능력</span><span class="aw-only">아브라카왓 규칙</span><span class="oc-only">원카드 규칙</span><span class="jg-only">조커잡기 규칙</span><span class="uno-only">우노 규칙</span></h3><div class="lex-only" id="guideDesk"></div><div class="nt-only" id="ntGuideDesk"></div><div class="six-only" id="sixGuideDesk"></div><div class="stack-only" id="stackGuideDesk"></div><div class="nn-only" id="nnGuideDesk"></div><div class="pp-only" id="ppGuideDesk"></div><div class="sk-only" id="skGuideDesk"></div><div class="aw-only" id="awGuideDesk"></div><div class="oc-only" id="ocGuideDesk"></div><div class="jg-only" id="jgGuideDesk"></div><div class="uno-only" id="unoGuideDesk"></div></div>
         <div class="card"><h3>채팅</h3><div id="chatHomeDesk"></div></div>
       </aside>
     </div>
@@ -727,7 +789,7 @@ button.six-row:active{background:#3182f640}
 </main>
 
 <div class="backdrop" id="backdrop" onclick="closeSheet()"></div>
-<div class="sheet" id="guideSheet"><div class="sheet-head"><h3><span class="lex-only">족보 가이드</span><span class="nt-only">노 땡스 규칙</span><span class="six-only">젝스님트 규칙</span><span class="stack-only">플립 규칙</span><span class="nn-only">구십구 규칙</span><span class="pp-only">필리필리 규칙</span><span class="sk-only">스컬킹 해적 능력</span><span class="aw-only">아브라카왓 규칙</span></h3><button class="btn-small" onclick="closeSheet()">닫기</button></div><div class="lex-only" id="guideMobile"></div><div class="nt-only" id="ntGuideMobile"></div><div class="six-only" id="sixGuideMobile"></div><div class="stack-only" id="stackGuideMobile"></div><div class="nn-only" id="nnGuideMobile"></div><div class="pp-only" id="ppGuideMobile"></div><div class="sk-only" id="skGuideMobile"></div><div class="aw-only" id="awGuideMobile"></div></div>
+<div class="sheet" id="guideSheet"><div class="sheet-head"><h3><span class="lex-only">족보 가이드</span><span class="nt-only">노 땡스 규칙</span><span class="six-only">젝스님트 규칙</span><span class="stack-only">플립 규칙</span><span class="nn-only">구십구 규칙</span><span class="pp-only">필리필리 규칙</span><span class="sk-only">스컬킹 해적 능력</span><span class="aw-only">아브라카왓 규칙</span><span class="oc-only">원카드 규칙</span><span class="jg-only">조커잡기 규칙</span><span class="uno-only">우노 규칙</span></h3><button class="btn-small" onclick="closeSheet()">닫기</button></div><div class="lex-only" id="guideMobile"></div><div class="nt-only" id="ntGuideMobile"></div><div class="six-only" id="sixGuideMobile"></div><div class="stack-only" id="stackGuideMobile"></div><div class="nn-only" id="nnGuideMobile"></div><div class="pp-only" id="ppGuideMobile"></div><div class="sk-only" id="skGuideMobile"></div><div class="aw-only" id="awGuideMobile"></div><div class="oc-only" id="ocGuideMobile"></div><div class="jg-only" id="jgGuideMobile"></div><div class="uno-only" id="unoGuideMobile"></div></div>
 <div class="sheet" id="chatSheet"><div class="sheet-head"><h3>채팅</h3><button class="btn-small" onclick="closeSheet()">닫기</button></div><div id="chatHomeMobile" style="display:flex;flex-direction:column;flex:1;min-height:0"></div></div>
 <div class="jk-back" id="jkBack" onclick="closeJoker()"></div>
 <div class="jk" id="jk" role="dialog" aria-modal="true" aria-labelledby="jkTitle">
@@ -900,6 +962,9 @@ function renderGame() {
   if (s.game === 'pili-pili') { renderPiliPili(s, playing); return; }
   if (s.game === 'skull-king') { renderSkullKing(s, playing); return; }
   if (s.game === 'abracada-what') { renderAbracada(s, playing); return; }
+  if (s.game === 'one-card') { renderOneCard(s, playing); return; }
+  if (s.game === 'joker-grab') { renderJokerGrab(s, playing); return; }
+  if (s.game === 'uno') { renderUno(s, playing); return; }
   $('roundLabel').textContent = s.round ? `ROUND ${s.round} / ${s.rounds}` : '대기실';
   $('steps').replaceChildren(...Array.from({ length: s.rounds }, (_, i) => {
     const x = el('span');
@@ -1989,6 +2054,280 @@ function buildAbracadaGuide(target) {
 }
 buildAbracadaGuide($('awGuideDesk'));
 buildAbracadaGuide($('awGuideMobile'));
+
+// ===== 카드 게임 공통 (원카드 · 조커잡기 · 우노) =====
+const TC_SUIT = { S: '♠', H: '♥', D: '♦', C: '♣' };
+const TC_SUIT_NAME = { S: '스페이드', H: '하트', D: '다이아', C: '클로버' };
+const TC_RANK = r => ({ 1: 'A', 11: 'J', 12: 'Q', 13: 'K' }[r] || String(r));
+const UNO_COLOR = { R: '빨강', Y: '노랑', G: '초록', B: '파랑' };
+const UNO_SYM = { skip: '⊘', rev: '⇄', d2: '+2', w: 'W', w4: '+4' };
+let cgPick = null; // 7·와일드: 색/무늬 고르는 중인 카드 키
+
+function tcCard(c, opts = {}) {
+  const b = el(opts.tag || 'div', 'tc');
+  if (!c) { b.classList.add('back'); b.append(el('span', 'bk', '')); return b; }
+  if (c.s === 'J') {
+    b.classList.add('joker', c.k === 'CJ' ? 'cj' : 'bj');
+    b.append(el('span', 'rk', '🃏'), el('span', 'st', c.k === 'CJ' ? '컬러' : c.k === 'BJ' ? '흑백' : '조커'));
+    b.setAttribute('aria-label', c.k === 'CJ' ? '컬러 조커' : c.k === 'BJ' ? '흑백 조커' : '조커');
+  } else {
+    if (c.s === 'H' || c.s === 'D') b.classList.add('red');
+    b.append(el('span', 'rk', TC_RANK(c.r)), el('span', 'st', TC_SUIT[c.s]));
+    b.setAttribute('aria-label', TC_SUIT_NAME[c.s] + ' ' + TC_RANK(c.r));
+  }
+  if (opts.sel) b.classList.add('sel');
+  if (opts.big) b.classList.add('big');
+  return b;
+}
+function unoCard(c, opts = {}) {
+  const b = el(opts.tag || 'div', 'uc');
+  if (!c) { b.classList.add('back'); b.append(el('span', 'v', 'UNO')); return b; }
+  const wild = c.v === 'w' || c.v === 'w4';
+  b.classList.add(wild ? 'wild' : 'c' + c.c);
+  if (wild && c.chosen) b.classList.add('ch' + c.chosen);
+  b.append(el('span', 'v', UNO_SYM[c.v] || c.v));
+  if (c.v === 'skip' || c.v === 'rev') b.append(el('span', 'lb', c.v === 'skip' ? '건너뛰기' : '방향'));
+  if (wild) b.append(el('span', 'lb', c.chosen ? UNO_COLOR[c.chosen] : c.v === 'w4' ? '와일드' : '와일드'));
+  b.setAttribute('aria-label', (c.c ? UNO_COLOR[c.c] + ' ' : '') + (UNO_SYM[c.v] || c.v));
+  if (opts.sel) b.classList.add('sel');
+  if (opts.big) b.classList.add('big');
+  return b;
+}
+
+// 공통 틀: 플레이어 칸 · 상태 · 레디 · 결과
+function cgFrame(s, playing, opts) {
+  const finished = s.phase === 'finished', meI = s.me, me = s.players[meI];
+  $('players').replaceChildren(...s.players.map((p, i) => {
+    const win = finished && s.winners.includes(p.name);
+    const lose = finished && opts.loserIdx === i;
+    const box = el('div', 'player' + (playing && s.turn === i ? ' active' : '') + (win && opts.loserIdx == null ? ' winner' : '') + (opts.outOf?.(p, i) ? ' elim' : ''));
+    const name = el('div', 'name');
+    name.append(el('b', '', p.name + (i === meI ? ' (나)' : '')));
+    if (playing && s.turn === i) name.append(el('span', 'tag blue', '차례'));
+    for (const t of opts.tags?.(p, i) || []) name.append(t);
+    if (win && opts.loserIdx == null) name.append(el('span', 'tag gold', '🏆 우승'));
+    if (lose) name.append(el('span', 'tag red', '🃏 패배'));
+    if (p.ready) name.append(el('span', 'tag green', '레디'));
+    if (p.left) name.append(el('span', 'tag red', '나감')); else if (!p.online) name.append(el('span', 'tag red', '연결 끊김'));
+    box.append(name);
+    if (playing && s.turn === i && s.deadline) { const c = clockEl(); c.classList.add('corner'); box.append(c); }
+    if (s.phase !== 'lobby' && p.count != null) {
+      const cnt = el('div', 'cg-count');
+      cnt.append(fx(el('b', '', p.count), `cgc:${fxGame}:${p.name}:${p.count}`, 'fx-pop', 240), el('small', 'sub', '장'));
+      for (const t of opts.extra?.(p, i) || []) cnt.append(t);
+      box.append(cnt);
+    }
+    if (opts.below) { const x = opts.below(p, i); if (x) box.append(x); }
+    return box;
+  }));
+  const count = s.players.length + '/' + s.maxPlayers + '명';
+  $('status').textContent = !playing ? (finished ? '게임 종료 · 모두 레디하면 새 게임 (지금 들어온 친구도 같이)' : (s.players.length < s.minPlayers ? '친구를 기다리는 중 (최소 ' + s.minPlayers + '명) · ' : '모두 레디하면 시작해요 · ') + count)
+    : opts.status();
+  const ready = $('ready');
+  ready.className = (me.ready ? 'btn-gray' : 'btn-primary') + (playing ? ' hidden' : '');
+  ready.textContent = me.ready ? '레디 취소' : finished ? '새 게임 레디' : '레디';
+  const result = $('result'); result.replaceChildren();
+  result.classList.toggle('hidden', !finished);
+  if (finished) result.append(opts.result());
+  $('cgTable').classList.toggle('hidden', s.phase !== 'play');
+  $('hand').classList.toggle('hidden', !playing);
+}
+function cgCallButton(s, word, action) {
+  // 1장 남은 사람이 생기면: 본인은 'OO!', 다른 사람은 'OO! (먼저 누르면 벌칙)'
+  const box = $('cgCall'); box.replaceChildren();
+  const u = s.oneCard || s.uno;
+  if (!u || u.called || s.phase !== 'play') return;
+  const mine = u.i === s.me;
+  const b = el('button', mine ? 'btn-primary cg-call me' : 'btn-alt cg-call', mine ? `☝️ ${word}!` : `🫵 ${word}! (${s.players[u.i].name}님 1장 남음)`);
+  b.onclick = () => action(word === '원카드' ? 'oc-call' : 'uno-call');
+  box.append(b);
+}
+function cgEnd(s) { clockOffset = s.now - Date.now(); updateClock(); syncHandHeight(); }
+
+// ===== 원카드 =====
+function renderOneCard(s, playing) {
+  const myTurn = playing && s.turn === s.me;
+  cgFrame(s, playing, {
+    outOf: p => p.out,
+    tags: (p, i) => [p.out ? el('span', 'tag red', '💥 파산') : null, s.oneCard?.i === i ? el('span', 'tag gold', s.oneCard.called ? '원카드!' : '1장') : null].filter(Boolean),
+    extra: p => p.count >= 15 && !p.out ? [el('small', 'minus', ` · 파산까지 ${s.bankrupt - p.count + 1}장`)] : [],
+    status: () => `${s.players[s.turn]?.name ?? ''}님 차례` + (s.attack ? ` · 공격 ${s.attack}장!` : '') + (s.kMode ? ' · 한 번 더' : ''),
+    result: () => { const w = el('div'); w.append(winBanner(s.winners, '먼저 다 냈어요')); return w; },
+  });
+  // 테이블
+  const info = $('cgInfo'); info.replaceChildren();
+  if (s.top) {
+    info.append(el('span', 'tag', '더미 ' + s.pileCount + '장'), el('span', 'tag', s.dir === 1 ? '↻ 정방향' : '↺ 역방향'));
+    if (s.free) info.append(el('span', 'tag gold', '아무 카드나'));
+    else if (s.suit) info.append(el('span', 'tag ' + (s.suit === 'H' || s.suit === 'D' ? 'red' : 'blue'), TC_SUIT[s.suit] + ' ' + TC_SUIT_NAME[s.suit]));
+    if (s.attack) info.append(el('span', 'tag hot', '⚔️ 공격 ' + s.attack + '장'));
+  }
+  const tb = $('cgTop'); tb.replaceChildren();
+  if (s.top) tb.append(fx(tcCard(s.top, { big: true }), `oct:${fxGame}:${s.top.k}:${s.last?.id}`, 'fx-fly', 260));
+  $('cgEvent').textContent = s.last?.text || '';
+  cgCallButton(s, '원카드', a => action(a));
+  // 손패
+  $('cgHandTitle').textContent = '내 카드 ' + s.hand.length + '장';
+  if (!myTurn) { selected.clear(); cgPick = null; }
+  $('cgHand').className = 'cg-hand tc-hand' + (s.hand.length > 12 ? ' many' : '');
+  $('cgHand').replaceChildren(...s.hand.map((c, hi) => {
+    const ok = s.legalKeys.includes(c.k);
+    if (!myTurn) return fx(tcCard(c), `och:${fxGame}:${c.k}`, 'fx-deal', 220, hi * 20);
+    const b = tcCard(c, { tag: 'button', sel: selected.has(c.k) });
+    b.disabled = !ok;
+    b.onclick = () => { selected.clear(); selected.add(c.k); cgPick = c.r === 7 ? c.k : null; render(); };
+    return b;
+  }));
+  const ctl = $('cgControls'); ctl.replaceChildren();
+  let hint = '';
+  if (myTurn) {
+    const key = [...selected][0], card = s.hand.find(c => c.k === key);
+    if (card && card.r === 7) {
+      const row = el('div', 'cg-pick');
+      for (const su of ['S', 'H', 'D', 'C']) { const b = el('button', 'suit-' + su, TC_SUIT[su] + ' ' + TC_SUIT_NAME[su]); b.onclick = () => action('oc-play', { key, suit: su }); row.append(b); }
+      ctl.append(row);
+      hint = '7: 바꿀 무늬를 골라요.';
+    } else {
+      const row = el('div', 'cg-row');
+      const p = el('button', 'btn-primary', card ? (card.s === 'J' ? (card.k === 'CJ' ? '컬러 조커' : '흑백 조커') : TC_SUIT[card.s] + TC_RANK(card.r)) + ' 내기' : '낼 카드를 골라요');
+      p.disabled = !card; p.onclick = () => action('oc-play', { key });
+      const d = el('button', s.attack ? 'btn-alt' : 'btn-gray', s.attack ? `공격 받기 (${s.attack}장)` : s.kMode ? '못 내요 (1장 가져오기)' : '1장 가져오기');
+      d.onclick = () => action('oc-draw');
+      row.append(p, d); ctl.append(row);
+      hint = s.attack ? `공격 ${s.attack}장! 같거나 더 센 공격 카드(2<A<흑백 조커<컬러 조커)로 막아 넘기거나 받아요.`
+        : s.kMode ? 'K: 한 번 더 내요.' : s.free ? '조커 다음이라 아무 카드나 낼 수 있어요.' : '같은 무늬나 같은 숫자를 내요. 조커는 언제든.';
+    }
+  } else if (playing) hint = `${s.players[s.turn]?.name ?? ''}님 차례예요.`;
+  $('cgHint').textContent = hint;
+  cgEnd(s);
+}
+
+// ===== 조커잡기 =====
+function renderJokerGrab(s, playing) {
+  const myTurn = playing && s.turn === s.me;
+  const finished = s.phase === 'finished';
+  cgFrame(s, playing, {
+    loserIdx: finished ? s.loser : null,
+    outOf: () => false,
+    tags: (p, i) => [p.place ? el('span', 'tag green', '빠짐 ' + p.place + '번째') : null, playing && s.from === i ? el('span', 'tag', '뽑히는 중') : null].filter(Boolean),
+    extra: p => p.pairs ? [el('small', 'sub', ` · 짝 ${p.pairs}`)] : [],
+    below: p => finished && p.hand?.length ? (() => { const w = el('div', 'cg-mini'); w.append(...p.hand.map(c => tcCard(c))); return w; })() : null,
+    status: () => `${s.players[s.turn]?.name ?? ''}님이 ${s.players[s.from]?.name ?? ''}님 카드를 뽑을 차례`,
+    result: () => { const w = el('div'); w.append(el('h3', '', `🃏 ${s.players[s.loser]?.name ?? ''}님이 조커를 들고 졌어요!`)); return w; },
+  });
+  const info = $('cgInfo'); info.replaceChildren();
+  $('cgCall').replaceChildren();
+  const tb = $('cgTop'); tb.replaceChildren();
+  let ev = '';
+  if (s.last) {
+    const by = s.players[s.last.by]?.name, from = s.players[s.last.from]?.name;
+    ev = s.last.matched ? `${by}님이 ${from}님 카드를 뽑아 짝을 버렸어요 (${TC_RANK(s.last.rank)})` : `${by}님이 ${from}님 카드를 뽑았어요`;
+    if (s.last.by === s.me && s.last.joker) ev += ' — 🃏 조커를 뽑았어요!';
+  }
+  $('cgEvent').textContent = ev;
+  // 내 차례: 다음 사람의 뒤집힌 카드를 골라 뽑기
+  if (playing && s.from != null) {
+    const target = s.players[s.from];
+    info.append(el('span', 'tag', (myTurn ? '뽑을 카드: ' : '') + target.name + '님 ' + target.count + '장'));
+    const row = el('div', 'jg-backs');
+    for (let k = 0; k < target.count; k++) {
+      const b = tcCard(null, { tag: myTurn ? 'button' : 'div' });
+      if (myTurn) b.onclick = () => action('jg-pick', { pos: k });
+      row.append(b);
+    }
+    tb.append(row);
+  }
+  $('cgHandTitle').textContent = '내 카드 ' + s.hand.length + '장';
+  $('cgHand').className = 'cg-hand tc-hand';
+  $('cgHand').replaceChildren(...s.hand.map((c, hi) => fx(tcCard(c), `jgh:${fxGame}:${c.k}`, 'fx-deal', 220, hi * 15)));
+  $('cgControls').replaceChildren();
+  const iHave = s.hand.some(c => c.s === 'J');
+  $('cgHint').textContent = myTurn ? `${s.players[s.from].name}님 카드 중 1장을 눌러 뽑아요. 짝이 맞으면 자동으로 버려요.`
+    : playing ? (s.hand.length ? (iHave ? '🃏 조커가 내 손에 있어요. 들키지 않게!' : '') + ` ${s.players[s.turn]?.name ?? ''}님 차례예요.` : '다 버렸어요! 구경 중이에요.') : '';
+  cgEnd(s);
+}
+
+// ===== 우노 =====
+function renderUno(s, playing) {
+  const myTurn = playing && s.turn === s.me;
+  cgFrame(s, playing, {
+    outOf: () => false,
+    tags: (p, i) => [s.uno?.i === i ? el('span', 'tag gold', s.uno.called ? '우노!' : '1장') : null].filter(Boolean),
+    status: () => `${s.players[s.turn]?.name ?? ''}님 차례` + (s.stack ? ` · 쌓인 ${s.stack}장!` : ''),
+    result: () => { const w = el('div'); w.append(winBanner(s.winners, '먼저 다 냈어요')); return w; },
+  });
+  const info = $('cgInfo'); info.replaceChildren();
+  if (s.top) {
+    info.append(el('span', 'tag', '더미 ' + s.pileCount + '장'), el('span', 'tag', s.dir === 1 ? '↻ 정방향' : '↺ 역방향'));
+    info.append(el('span', 'tag uc-tag c' + s.color, '● ' + UNO_COLOR[s.color]));
+    if (s.stack) info.append(el('span', 'tag hot', `${s.stackType === 'd2' ? '+2' : '+4'} 쌓인 ${s.stack}장`));
+  }
+  const tb = $('cgTop'); tb.replaceChildren();
+  if (s.top) tb.append(fx(unoCard(s.top, { big: true }), `unt:${fxGame}:${s.top.k}:${s.last?.id}`, 'fx-fly', 260));
+  $('cgEvent').textContent = s.last?.text || '';
+  cgCallButton(s, '우노', a => action(a));
+  $('cgHandTitle').textContent = '내 카드 ' + s.hand.length + '장';
+  if (!myTurn) { selected.clear(); cgPick = null; }
+  $('cgHand').className = 'cg-hand uc-hand' + (s.hand.length > 12 ? ' many' : '');
+  $('cgHand').replaceChildren(...s.hand.map((c, hi) => {
+    if (!myTurn) return fx(unoCard(c), `unh:${fxGame}:${c.k}`, 'fx-deal', 220, hi * 20);
+    const b = unoCard(c, { tag: 'button', sel: selected.has(c.k) });
+    if (s.drawn === c.k) b.classList.add('new');
+    b.disabled = !s.legalKeys.includes(c.k);
+    b.onclick = () => { selected.clear(); selected.add(c.k); render(); };
+    return b;
+  }));
+  const ctl = $('cgControls'); ctl.replaceChildren();
+  let hint = '';
+  if (myTurn) {
+    const key = [...selected][0], card = s.hand.find(c => c.k === key);
+    if (card && (card.v === 'w' || card.v === 'w4')) {
+      const row = el('div', 'cg-pick');
+      for (const co of ['R', 'Y', 'G', 'B']) { const b = el('button', 'uc-btn c' + co, UNO_COLOR[co]); b.onclick = () => action('uno-play', { key, color: co }); row.append(b); }
+      ctl.append(row);
+      hint = '바꿀 색을 골라요.';
+    } else {
+      const row = el('div', 'cg-row');
+      const p = el('button', 'btn-primary', card ? (card.c ? UNO_COLOR[card.c] + ' ' : '') + (UNO_SYM[card.v] || card.v) + ' 내기' : '낼 카드를 골라요');
+      p.disabled = !card; p.onclick = () => action('uno-play', { key });
+      row.append(p);
+      if (s.drawn) { const ps = el('button', 'btn-gray', '넘기기'); ps.onclick = () => action('uno-pass'); row.append(ps); }
+      else { const d = el('button', s.stack ? 'btn-alt' : 'btn-gray', s.stack ? `${s.stack}장 받기` : '1장 가져오기'); d.onclick = () => action('uno-draw'); row.append(d); }
+      ctl.append(row);
+      hint = s.drawn ? '가져온 카드(노란 테두리)를 낼 수 있어요. 내거나 넘겨요.'
+        : s.stack ? `${s.stackType === 'd2' ? '+2 위엔 +2' : '+4 위엔 +4'}만 쌓아서 넘길 수 있어요. 아니면 ${s.stack}장을 받아요.`
+        : '색이나 숫자·기호가 맞는 카드를 내요. 와일드 +4는 지금 색 카드가 없을 때만.';
+    }
+  } else if (playing) hint = `${s.players[s.turn]?.name ?? ''}님 차례예요.`;
+  $('cgHint').textContent = hint;
+  cgEnd(s);
+}
+
+function buildCardGuides() {
+  for (const [id, basics, more] of [
+    ['oc', [
+      '같은 무늬나 같은 숫자를 내요. 조커는 언제든 낼 수 있고, 조커 다음 사람은 아무 카드나 내요.',
+      '공격: 2 → 2장, A → 3장, 흑백 조커 → 5장, 컬러 조커 → 7장. 같거나 더 센 공격 카드로 막아 넘기면 장수가 쌓여요(2 < A < 흑백 < 컬러). 2·A로 막을 땐 무늬나 숫자가 맞아야 해요.',
+      '7 무늬 바꾸기 · J 다음 사람 건너뛰기 · Q 방향 바꾸기(2명이면 한 번 더) · K 한 번 더',
+      '못 내면 1장 가져오고 차례가 끝나요. 1장 남으면 "원카드!"를 먼저 눌러요 — 남이 먼저 누르면 1장 벌칙.',
+      '손패가 20장을 넘으면 파산! 먼저 다 내거나 혼자 남으면 우승.',
+    ], ['카드 54장(트럼프 52 + 흑백·컬러 조커), 7장씩 시작해요. 첫 카드는 특수 카드가 아닌 숫자로 시작해요.']],
+    ['jg', [
+      '카드를 모두 나눠 주고, 같은 숫자 2장씩은 자동으로 버려요.',
+      '내 차례에 다음 사람의 뒤집힌 카드 1장을 골라 뽑아요. 짝이 맞으면 자동으로 버려요.',
+      '카드를 뺏긴 사람이 다음 차례예요. 다 버린 사람은 빠져요.',
+      '마지막에 조커를 든 1명이 패배!',
+    ], ['카드 53장(트럼프 52 + 조커 1). 카드를 뽑히면 내 카드 순서는 다시 섞여요.']],
+    ['uno', [
+      '색이나 숫자·기호가 같은 카드를 내요. 와일드는 언제든 내고 색을 골라요. 와일드 +4는 지금 색 카드가 없을 때만.',
+      '건너뛰기 ⊘ · 방향 바꾸기 ⇄(2명이면 한 번 더) · +2 · +4',
+      '쌓기: +2 위에 +2, +4 위에 +4를 내면 다음 사람에게 넘어가요. 섞어서는 못 쌓아요. 못 넘기면 쌓인 만큼 받아요.',
+      '못 내면 1장 가져와요. 그 카드를 낼 수 있으면 바로 내거나 넘겨요.',
+      '1장 남으면 "우노!"를 먼저 눌러요 — 남이 먼저 누르면 2장 벌칙. 먼저 다 내면 우승!',
+    ], ['카드 108장, 7장씩 시작해요. 첫 카드는 숫자 카드로 시작해요.']],
+  ]) { buildRules($(id + 'GuideDesk'), basics, more); buildRules($(id + 'GuideMobile'), basics, more); }
+}
+buildCardGuides();
 
 // ===== 조커 값 고르기 창 (화면 갱신과 상관없이 떠 있음, 키보드 없이 버튼·슬라이더로) =====
 const jk = { open: false, min: 0, max: 0, v: 0, onOk: null, valid: null, typed: '' };

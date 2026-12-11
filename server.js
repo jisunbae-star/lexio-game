@@ -12,6 +12,9 @@ const GAMES = {
   'six-nimmt': require('./games/six-nimmt'),
   'skull-king': require('./games/skull-king'),
   'abracada-what': require('./games/abracada-what'),
+  'one-card': require('./games/one-card'),
+  'joker-grab': require('./games/joker-grab'),
+  'uno': require('./games/uno'),
 };
 const COUNTDOWN_MS = 3000;   // 모두 레디 후 시작까지
 const CHAT_MAX = 50;         // 채팅 글자 수
@@ -165,7 +168,10 @@ const server = http.createServer(async (req, res) => {
         const game = GAMES[b.game] ? b.game : 'lexio';
         r = { code, game, p: [], phase: 'lobby', round: 0, chat: [], chatSeq: 0 };
       }
-      if (!r || r.phase !== 'lobby' || r.p.length >= GAMES[r.game].maxPlayers) throw Error('입장할 수 없는 방입니다.');
+      // 대기실이나 게임이 완전히 끝난 뒤(결과 화면)에만 들어올 수 있음. 게임 중에는 못 들어옴
+      if (!r) throw Error('입장할 수 없는 방입니다.');
+      if (!['lobby', 'finished'].includes(r.phase)) throw Error('게임 중이라 들어갈 수 없어요. 게임이 끝나면 들어올 수 있어요.');
+      if (r.p.length >= GAMES[r.game].maxPlayers) throw Error('방이 가득 찼어요.');
       const p = { token: id(), name: String(b.name || '').trim(), h: [], score: 0, seen: Date.now(), joined: Date.now(), ready: false };
       if (!p.name) throw Error('닉네임을 입력하세요.');
       if ([...p.name].length > NAME_MAX) throw Error(`닉네임은 ${NAME_MAX}자까지 쓸 수 있어요.`);
@@ -173,6 +179,7 @@ const server = http.createServer(async (req, res) => {
       if (op === 'create') rooms.set(code, r);
       r.p.push(p);
       note(r, `${p.name}님이 들어왔어요`);
+      checkReady(r); // 카운트다운 중에 새로 들어오면 레디 대기로
       checkReady(r);
       return send(res, 200, { code, token: p.token });
     }
